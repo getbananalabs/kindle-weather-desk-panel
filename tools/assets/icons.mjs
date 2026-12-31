@@ -1,0 +1,73 @@
+// All icons as SVG. ICONS maps a name to [width, height, svg].
+const range = n => Array.from({ length: n }, (_, i) => i);
+const svg = (w, h, content, attributes = '') =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"${attributes}>${content}</svg>`;
+
+// --- Weather, drawn on a 100 x 100 grid
+
+const cloud = (x, y, scale = 1) =>
+  `<path transform="translate(${x} ${y}) scale(${scale})" d="M27 74a17 17 0 0 1-1-34 24 24 0 0 1 46-6 20 20 0 0 1 3 40z" fill="#fff"/>`;
+
+const sun = (x, y, radius) => {
+  const point = (angle, r) => `${(x + Math.cos(angle) * r).toFixed(1)} ${(y + Math.sin(angle) * r).toFixed(1)}`;
+  const rays = range(8).map(i => i * Math.PI / 4)
+    .map(angle => `<path d="M${point(angle, radius * 1.5)}L${point(angle, radius * 1.95)}"/>`);
+  return `<circle cx="${x}" cy="${y}" r="${radius}"/>${rays.join('')}`;
+};
+
+const crescent = (x, y, scale) =>
+  `<path transform="translate(${x} ${y}) scale(${scale})" d="M12-22a24 24 0 1 0 12 32 20 20 0 0 1-12-32z"/>`;
+
+const drops = count =>
+  range(count).map(i => `<path d="M${50 + (i - (count - 1) / 2) * 17 + 3} 76l-5 12"/>`).join('');
+
+const flakes = [[33, 85], [50, 94], [67, 85]]
+  .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#000"/>`).join('');
+
+const WEATHER = {
+  sun: sun(50, 50, 18),
+  moon: crescent(50, 50, 1.25),
+  partly: sun(68, 34, 13) + cloud(-2, 8, .9),
+  partlynight: crescent(70, 32, .8) + cloud(-2, 8, .9),
+  cloud: cloud(0, -4),
+  fog: cloud(0, -14) + '<path d="M20 76h60M30 90h40"/>',
+  drizzle: cloud(0, -12) + drops(2),
+  rain: cloud(0, -12) + drops(3),
+  snow: cloud(0, -12) + flakes,
+  storm: cloud(0, -12) + '<path d="M54 66l-10 16h13l-8 15"/>',
+};
+const SIZES = [{ size: 88, line: 5 }, { size: 110, line: 4.5 }, { size: 120, line: 4.5 }];
+
+// --- Buttons
+
+const arrow = color =>
+  `<path d="M31.5 17.5A11 11 0 1 0 31.8 27" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>` +
+  `<path d="M33.6 9.6v9.2h-9.2z" fill="${color}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/>`;
+
+const gear = color => {
+  const tooth = i => `<rect x="22.4" y="4" width="7.2" height="10" rx="1.6" transform="rotate(${i * 45} 26 26)"/>`;
+  return `<g fill="${color}">${range(8).map(tooth).join('')}</g>` +
+    `<circle cx="26" cy="26" r="11.5" fill="none" stroke="${color}" stroke-width="7"/>`;
+};
+
+// White on a black disc: shown for a moment after a tap
+const pressed = (content, offset, scale) =>
+  `<circle cx="26" cy="26" r="25.5" fill="#000"/><g transform="translate(${offset} ${offset}) scale(${scale})">${content}</g>`;
+
+const pill = fill =>
+  svg(30, 18, `<rect x="1.5" y="1.5" width="27" height="15" rx="7.5" fill="${fill}" stroke="#000" stroke-width="2.5"/>`);
+
+export const ICONS = {
+  pill0: [30, 18, pill('#fff')],
+  pill1: [30, 18, pill('#000')],
+  gear: [52, 52, svg(52, 52, gear('#444'))],
+  gearbusy: [52, 52, svg(52, 52, pressed(gear('#fff'), 6.5, .75))],
+  busy: [52, 52, svg(52, 52, pressed(arrow('#fff'), 7.5, .84))],
+  close: [44, 44, svg(44, 44, '<path d="M9 9l26 26M35 9l-26 26" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>')],
+};
+for (const [name, content] of Object.entries(WEATHER)) {
+  for (const { size, line } of SIZES) {
+    ICONS[name + size] = [size, size, svg(size, size, content,
+      ` viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="${line}" stroke-linecap="round" stroke-linejoin="round"`)];
+  }
+}

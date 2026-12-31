@@ -1,0 +1,14 @@
+# Keys, settings and logs of your own Kindle
+/private/
+*.pem
+
+# Files that appear on a Kindle
+/kindle/weatherpanel/config.txt
+/kindle/weatherpanel/settings.txt
+/kindle/weatherpanel/log.txt
+/kindle/weatherpanel/version
+/kindle/weatherpanel/state/
+
+/preview/
+.DS_Store
+._*

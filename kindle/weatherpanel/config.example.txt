@@ -1,0 +1,49 @@
+# Settings of Kindle Weather & Desk Panel. Edit this file on a computer, then start the panel again.
+
+# Town, optionally with a two-letter country code. Exact coordinates win if filled in.
+LOCATION=Prague, CZ
+LATITUDE=
+LONGITUDE=
+
+# en or cs
+LANGUAGE=en
+
+# metric or imperial
+UNITS=metric
+
+# 24 or 12
+CLOCK=24
+
+# How often to download new data
+REFRESH_MINUTES=60
+
+# awake = never sleeps, touch always works
+# battery = sleeps between updates, press the power button to wake it
+# auto = awake while charging, otherwise battery
+POWER=awake
+
+# Front light: auto (follows the light in the room) or 0 (off) to 24.
+# The page sensors on the frame change it too: right = brighter, left = dimmer.
+# Brightness, update interval and language can also be changed on the screen. Those choices win over this file.
+BRIGHTNESS=auto
+
+# Which way the panel is turned: right or left
+ROTATE=right
+
+# The line with the author at the bottom right: on or off
+FOOTER=on
+
+# Optional: your own air quality monitor on a public ThingSpeak channel.
+# The field must hold the European Air Quality Index from 1 to 6.
+THINGSPEAK_CHANNEL=
+THINGSPEAK_EAQI_FIELD=3
+
+# Optional: your own readings, for example from Home Assistant.
+# A web address that returns {"temperature": 3.0, "feels_like": 1.0, "eaqi": 1, "time": 1798750000}
+# Temperatures in degrees Celsius, time in Unix seconds (readings older than 3 hours are ignored).
+# Leave out what you do not have. Do not put any password or token here.
+LOCAL_DATA_URL=
+
+# Optional: address of a computer that sends new versions of the panel over Wi-Fi.
+# Works only together with the file update.pem. Leave empty to turn it off.
+UPDATE_URL=

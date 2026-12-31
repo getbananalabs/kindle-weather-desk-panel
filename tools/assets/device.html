@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- A Kindle Voyage on its side, drawn from its real proportions: 162 x 115 mm, 11 px to a millimeter. -->
+<style>
+  body { margin: 0; width: 1960px; height: 1420px; display: grid; place-items: center }
+  .device {
+    position: relative; width: 1782px; height: 1265px; border-radius: 62px; box-sizing: border-box;
+    background: linear-gradient(155deg, #35373a, #1d1e20 38%, #151617);
+    box-shadow: 0 0 0 3px #0c0d0e, inset 0 0 0 3px #4a4c50, 0 34px 50px -14px rgb(0 0 0 / .38);
+  }
+  .glass { position: absolute; inset: 13px; border-radius: 50px; background: linear-gradient(155deg, #26282a, #191a1c 45%, #131415) }
+  .screen {
+    position: absolute; left: 128px; top: 134px; width: 1349px; height: 998px;
+    background: #e4e4e0; box-shadow: 0 0 0 2px #0b0b0c, inset 0 0 18px rgb(0 0 0 / .25);
+  }
+  .screen img { display: block; width: 100%; height: 100%; mix-blend-mode: multiply }
+  .screen::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 14px rgb(0 0 0 / .22) }
+  .line, .dot { position: absolute; background: #63666b; border-radius: 9px; height: 7px }
+  .line { left: 700px; width: 300px }
+  .dot { left: 476px; width: 11px; height: 11px }
+</style>
+<div class="device">
+  <div class="glass"></div>
+  <div class="screen"><img src="SCREEN" alt=""></div>
+  <i class="line" style="top: 68px"></i><i class="dot" style="top: 66px"></i>
+  <i class="line" style="bottom: 66px"></i><i class="dot" style="bottom: 64px"></i>
+</div>

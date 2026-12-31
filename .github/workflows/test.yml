@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        lua: ['5.1', '5.4'] # the Kindle has 5.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y lua${{ matrix.lua }} dash shellcheck
+      - run: shellcheck -e SC2015 kindle/weatherpanel/*.sh kindle/documents/*.sh extras/*.sh
+      - run: |
+          mkdir bin && ln -s "$(command -v lua${{ matrix.lua }})" bin/lua
+          PATH="$PWD/bin:$PATH" npm test

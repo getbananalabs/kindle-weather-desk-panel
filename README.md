@@ -1,0 +1,138 @@
+![An old Kindle on its side showing the weather](docs/kindle.png)
+
+# Kindle Weather & Desk Panel
+
+Give an old Kindle a second life as a calm weather panel for your desk. It shows the weather now, the next hours and days, air quality, the sun and the moon on a screen that is easy on the eyes and readable in full sunlight.
+
+- **Runs on the Kindle itself.** No server, no account, no API key. The Kindle downloads the forecast and draws the screen on its own.
+- **Nothing private on display.** No calendar, no messages, not even the name of your town, so it can stand where anybody sees it.
+- **Works by touch.** Tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
+- **Your own readings if you have them.** The large temperature and the air quality can come from your own sensors, for example through Home Assistant.
+- **Updates over Wi-Fi.** Change the panel on your computer and the Kindle picks up the signed version by itself.
+
+The pictures on this page show sample data.
+
+| Settings on the screen | In Czech, with name days |
+|---|---|
+| ![The settings window](docs/settings.png) | ![The panel in Czech](docs/czech.png) |
+
+## What you need
+
+- A jailbroken Kindle with a 1072 × 1448 screen. We use a Kindle Voyage, see [Tested Kindles](#tested-kindles)
+- The [Universal Hotfix](https://kindlemodding.org/jailbreaking/Legacy/post-jailbreak/setting-up-a-hotfix/) from KindleModding, which lets the Kindle start scripts from its library
+- A USB data cable for the first installation
+
+Jailbreaking is at your own risk and may void the warranty. Follow the guide at [kindlemodding.org](https://kindlemodding.org/jailbreaking/) for your model and firmware. Ours was a Voyage with firmware 5.13.6 and the [WatchThis](https://kindlemodding.org/jailbreaking/Legacy/WatchThis/) method. Copy your books to a computer first, because some methods erase the Kindle.
+
+## Install
+
+1. Download the [latest release](https://github.com/getbananalabs/kindle-weather-desk-panel/releases/latest) and unpack it.
+2. In the folder `kindle/weatherpanel`, copy `config.example.txt` to `config.txt` and set your town:
+
+   ```
+   LOCATION=Prague, CZ
+   ```
+
+3. Connect the Kindle to the computer and copy
+   - the folder `kindle/weatherpanel` to the top folder of the Kindle,
+   - `kindle/documents/Weather Panel.sh` to its folder `documents`.
+4. Eject the Kindle and open **Weather Panel** in the library.
+
+The first picture appears in about half a minute. To get the Kindle back, open the settings and choose **Exit panel**, or hold a finger on the screen for two seconds. If it ever stops responding, hold the power button for about 40 seconds. After a restart, the Kindle starts as usual and you open the panel again from the library.
+
+A firmware update from Amazon can remove the jailbreak. The guide above explains how to prevent it. On our Voyage we used [`extras/Block Updates.sh`](extras/Block%20Updates.sh), which works the same way as the panel: copy it to `documents` and open it once. It changes the system of the Kindle, so read it first.
+
+## Using the panel
+
+| Do this | And it |
+|---|---|
+| Tap the screen | Downloads new data |
+| Tap the gear | Opens the settings: brightness, update interval, language, exit |
+| Press the right or left page sensor | Makes the light brighter or dimmer |
+| Hold a finger on the screen for 2 seconds | Closes the panel |
+
+The line at the bottom tells you when to expect rain or snow in the next 24 hours.
+
+## Settings
+
+Everything is in `config.txt`. After a change, start the panel again.
+
+| Setting | Values | Meaning |
+|---|---|---|
+| `LOCATION` | `Prague, CZ` | Town and an optional two-letter country code |
+| `LATITUDE`, `LONGITUDE` | `50.08`, `14.44` | Exact place, used instead of the town |
+| `LANGUAGE` | `en`, `cs` | English or Czech. [Add your own](docs/languages.md) |
+| `UNITS` | `metric`, `imperial` | Celsius or Fahrenheit |
+| `CLOCK` | `24`, `12` | 24-hour or 12-hour clock |
+| `REFRESH_MINUTES` | `10` or more | How often to download new data |
+| `POWER` | `awake`, `battery`, `auto` | See [Battery](#battery) |
+| `BRIGHTNESS` | `auto`, `0` to `24` | Front light: follows the room, or a fixed level |
+| `ROTATE` | `right`, `left` | Which way the Kindle is turned |
+| `FOOTER` | `on`, `off` | The line with the author at the bottom right |
+| `THINGSPEAK_CHANNEL`, `THINGSPEAK_EAQI_FIELD` | `123456`, `3` | Air quality from a public ThingSpeak channel |
+| `LOCAL_DATA_URL` | `http://…` | [Your own readings](docs/own-readings.md) |
+| `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |
+
+Brightness, update interval and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
+
+## Battery
+
+- `awake` keeps the Kindle on, so touch always works. This is how we use ours. We are still measuring how long it lasts without a charger.
+- `battery` puts it to sleep between updates. The power button wakes it early. We have not tried this mode on a real Kindle for longer yet.
+- `auto` stays awake on a charger and saves the battery without one.
+
+At 20% or less, the panel shows the battery level at the bottom.
+
+## Where the data comes from
+
+The forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
+
+The Kindle asks over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. No passwords or tokens are ever sent, so do not put any into the settings.
+
+## How it works
+
+| Part | Role |
+|---|---|
+| `kindle/weatherpanel/run.sh` | Stops the Kindle interface, runs the main loop and puts everything back at the end |
+| `weather.lua` | Downloads the forecast, air quality and your own readings |
+| `screen.lua`, `shapes.lua` | Lay out the weather, the sun and the moon |
+| `draw.lua` | Draws text and icons into an image in memory. `fbink` from the jailbreak shows it |
+| `input.lua`, `touch.lua`, `settings.lua` | Read the touch screen and the page sensors, show the settings |
+| `update.sh` | Checks and installs signed updates |
+| `lang/` | Texts |
+| `tools/` | Runs on a computer: prepares the graphics, sends updates, draws previews |
+
+An old Kindle has no comfortable way to draw a typeface, so all letters and icons are drawn once on a computer and stored in `assets/sprites.bin`. The Kindle only puts them together, which takes about three seconds with the Lua that is already in its firmware.
+
+## Change it
+
+You need [Node.js](https://nodejs.org) 22.2 or newer and Lua. With [Homebrew](https://brew.sh): `brew install node lua`. There are no other dependencies to install.
+
+```sh
+npm run preview   # draws the panel with sample data into the folder preview
+npm test          # runs the tests, including a pretend Kindle
+npm run build     # prepares the graphics again after a change in tools/assets
+```
+
+`preview` and `build` also need Google Chrome or Chromium. To send your version to the Kindle without a cable, see [Updates over Wi-Fi](docs/updates.md).
+
+## Tested Kindles
+
+| | Kindle Voyage (2014) |
+|---|---|
+| Firmware | 5.13.6 |
+| Screen | 6 inches, 1072 × 1448 |
+| Jailbreak | WatchThis with Universal Hotfix 2.5.0 |
+| Result | Touch, page sensors, front light and updates over Wi-Fi work |
+
+Other models with the same resolution, such as the Paperwhite 3 and 4, may work without the page sensors, but we have not tried them. Models with a different resolution need a new layout.
+
+If you try another Kindle, please [open an issue](https://github.com/getbananalabs/kindle-weather-desk-panel/issues/new) with the model, the firmware, what worked, what did not, and a photo if you have one. The file `weatherpanel/log.txt` on the Kindle helps with problems. Reports of problems help just as much as success stories.
+
+## License
+
+[MIT](LICENSE). Two parts have their own license: the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
+
+The idea came from [re-kindle](https://github.com/abdenourgnx/re-kindle). Thanks to [KindleModding](https://kindlemodding.org) and to the authors of [FBInk](https://github.com/NiLuJe/FBInk) and [KOReader](https://github.com/koreader/koreader), without whom old Kindles would stay closed.
+
+Kindle is a trademark of Amazon.com, Inc. or its affiliates. This project is not affiliated with Amazon.

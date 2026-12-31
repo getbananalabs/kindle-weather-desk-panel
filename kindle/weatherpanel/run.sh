@@ -1,0 +1,272 @@
+#!/bin/sh
+# Main loop of Kindle Weather & Desk Panel. "Weather Panel.sh" in the documents folder starts it.
+#
+# It runs from a copy in memory, so the Kindle can still be connected to a computer, and it stops the
+# Kindle interface while the panel is on the screen. Everything is put back when the panel ends.
+
+# The tests set the PANEL_ variables to run it in a pretend Kindle
+SRC=${PANEL_HOME:-/mnt/us/weatherpanel}
+RUN=${PANEL_RUN:-/tmp/weatherpanel}
+INPUT=${PANEL_INPUT:-/dev/input}
+TOUCH_SCREEN=$INPUT/event1
+PAGE_SENSORS=$INPUT/event2
+WINDOW_TOUCHES=${PANEL_WINDOW_TOUCHES:-$TOUCH_SCREEN}
+WINDOW_TIMEOUT=${PANEL_WINDOW_TIMEOUT:-60}
+LOG=$SRC/log.txt
+
+log() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG" 2>/dev/null; }
+refuse() { # says on the screen why the panel cannot start and leaves the Kindle as it was
+  log "cannot start: $1"
+  eips 1 1 "Weather Panel cannot start: $1" >/dev/null 2>&1
+  start lab126_gui >/dev/null 2>&1 # it is off when an update has just been installed
+  exit 1
+}
+
+if [ "$1" != copy ]; then
+  if [ -f "$RUN"/pid ] && kill -0 "$(cat "$RUN"/pid)" 2>/dev/null; then exit 0; fi
+  rm -rf "$RUN"
+  mkdir -p "$RUN"/state && cp -R "$SRC"/*.lua "$SRC"/*.sh "$SRC"/lang "$SRC"/assets "$RUN"/ || refuse "not enough memory"
+  [ -f "$SRC"/config.txt ] || cp "$SRC"/config.example.txt "$SRC"/config.txt
+  cp "$SRC"/config.txt "$RUN"/
+  [ -f "$SRC"/settings.txt ] && cp "$SRC"/settings.txt "$RUN"/
+  for f in "$PANEL_FBINK" /var/local/kmc/bin/fbink /mnt/us/libkh/bin/fbink; do
+    [ -x "$f" ] && break
+  done
+  cp "$f" "$RUN"/fbink 2>/dev/null && chmod +x "$RUN"/fbink || refuse "fbink is missing"
+  command -v lua >/dev/null 2>&1 || refuse "lua is missing"
+  [ -r "$TOUCH_SCREEN" ] || refuse "no touch screen"
+  exec sh "$RUN"/run.sh copy
+fi
+
+cd "$RUN" || exit 1
+echo $$ > pid
+export PANEL_STATE="$RUN"/state PANEL_CONFIG="$RUN"/config.txt PANEL_SETTINGS="$RUN"/settings.txt
+
+panel() { lua "$RUN"/main.lua "$@"; }
+setting() { panel get "$1"; }
+now() { date +%s; }
+powerd_get() { lipc-get-prop com.lab126.powerd "$1" 2>/dev/null; }
+powerd_set() { lipc-set-prop com.lab126.powerd "$1" "$2" 2>/dev/null; }
+wireless() { lipc-set-prop com.lab126.cmd wirelessEnable "$1" 2>/dev/null; }
+
+RELEASE=$(cat "$SRC"/release 2>/dev/null)
+BUILD=$(cat "$SRC"/version 2>/dev/null || echo 0) # counts packages sent over Wi-Fi
+REFRESH=$(setting REFRESH_MINUTES)
+POWER=$(setting POWER)
+ROTATE=$(setting ROTATE)
+UPDATE_URL=$(setting UPDATE_URL)
+
+# --- Take over the Kindle
+
+# After an update over Wi-Fi, the light from before the panel comes from the previous version
+export PANEL_LIGHT_BEFORE="${PANEL_LIGHT_BEFORE:-$(powerd_get flIntensity)}"
+export PANEL_AUTO_BEFORE="${PANEL_AUTO_BEFORE:-$(powerd_get flAuto)}"
+
+give_back() { # runs at every end of this script, even after an error
+  trap '' USR1 TERM
+  # shellcheck disable=SC2086 # they may be empty
+  kill $TOUCH_PID $SENSORS_PID $WINDOW_PID 2>/dev/null
+  [ -s touch_error ] && log "touch screen failed: $(head -c 300 touch_error)"
+  [ -n "$PANEL_AUTO_BEFORE" ] && powerd_set flAuto "$PANEL_AUTO_BEFORE"
+  [ -n "$PANEL_LIGHT_BEFORE" ] && powerd_set flIntensity "$PANEL_LIGHT_BEFORE"
+  log "exit battery=$(powerd_get battLevel)"
+  powerd_set preventScreenSaver 0
+  wireless 1
+  rm -f pid
+  ./fbink -q -c -f >/dev/null 2>&1
+  start lab126_gui >/dev/null 2>&1
+}
+trap give_back EXIT
+
+trap '' TERM HUP # stopping the interface also signals this script
+stop lab126_gui >/dev/null 2>&1
+sleep 2
+powerd_set preventScreenSaver 1
+# Without the interface the page sensors on the frame are off
+for k in fsrkeypadEnable fsrkeypadPrevEnable fsrkeypadNextEnable; do
+  lipc-set-prop com.lab126.deviced $k 1 2>/dev/null
+done
+setting BRIGHTNESS > brightness
+sh light.sh "$(cat brightness)"
+
+# Once per build, note what this model can do. Useful in bug reports.
+if ! grep -q "^device info $BUILD\$" "$LOG" 2>/dev/null; then
+  {
+    echo "device info $BUILD"
+    lipc-probe -v com.lab126.deviced 2>/dev/null | grep -i fsr
+    lipc-probe -v com.lab126.powerd 2>/dev/null | grep -E '[[:space:]](fl|als)[A-Z]'
+    for f in /sys/class/backlight/*/brightness /sys/class/backlight/*/max_brightness; do
+      [ -f "$f" ] && echo "$f $(head -1 "$f")"
+    done
+  } >> "$LOG" 2>/dev/null
+fi
+
+# ACTION says what to do next: tap (see the file tap), refresh or exit
+ACTION=
+trap 'ACTION=tap' USR1
+trap 'ACTION=exit' TERM
+lua input.lua "$TOUCH_SCREEN" touch $$ "$RUN" "$ROTATE" & TOUCH_PID=$!
+lua input.lua "$PAGE_SENSORS" key $$ "$RUN" "$ROTATE" & SENSORS_PID=$!
+log "start release=$RELEASE version=$BUILD power=$POWER refresh=$REFRESH battery=$(powerd_get battLevel)"
+
+# --- Helpers
+
+nap() { # sleeps, but wakes up at once on a touch
+  sleep "$1" & NAP_PID=$!
+  wait $NAP_PID
+  kill $NAP_PID 2>/dev/null
+}
+
+connect() { # waits up to 30 seconds for Wi-Fi
+  wireless 1
+  n=0
+  while [ $n -lt 30 ]; do
+    [ "$(lipc-get-prop com.lab126.wifid cmState 2>/dev/null)" = CONNECTED ] && return 0
+    n=$((n + 1))
+    sleep 1
+  done
+  return 1
+}
+
+show_icon() { ./fbink -q -g "file=$RUN/state/$1.pgm,$(cat "state/$1.pos" 2>/dev/null)" >/dev/null 2>&1; }
+show_panel() { ./fbink -q -g file="$RUN"/panel.pgm -f -W GC16 >/dev/null 2>&1; }
+draw_panel() {
+  panel render "$RUN"/panel.pgm "$BATTERY" 2>error
+  drawn=$?
+  if [ $drawn != 0 ]; then
+    log "render failed: $(head -c 300 error)"
+    RESULT=nodraw
+  fi
+  [ $drawn = 0 ] || [ $drawn = 3 ] && show_panel # 3 = there is at least a message
+}
+
+save_settings() { # keeps the choices made on the screen and with the page sensors for the next start
+  level=$(cat brightness 2>/dev/null)
+  if [ -n "$level" ] && [ "$level" != "$(setting BRIGHTNESS)" ]; then
+    { grep -v '^BRIGHTNESS=' settings.txt 2>/dev/null; echo "BRIGHTNESS=$level"; } > settings.new
+    mv settings.new settings.txt
+  fi
+  [ -f settings.txt ] || return 0
+  cmp -s settings.txt "$SRC"/settings.txt || cp settings.txt "$SRC"/settings.txt 2>/dev/null
+}
+
+open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minute without a touch
+  show_icon gearbusy
+  : > modal
+  rm -f result
+  now > active
+  panel_version=${RELEASE:-$BUILD}
+  lua "$RUN"/main.lua settings "$WINDOW_TOUCHES" "$1" "$2" "$panel_version" "$(powerd_get battLevel)" 2>error & WINDOW_PID=$!
+  while kill -0 $WINDOW_PID 2>/dev/null; do
+    nap 1
+    active=$(cat active)
+    [ $(($(now) - ${active:-0})) -gt "$WINDOW_TIMEOUT" ] && kill $WINDOW_PID 2>/dev/null
+  done
+  [ -s error ] && log "settings failed: $(head -c 300 error)"
+  rm -f modal
+  ACTION=
+  save_settings
+  REFRESH=$(setting REFRESH_MINUTES)
+  case "$(cat result 2>/dev/null)" in
+    exit) ACTION="exit" ;;
+    refresh) ACTION=refresh ;;
+    redraw) draw_panel ;;
+    *) show_panel ;;
+  esac
+}
+
+by_midnight() { # the time in $1, or midnight if that comes first, because the date changes then
+  midnight=$(cat state/midnight 2>/dev/null)
+  if [ "${midnight:-0}" -gt $(($(now) + 5)) ] && [ "$midnight" -lt "$1" ]; then echo "$midnight"; else echo "$1"; fi
+}
+
+wait_until() { # serves taps until the time in $1. Ends early when ACTION is refresh or exit
+  end=$1
+  while :; do
+    if [ "$ACTION" = tap ]; then
+      ACTION=
+      read -r target tap_x tap_y < tap
+      log "tap $target $tap_x $tap_y"
+      if [ "$target" = settings ]; then
+        old_refresh=$REFRESH
+        open_settings "$tap_x" "$tap_y"
+        if [ "$old_refresh" != "$REFRESH" ] && [ $RESULT = ok ] && [ "$end" = "$NEXT" ]; then
+          NEXT=$(by_midnight $((STARTED + REFRESH * 60)))
+          end=$NEXT
+        fi
+      else
+        ACTION=refresh
+      fi
+    fi
+    [ -n "$ACTION" ] && return
+    left=$((end - $(now)))
+    [ $left -le 0 ] && return
+    [ $left -gt 30 ] && left=30 # a touch just before the sleep would otherwise wait for the next one
+    nap $left
+  done
+}
+
+sleep_until_next() { # saves the battery. The power button wakes the Kindle early
+  wait_until $(($(now) + 20)) # time to react before it sleeps
+  [ -n "$ACTION" ] && return
+  wireless 0
+  slept_from=$(now)
+  rtcwake -d /dev/rtc1 -m no -s "$WAIT" >/dev/null 2>&1 && echo mem > /sys/power/state 2>/dev/null
+  slept=$(($(now) - slept_from))
+  log "slept=${slept}s of ${WAIT}s"
+  left=$((WAIT - slept))
+  [ $left -le 30 ] && return
+  if [ $slept -lt 5 ]; then wait_until $(($(now) + left)) # this model did not go to sleep
+  else wait_until $(($(now) + 60)); fi                    # somebody woke it up
+}
+
+# --- Main loop
+
+NEXT=0
+while [ "$ACTION" != exit ]; do
+  [ "$ACTION" = refresh ] && show_icon busy
+  ACTION=
+  if [ -s keys ]; then
+    log "page sensors: $(tr '\n' ' ' < keys | head -c 300)"
+    rm -f keys
+  fi
+  save_settings
+
+  STARTED=$(now)
+  RESULT=ok
+  connect || RESULT=nowifi
+  if [ $RESULT = ok ] && [ -n "$UPDATE_URL" ] && sh update.sh "$UPDATE_URL" "$SRC" "$RUN"; then
+    trap '' USR1 TERM
+    kill $TOUCH_PID $SENSORS_PID 2>/dev/null
+    rm -f pid
+    cd / || exit 1
+    trap - USR1 TERM
+    exec sh "$SRC"/run.sh # start the new version
+  fi
+  if [ $RESULT = ok ]; then panel fetch || RESULT=nodata; fi
+  FETCHED=$(now)
+
+  BATTERY=$(powerd_get battLevel)
+  CHARGING=$(powerd_get isCharging)
+  draw_panel
+  DRAWN=$(now)
+  log "update=$RESULT light=$(cat brightness)/$(powerd_get flIntensity) battery=$BATTERY charging=$CHARGING" \
+    "fetch=$((FETCHED - STARTED))s draw=$((DRAWN - FETCHED))s"
+
+  WAIT=300 # try again soon after a failure
+  [ $RESULT = ok ] && WAIT=$((REFRESH * 60 - DRAWN + STARTED))
+  [ $WAIT -lt 60 ] && WAIT=60
+  NEXT=$(by_midnight $(($(now) + WAIT)))
+  WAIT=$((NEXT - $(now)))
+
+  # A second tap while the data was loading does not load it again
+  [ "$ACTION" = tap ] && grep -q refresh tap && ACTION=
+  MODE=$POWER
+  if [ "$POWER" = auto ]; then
+    MODE=battery
+    [ "$CHARGING" = 1 ] && MODE=awake
+  fi
+  if [ "$MODE" = battery ]; then sleep_until_next; else wait_until "$NEXT"; fi
+done
+
+save_settings # and give_back does the rest

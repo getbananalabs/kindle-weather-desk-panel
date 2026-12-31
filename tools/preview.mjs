@@ -1,0 +1,57 @@
+// Draws the panel on this computer with made-up weather, without a Kindle: npm run preview
+// Pictures go into the folder preview, or into the folder given as the first argument.
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { at, forecast, HOUR, rainIn, writeState } from '../tests/lib/sample.mjs';
+import { chrome, dataUrl } from './lib/chrome.mjs';
+import { landscapePng } from './lib/png.mjs';
+import { PANEL, ROOT } from './lib/project.mjs';
+
+const output = path.resolve(process.argv[2] || path.join(ROOT, 'preview'));
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panel-preview-'));
+const RELEASE = fs.readFileSync(path.join(PANEL, 'release'), 'utf8').trim();
+const now = at('2027-05-14T10:12', 2 * HOUR);
+
+function lua(args, settings) {
+  const config = path.join(folder, 'config.txt');
+  fs.writeFileSync(config, settings);
+  const { status, stderr } = spawnSync(process.env.LUA || 'lua', [path.join(folder, 'panel/main.lua'), ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, PANEL_STATE: folder, PANEL_CONFIG: config, PANEL_SETTINGS: path.join(folder, 'none'), PANEL_NOW: String(now) },
+  });
+  if (status !== 0) throw new Error(stderr || 'Lua was not found. Install it or set LUA to its path.');
+}
+
+function device(screen, file) {
+  const html = fs.readFileSync(fileURLToPath(new URL('assets/device.html', import.meta.url)), 'utf8');
+  chrome(html.replace('SCREEN', dataUrl('image/png', screen)),
+    [`--screenshot=${file}`, '--window-size=1960,1420', '--default-background-color=00000000']);
+}
+
+try {
+  fs.mkdirSync(output, { recursive: true });
+  fs.cpSync(PANEL, path.join(folder, 'panel'), { recursive: true }); // the settings window writes next to itself
+  fs.writeFileSync(path.join(folder, 'panel/brightness'), '10');
+  writeState(folder, {
+    now, weather: forecast(now, { change: rainIn([9, 10]) }), extra: { lat: 50.08, lon: 14.44, air: 2, temperature: 16.4 },
+  });
+  for (const [name, settings] of [['english', 'LANGUAGE=en\n'], ['czech', 'LANGUAGE=cs\n']]) {
+    const image = path.join(folder, 'panel.pgm'), screen = path.join(output, `${name}.png`);
+    lua(['render', image], settings);
+    fs.writeFileSync(screen, landscapePng(fs.readFileSync(image)));
+    device(screen, path.join(output, `kindle-${name}.png`));
+  }
+  lua(['settings', '/dev/null', '1363', '75', RELEASE, '94'], 'LANGUAGE=en\n');
+  // The window is saved on its own, so put it over the panel
+  const panel = fs.readFileSync(path.join(output, 'english.png')).toString('base64');
+  fs.writeFileSync(path.join(folder, 'window.png'), landscapePng(fs.readFileSync(path.join(folder, 'modal.pgm'))));
+  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:116px}</style>
+    <img src="data:image/png;base64,${panel}"><img src="${dataUrl('image/png', path.join(folder, 'window.png'))}">`,
+  [`--screenshot=${path.join(output, 'settings.png')}`, '--window-size=1448,1072']);
+  console.log(`Pictures are in ${output}`);
+} finally {
+  fs.rmSync(folder, { recursive: true, force: true });
+}
