@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { LUA, PANEL, temporary, texts } from './lib/panel.mjs';
 import { assertFits } from './lib/fits.mjs';
-import { at, DAY, forecast, homeAssistant, HOUR, writeState } from './lib/sample.mjs';
+import { at, DAY, details, forecast, homeAssistant, HOUR, writeState } from './lib/sample.mjs';
 
 const EVENING = at('2027-01-14T20:10', HOUR);
 
@@ -157,7 +157,7 @@ test('the picture fills the screen and has its name under it', t => {
   assert.notEqual(draw({ LANGUAGE: 'cs' })[0].text, all[0].text);
 });
 
-test('texts over a dark picture can be read', t => {
+test('only low battery is written over the picture, never a warning', t => {
   const folder = temporary(t);
   writeState(folder, { now: EVENING });
   const files = { screen: 'picture', picture_day: '0114', 'picture.pgm': Buffer.concat([PICTURE.subarray(0, 17), Buffer.alloc(1072 * 1448, 20)]) };
@@ -169,8 +169,17 @@ test('texts over a dark picture can be read', t => {
   texts({ folder, now: EVENING, battery: 12 });
   assert.ok(Math.min(...middle()) < 20 && Math.max(...middle()) > 200, 'battery');
   fs.writeFileSync(path.join(folder, 'warnings.json'), JSON.stringify([{ kind: 'wind', level: 2, from: EVENING, to: EVENING + 9 * HOUR }]));
-  texts({ folder, now: EVENING, config: { WARNINGS: 'czechia, Praha' } });
-  assert.ok(Math.min(...middle()) < 20 && Math.max(...middle()) > 200, 'warning');
+  const config = { WARNINGS: 'czechia, Praha' };
+  const warned = texts({ folder, now: EVENING, config });
+  assert.ok(middle().every(gray => gray === 20), 'the picture is not covered');
+  assert.deepEqual(warned, texts({ folder, now: EVENING }));
+  texts({ folder, now: EVENING, battery: 12, config });
+  assert.ok(Math.min(...middle()) < 20 && Math.max(...middle()) > 200, 'battery during a warning');
+  fs.writeFileSync(path.join(folder, 'details.json'), JSON.stringify(details(EVENING)));
+  for (const page of ['weather', 'details', 'sky', 'history']) {
+    fs.writeFileSync(path.join(folder, 'screen'), page);
+    assert.ok(texts({ folder, now: EVENING, config }).some(item => item.text === 'Strong wind'), page);
+  }
 });
 
 test('every day has a picture whose name fits, in both languages', () => {

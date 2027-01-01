@@ -76,7 +76,7 @@ A firmware update from Amazon can remove the jailbreak. The guide above explains
 | Press the right or left page sensor | Makes the light brighter or dimmer |
 | Hold a finger on the screen for 2 seconds | Closes the panel |
 
-The line at the bottom tells you when to expect rain or snow in the next 24 hours. From 6 PM to 5 AM, the line above the hours says what to expect in the morning: the temperature, the weather, icy roads and frost on cars. The last two are estimated from the forecast, so still check the road yourself. An official weather warning takes the place of the line at the bottom while it lasts and up to 24 hours before it starts.
+The line at the bottom tells you when to expect rain or snow in the next 24 hours. From 6 PM to 5 AM, the line above the hours says what to expect in the morning: the temperature, the weather, icy roads and frost on cars. The last two are estimated from the forecast, so still check the road yourself. An official weather warning takes the place of the line at the bottom while it lasts and up to 24 hours before it starts. Only the picture of the day stays without it.
 
 ## Screens and warnings
 

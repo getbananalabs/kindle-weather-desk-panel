@@ -35,7 +35,7 @@ function M.draw(p)
   local canvas, day = p.canvas, files.read(p.state .. "/picture_day")
   if not day or not canvas.picture(p.state .. "/picture.pgm") then return nil, p.texts.nopicture end
   p.dots()
-  p.box_y = 838 -- a warning goes over the picture, so that the name of the picture stays
+  p.box_y = 838 -- low battery is the only thing written over the picture
   local title, about, words = caption(p, day)
   if title then
     local room = RIGHT - LEFT - canvas.width("label", about) - 40

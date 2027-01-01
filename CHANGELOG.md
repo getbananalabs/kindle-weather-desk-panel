@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1
+
+- The picture of the day stays clean: official weather warnings no longer cover it. They are still on all the other screens
+
+To update, copy the files from the new folder `weatherpanel` into the old one and keep your `config.txt`, `settings.txt` and `update.pem`, or run `npm run send`.
+
 ## 1.4.0
 
 - **Picture of the day**, a new screen: a different print, drawing or painting for every day of the year, with a few words about it. They come from the open collection of the [Cleveland Museum of Art](https://www.clevelandart.org/art/collection/search). [See all 366](docs/pictures.md)

@@ -283,19 +283,17 @@ local function draw_warning(p, low_battery)
     style, rest = candidate[1], candidate[2]
     if canvas.width("value2", name) + 14 + canvas.width(style, rest) <= space then break end
   end
-  local y = p.box_y or BOX_Y
   local width = math.ceil(84 + canvas.width("value2", name) + 14 + canvas.width(style, rest) + 26)
-  if p.box_y then canvas.clear(LEFT, y, width, BOX_HEIGHT) end -- there is a picture under it
-  canvas.image("warning", LEFT + 20, y + 11)
-  canvas.text("value2", LEFT + 84, y + 50, name)
-  canvas.text(style, LEFT + 98 + canvas.width("value2", name), y + 50, rest)
-  canvas.invert(LEFT, y, width, BOX_HEIGHT, 16)
+  canvas.image("warning", LEFT + 20, BOX_Y + 11)
+  canvas.text("value2", LEFT + 84, BOX_Y + 50, name)
+  canvas.text(style, LEFT + 98 + canvas.width("value2", name), BOX_Y + 50, rest)
+  canvas.invert(LEFT, BOX_Y, width, BOX_HEIGHT, 16)
   return true
 end
 
 local function draw_bottom_line(p, line)
   local low = p.battery and p.battery <= LOW_BATTERY and p.texts.battery:format(p.battery) or nil
-  if draw_warning(p, low) then return end
+  if not p.box_y and draw_warning(p, low) then return end -- the picture stays without warnings
   if low and p.box_y then -- over a picture
     local width = math.ceil(p.canvas.width("value2", low)) + 52
     p.canvas.clear(LEFT, p.box_y, width, BOX_HEIGHT)
