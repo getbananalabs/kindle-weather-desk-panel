@@ -6,7 +6,8 @@ Give an old Kindle a second life as a calm weather panel for your desk. It shows
 
 - **Runs on the Kindle itself.** No server, no account, no API key. The Kindle downloads the forecast and draws the screen on its own.
 - **Nothing private on display.** No calendar, no messages, not even the name of your town, so it can stand where anybody sees it.
-- **Works by touch.** Tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
+- **You choose what it shows.** Besides the weather, there is a screen with details, one with this day in history, and official weather warnings. Turn off what you do not want.
+- **Works by touch.** Move a finger sideways to turn the screens, tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
 - **Your own readings if you have them.** The temperature, the air quality or all the weather can come from your Home Assistant.
 - **Updates over Wi-Fi.** Change the panel on your computer and the Kindle picks up the signed version by itself.
 
@@ -15,6 +16,10 @@ The pictures on this page show sample data.
 | Settings on the screen | In Czech, with name days |
 |---|---|
 | ![The settings window](docs/settings.png) | ![The panel in Czech](docs/czech.png) |
+
+| Weather details | This day in history |
+|---|---|
+| ![Temperature, precipitation and wind for 36 hours](docs/details.png) | ![Events that happened on this day](docs/history.png) |
 
 ## What you need
 
@@ -46,12 +51,27 @@ A firmware update from Amazon can remove the jailbreak. The guide above explains
 
 | Do this | And it |
 |---|---|
+| Move a finger left or right | Shows the next or the previous screen |
 | Tap the screen | Downloads new data |
-| Tap the gear | Opens the settings: brightness, update interval, language, exit |
+| Tap the gear | Opens the settings: brightness, update interval, screens, language, exit |
 | Press the right or left page sensor | Makes the light brighter or dimmer |
 | Hold a finger on the screen for 2 seconds | Closes the panel |
 
-The line at the bottom tells you when to expect rain or snow in the next 24 hours.
+The line at the bottom tells you when to expect rain or snow in the next 24 hours. An official weather warning takes its place while it lasts and up to 24 hours before it starts.
+
+## Screens and warnings
+
+Choose them in the settings under **Screens**, or in `config.txt`:
+
+- `weather` – the main screen
+- `details` – the next 36 hours: temperature, precipitation and wind gusts, then the UV index, humidity, pressure and pollen. Pollen is available only in Europe. This screen always uses Open-Meteo, so with `WEATHER_SOURCE=home-assistant` it is off until you turn it on
+- `history` – about six events that happened on this day. They are stored on the Kindle, not downloaded
+
+Warnings come from the national weather services in Europe through [MeteoAlarm](https://meteoalarm.org). Write the country and your area, for example `WARNINGS=czechia, Praha`. The country is the end of the address of its feed, such as `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia`. Write the area exactly as the feed does. It lists only areas with a warning at the moment. In Czechia the areas are the municipalities with extended powers, such as `Brno` or `Kladno`.
+
+![A warning on the main screen](docs/warning.png)
+
+The panel is not a safety device. It downloads warnings only as often as the weather, and it cannot show one that did not arrive.
 
 ## Settings
 
@@ -63,6 +83,8 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LATITUDE`, `LONGITUDE` | `50.08`, `14.44` | Exact place, used instead of the town |
 | `LANGUAGE` | `en`, `cs` | English or Czech. [Add your own](docs/languages.md) |
 | `WEATHER_SOURCE` | `open-meteo`, `home-assistant` | Where the forecast comes from. [Set up Home Assistant](docs/home-assistant.md) |
+| `SCREENS` | `weather, details, history` | [Which screens to show](#screens-and-warnings) and in what order |
+| `WARNINGS` | `czechia, Praha` | Country and area for [official warnings](#screens-and-warnings). Empty = none |
 | `UNITS` | `metric`, `imperial` | Celsius or Fahrenheit |
 | `CLOCK` | `24`, `12` | 24-hour or 12-hour clock |
 | `REFRESH_MINUTES` | `10` or more | How often to download new data |
@@ -75,7 +97,7 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LOCAL_DATA_URL` | `http://…` | [Home Assistant and your own readings](docs/home-assistant.md) |
 | `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |
 
-Brightness, update interval and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
+Brightness, update interval, screens and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
 
 ## Front light
 
@@ -95,9 +117,11 @@ At 20% or less, the panel shows the battery level at the bottom.
 
 ## Where the data comes from
 
-Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
+The weather details always come from Open-Meteo. Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
 
-The Kindle asks over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. No passwords or tokens are ever sent, so do not put any into the settings.
+Warnings come from [MeteoAlarm](https://meteoalarm.org), a service of EUMETNET, the network of European national weather services. Delays between this panel and MeteoAlarm are possible, so for the latest warnings use [meteoalarm.org](https://meteoalarm.org) or your national weather service. The events in history were chosen and shortened from [Wikipedia](https://en.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Kindle asks for the weather over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. Warnings are downloaded over HTTPS with the certificates in `assets/certificates.txt`, always for the whole country. No passwords or tokens are ever sent, so do not put any into the settings.
 
 ## How it works
 
@@ -105,7 +129,9 @@ The Kindle asks over plain HTTP, because the certificates in old firmware are ou
 |---|---|
 | `kindle/weatherpanel/run.sh` | Stops the Kindle interface, runs the main loop and puts everything back at the end |
 | `weather.lua`, `homeassistant.lua` | Download the forecast, air quality and your own readings |
-| `screen.lua`, `shapes.lua` | Lay out the weather, the sun and the moon |
+| `warnings.lua` | Downloads and picks official warnings |
+| `screen.lua`, `shapes.lua` | Lay out the main screen, the sun and the moon |
+| `details.lua`, `history.lua` | Lay out the other two screens |
 | `draw.lua` | Draws text and icons into an image in memory. `fbink` from the jailbreak shows it |
 | `input.lua`, `touch.lua`, `settings.lua` | Read the touch screen and the page sensors, show the settings |
 | `update.sh` | Checks and installs signed updates |
@@ -141,7 +167,7 @@ If you try another Kindle, please [open an issue](https://github.com/getbananala
 
 ## License
 
-[MIT](LICENSE). Two parts have their own license: the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
+[MIT](LICENSE). Three parts have their own license: the events in history ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from Wikipedia), the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
 
 The idea came from [re-kindle](https://github.com/abdenourgnx/re-kindle). Thanks to [KindleModding](https://kindlemodding.org) and to the authors of [FBInk](https://github.com/NiLuJe/FBInk) and [KOReader](https://github.com/koreader/koreader), without whom old Kindles would stay closed.
 

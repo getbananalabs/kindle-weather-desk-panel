@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fakeWeb } from './lib/bin.mjs';
 import { main, temporary } from './lib/panel.mjs';
-import { at, forecast, homeAssistant, HOUR } from './lib/sample.mjs';
+import { at, details, forecast, homeAssistant, HOUR } from './lib/sample.mjs';
 
 const NOW = at('2027-05-14T10:12', 2 * HOUR);
 const PLACES = {
@@ -146,4 +146,50 @@ test('strange data from Home Assistant leads to Open-Meteo, never to an error', 
     assert.match(stdout, /instead of Home Assistant: /);
     assert.ok(requests.some(url => url.includes('//api.open-meteo')));
   }
+});
+
+const entry = ({ title = 'Orange Wind Warning', area = 'Hlavní město Praha', from = '2027-05-14T17:00:00+00:00', to = '2027-05-15T10:59:59+00:00', status = 'Actual' }) => `<entry>
+  <cap:areaDesc>${area}</cap:areaDesc><cap:expires>${to}</cap:expires><cap:onset>${from}</cap:onset><cap:message_type>Alert</cap:message_type>
+  <cap:status>${status}</cap:status><author><name>meteoalarm.org</name></author><title>${title} issued for Czechia - ${area}</title></entry>`;
+const feed = (...entries) => `<?xml version="1.0"?><feed>${entries.map(entry).join('')}</feed>`;
+
+test('reads official warnings for one area', t => {
+  const config = { WARNINGS: 'Czechia, Praha', LATITUDE: '50', LONGITUDE: '14' };
+  const result = fetchData(t, { ...WEB, warnings: feed(
+    {}, {}, { title: 'Yellow Snow-ice Warning' }, { title: 'Red Thunderstorm Warning', area: 'Středočeský kraj (Praha-východ, Kladno)' },
+    { title: 'Red Fog Warning', status: 'Test' }, { title: 'Yellow High-temperature Warning', from: 'nonsense' },
+    { title: 'Yellow Rain-flood Warning', area: 'Kraj (Kladno, Praha, Brno)' },
+  ) }, config);
+  const file = path.join(result.folder, 'warnings.json');
+  const times = { from: at('2027-05-14T17:00', 0), to: at('2027-05-15T11:00', 0) - 1 };
+  const expected = [{ kind: 'wind', level: 2, ...times }, { kind: 'snow', level: 1, ...times }, { kind: 'flood', level: 1, ...times }];
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), expected);
+  assert.ok(result.requests.includes('https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia'));
+
+  const lost = fetchData(t, { ...WEB, warnings: 'Service unavailable' }, config, result.folder);
+  assert.equal(lost.status, 0, 'the weather does not need them');
+  assert.match(lost.stdout, /no weather warnings/);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).length, 3, 'the last ones stay');
+  const cut = fetchData(t, { ...WEB, warnings: feed({}).slice(0, -7) }, config, result.folder);
+  assert.match(cut.stdout, /not complete/);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).length, 3, 'half of a feed changes nothing');
+  const count = (area, WARNINGS) => {
+    fetchData(t, { ...WEB, warnings: feed({ area }) }, { ...config, WARNINGS }, result.folder);
+    return JSON.parse(fs.readFileSync(file, 'utf8')).length;
+  };
+  assert.equal(count('Kraj (Nový Jičín, Opava)', 'czechia, Jičín'), 0);
+  assert.equal(count('Kraj (Opava, Jičín)', 'czechia, Jičín'), 1);
+  fetchData(t, { ...WEB, warnings: feed() }, config, result.folder);
+  assert.equal(fs.readFileSync(file, 'utf8'), '[]');
+
+  const off = fetchData(t, WEB, { ...config, WARNINGS: '' });
+  assert.ok(!off.requests.some(url => url.includes('meteoalarm')));
+});
+
+test('downloads details only for the screen that shows them', t => {
+  const web = { ...WEB, details: details(NOW), pollen: { current: { birch_pollen: 3 } } };
+  const on = fetchData(t, web);
+  assert.ok(on.exists('details.json') && on.exists('pollen.json'));
+  const off = fetchData(t, web, { SCREENS: 'weather, history' });
+  assert.ok(!off.exists('details.json') && !off.requests.some(url => url.includes('wind_gusts')));
 });

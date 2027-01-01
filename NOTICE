@@ -6,6 +6,11 @@ The MIT license in the file LICENSE covers everything except:
 - Jost typeface: tools/assets/Jost-*.woff2 and the letters drawn from it in
   kindle/weatherpanel/assets. SIL Open Font License 1.1, see
   tools/assets/Jost-OFL.txt
+- This day in history: kindle/weatherpanel/assets/history-*.txt. Chosen,
+  shortened and reworded from Wikipedia (the pages of the days of the year
+  in English and Czech, and Selected anniversaries), copyright its authors.
+  Creative Commons Attribution-ShareAlike 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/
 - Banana from Noto Emoji, copyright Google LLC: tools/assets/banana.svg,
   also drawn, in gray, in the footer of the panel. Its README names the
   Apache License 2.0 for images, its LICENSE file holds the SIL Open Font

@@ -130,6 +130,21 @@ end
 
 function M.width(style, text) return layout(style, text) end
 
+-- Splits a text into lines that fit
+function M.wrap(style, text, max)
+  local lines, line = {}, nil
+  for word in text:gmatch("%S+") do
+    local longer = line and line .. " " .. word or word
+    if line and M.width(style, longer) > max then
+      lines[#lines + 1] = line
+      longer = word
+    end
+    line = longer
+  end
+  lines[#lines + 1] = line
+  return lines
+end
+
 -- The first of the styles in which the text fits, or the last one
 function M.fit(max, text, ...)
   local style
@@ -150,9 +165,32 @@ end
 
 -- Shapes
 
-function M.rect(x, y, w, h)
-  local black = string.rep("\0", h)
-  put(x, y, w, h, function() return black end)
+-- gray: 0 = black, which is the default
+function M.rect(x, y, w, h, gray)
+  local pixels_of_column = string.rep(string.char(gray or 0), h)
+  put(x, y, w, h, function() return pixels_of_column end)
+end
+
+-- A curve over a gray area. tops = the y of the curve in every column, bottom = the y where the area ends
+function M.graph(x, tops, bottom, gray, line)
+  for i = 1, #tops do
+    local slope = ((tops[i + 1] or tops[i]) - (tops[i - 1] or tops[i])) / 2
+    local half = line / 2 * sqrt(1 + slope * slope)
+    local top, last = floor(tops[i] - half), nil
+    local column = {}
+    for y = bottom - 1, top, -1 do
+      local above, below = y + 1 - (tops[i] - half), tops[i] + half - y -- how much of the pixel is in the line
+      if below <= 0 then last = y
+      else
+        local cover = math.max(0, math.min(1, above, below))
+        local under = y + .5 > tops[i] and gray or 255
+        column[#column + 1] = string.char(round(under * (1 - cover)))
+      end
+    end
+    local area = last and string.rep(string.char(gray), bottom - last) or ""
+    local pixels_of_column = area .. table.concat(column)
+    put(x + i - 1, top, 1, #pixels_of_column, function() return pixels_of_column end)
+  end
 end
 
 -- shade(px, py) returns 0 (black) to 255 (white) for the center of each pixel

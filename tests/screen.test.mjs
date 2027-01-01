@@ -4,15 +4,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { main, temporary, texts } from './lib/panel.mjs';
-import { at, DAY, forecast, homeAssistant, HOUR, rainIn, writeState } from './lib/sample.mjs';
+import { at, DAY, details, forecast, homeAssistant, HOUR, rainIn, writeState } from './lib/sample.mjs';
 
 const SUMMER = 2 * HOUR;
 const MORNING = at('2027-05-14T10:12', SUMMER);
 const EVENING = at('2027-05-14T21:40', SUMMER);
 
-function screen(t, { now = MORNING, change, config, battery, ...state } = {}) {
+function screen(t, { now = MORNING, change, config, battery, page, details: data, pollen, warnings, ...state } = {}) {
   const folder = temporary(t);
   writeState(folder, { now, weather: forecast(now, { change }), ...state });
+  const files = { screen: page, 'details.json': data, 'pollen.json': pollen, 'warnings.json': warnings };
+  for (const [name, content] of Object.entries(files)) {
+    if (content) fs.writeFileSync(path.join(folder, name), typeof content === 'string' ? content : JSON.stringify(content));
+  }
   const all = texts({ folder, now, config, battery });
   return { folder, all, says: text => all.some(item => item.text === text), last: all.at(-1).text };
 }
@@ -166,7 +170,7 @@ test('says so when the forecast has holes', t => {
   writeState(folder, { now: MORNING, weather: forecast(MORNING, { change }) });
   const { status, stderr } = main(['render', path.join(folder, 'x.pgm')], { folder, now: MORNING });
   assert.equal(status, 3);
-  assert.match(stderr, /screen.lua/);
+  assert.match(stderr, /\.lua:\d+/);
   assert.equal(texts({ folder, now: MORNING }).at(-2).text, 'Weather could not be loaded');
 });
 
@@ -227,4 +231,125 @@ test('the footer can be turned off', t => {
   };
   assert.ok(corner('on') > 500);
   assert.equal(corner('off'), 0);
+});
+
+const WIND = { kind: 'wind', level: 1, from: at('2027-05-14T19:00', SUMMER), to: at('2027-05-15T13:00', SUMMER) - 1 };
+const PRAGUE = { WARNINGS: 'czechia, Praha' };
+
+test('an official warning takes the place of the sentence about rain', t => {
+  const last = (warnings, options) => screen(t, { warnings, config: { ...PRAGUE, ...options?.config }, ...options }).all.slice(-2).map(item => item.text);
+  assert.deepEqual(last([WIND]), ['Strong wind', 'today 19:00 – tomorrow 13:00']);
+  assert.deepEqual(last([WIND], { config: { ...PRAGUE, LANGUAGE: 'cs' } }), ['Silný vítr', 'dnes od 19:00, zítra do 13:00']);
+  assert.deepEqual(last([WIND], { config: { ...PRAGUE, CLOCK: '12' } }), ['Strong wind', 'today 7 PM – tomorrow 1 PM']);
+  assert.deepEqual(last([WIND], { now: EVENING }), ['Strong wind', 'until tomorrow 13:00']);
+  assert.deepEqual(last([WIND], { now: at('2027-05-15T08:00', SUMMER) }), ['Strong wind', 'until 13:00']);
+  assert.deepEqual(last([{ ...WIND, to: at('2027-05-14T23:00', SUMMER) }]), ['Strong wind', 'today 19:00–23:00']);
+  const red = { ...WIND, kind: 'storm', level: 3, from: MORNING - HOUR, to: MORNING + 2 * HOUR };
+  assert.deepEqual(last([WIND, red]), ['Storms', 'until 12:12, extreme risk, 1 more']);
+  assert.match(last([WIND], { battery: 9 })[1], /Battery 9%$/);
+
+  const nothing = (warnings, options) => assert.match(last(warnings, options)[1], /No rain/);
+  nothing([{ ...WIND, to: MORNING - 60 }]); // over
+  nothing([{ ...WIND, from: MORNING + 30 * HOUR, to: MORNING + 40 * HOUR }]); // too far
+  nothing([WIND], { config: { ...PRAGUE, SHOW_WARNINGS: 'off' } });
+  nothing([WIND], { config: { WARNINGS: '' } });
+});
+
+test('a warning never reaches the footer', t => {
+  for (const LANGUAGE of ['en', 'cs']) for (const CLOCK of ['12', '24']) {
+    for (const kind of ['wind', 'snow', 'storm', 'fog', 'heat', 'frost', 'coast', 'fire', 'avalanche', 'rain', 'flood', 'other']) {
+      for (const level of [1, 2, 3]) for (const before of [level - 1, 20]) {
+        const battery = level === 3 ? 9 : 80;
+        const from = at('2027-09-29T22:30', SUMMER); // long names of months
+        const warnings = [{ kind, level, from, to: from + 40 * HOUR }, { ...WIND, from, to: from + HOUR }];
+        const { all } = screen(t, { now: from - HOUR * before, warnings, battery, config: { ...PRAGUE, LANGUAGE, CLOCK } });
+        assertFits(all);
+        const { text, right } = all.at(-1);
+        assert.ok(right <= 918 - 26, `${all.at(-2).text} ${text} ends at ${right}`);
+        if (level > 1) assert.match(text, /risk|riziko/, 'the level');
+        if (level > 1) assert.match(text, /from|today|tomorrow|od |dnes/, 'the start');
+      }
+    }
+  }
+});
+
+test('the screen with details', t => {
+  const pollen = { current: { birch_pollen: 120, grass_pollen: 3, olive_pollen: 0 } };
+  const metric = screen(t, { page: 'details', details: details(MORNING), pollen, config: { LANGUAGE: 'cs' } });
+  for (const text of ['Podrobné počasí', 'Srážky, celkem 3,5 mm', 'Sobota', '5, střední', '60 %', '1010 hPa, klesá', 'bříza, hodně', '72', 'Open-Meteo']) {
+    assert.ok(metric.says(text), `${text} in ${metric.all.map(item => item.text)}`);
+  }
+  const imperial = screen(t, { page: 'details', details: details(MORNING), config: { UNITS: 'imperial', CLOCK: '12' } });
+  for (const text of ['Precipitation: 0.14 in', 'Wind gusts in mph, black from 40', '45', '29.83 inHg, falling', '1 PM']) {
+    assert.ok(imperial.says(text), `${text} in ${imperial.all.map(item => item.text)}`);
+  }
+  assert.ok(!imperial.says('Pollen'), 'no column without data');
+  assert.ok(screen(t, { page: 'details' }).says('No weather details yet'));
+});
+
+test('this day in history', t => {
+  const { all } = screen(t, { page: 'history' });
+  assert.equal(all[0].text, 'May 14');
+  const years = all.filter(item => item.style === 'title').slice(1).map(item => Number(item.text));
+  assert.ok(years.length >= 5, String(years));
+  assert.deepEqual(years, years.toSorted((a, b) => a - b));
+  // Without a forecast it still knows the date, from the last one
+  const folder = temporary(t);
+  for (const [name, text] of [['screen', 'history'], ['offset', '7200']]) fs.writeFileSync(path.join(folder, name), text);
+  assert.equal(texts({ folder, now: MORNING })[0].text, 'May 14');
+});
+
+test('details and history fit on every day of the year', t => {
+  const folder = temporary(t);
+  for (const LANGUAGE of ['en', 'cs']) for (let day = 0; day < 366; day++) {
+    const now = at('2028-01-01T00:30', HOUR) + day * DAY + (day % 24) * HOUR;
+    writeState(folder, { now });
+    fs.writeFileSync(path.join(folder, 'screen'), 'history');
+    const all = texts({ folder, now, config: { LANGUAGE } });
+    assertFits(all);
+    const events = all.filter(item => item.style === 'body');
+    assert.ok(all.filter(item => item.style === 'title').length > 4, `few events on day ${day}`);
+    assert.ok(Math.max(...events.map(item => item.y)) < 965);
+    if (day % 12) continue;
+    fs.writeFileSync(path.join(folder, 'screen'), 'details');
+    fs.writeFileSync(path.join(folder, 'details.json'), JSON.stringify(details(now, { swing: day % 30, low: day % 50 - 30 })));
+    fs.writeFileSync(path.join(folder, 'pollen.json'), JSON.stringify({ current: { mugwort_pollen: day } }));
+    const imperial = day % 24 ? { UNITS: 'imperial', CLOCK: '12' } : {};
+    assertFits(texts({ folder, now, config: { LANGUAGE, ...imperial } }));
+  }
+});
+
+test('everybody chooses the screens', t => {
+  const folder = temporary(t);
+  const now = MORNING;
+  writeState(folder, { now });
+  const first = SCREENS => texts({ folder, now, config: { SCREENS } })[0].text;
+  const turn = (direction, SCREENS) => main(['turn', direction], { folder, now, config: { SCREENS } }).status;
+  assert.equal(first('weather, history'), 'Friday');
+  assert.equal(turn('next', 'weather, history'), 0);
+  assert.equal(first('weather, history'), 'May 14');
+  assert.equal(first('weather'), 'Friday', 'a screen that is off is not drawn');
+  assert.equal(turn('next', 'weather, history'), 0);
+  assert.equal(first('weather, history'), 'Friday', 'around to the first one');
+  assert.equal(turn('previous', 'weather, details, history'), 0);
+  assert.equal(first('weather, details, history'), 'May 14');
+  assert.equal(turn('next', 'weather'), 1);
+  assert.equal(first('History, nonsense'), 'May 14');
+  assert.equal(first('nonsense'), 'Friday');
+});
+
+test('the panel is drawn again when a warning ends', t => {
+  const { folder } = screen(t, { warnings: [{ ...WIND, from: MORNING - HOUR, to: MORNING + HOUR }], config: PRAGUE });
+  assert.equal(Number(fs.readFileSync(path.join(folder, 'midnight'))), MORNING + HOUR + 10);
+});
+
+test('details live with holes and say when they are old', t => {
+  const data = details(MORNING);
+  data.hourly.temperature_2m[12] = data.hourly.temperature_2m[13] = data.hourly.temperature_2m[20] = null;
+  const { folder, says } = screen(t, { page: 'details', details: data });
+  assert.ok(says('Next 36 hours'));
+  fs.writeFileSync(path.join(folder, 'details_fetched'), String(MORNING - 2 * DAY));
+  assert.ok(!texts({ folder, now: MORNING }).some(item => item.text === 'Next 36 hours'));
+  data.hourly.temperature_2m.fill(null);
+  assert.ok(screen(t, { page: 'details', details: data }).says('No weather details yet'));
 });

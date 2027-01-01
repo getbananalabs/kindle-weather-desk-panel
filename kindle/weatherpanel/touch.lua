@@ -1,8 +1,8 @@
 -- Reads the raw input devices of the Kindle (struct input_event on 32-bit ARM, 16 bytes).
 local M = {}
 
-local EV_KEY, EV_ABS = 1, 3
-local BTN_TOUCH, ABS_X, ABS_Y, ABS_TRACKING_ID = 330, 53, 54, 57
+local EV_SYN, EV_KEY, EV_ABS = 0, 1, 3
+local BTN_TOUCH, ABS_SLOT, ABS_X, ABS_Y, ABS_TRACKING_ID = 330, 47, 53, 54, 57
 local LIFTED = 4294967295 -- tracking id -1
 local LONG_SIDE, SHORT_SIDE = 1448, 1072
 
@@ -23,25 +23,31 @@ function M.events(device)
   end
 end
 
--- Returns a function that waits for one touch and gives x and y on the portrait screen and its length in
--- seconds. The screen reports a position only when it changes, so the last one has to be remembered.
+-- Returns a function that waits for one touch and gives x and y on the portrait screen, its length in
+-- seconds and the x and y where it began. The screen reports a position only when it changes, so the last one has to be remembered.
 function M.touches(device, x, y)
-  local next_event, down = M.events(device), nil
+  local next_event, down, from_x, from_y = M.events(device), nil, nil, nil
   if not next_event then return nil end
+  local finger = 0
   return function()
     while true do
       local kind, code, value, time = next_event()
       if not kind then return nil end
-      if kind == EV_ABS and code == ABS_X then x = value
+      if kind == EV_ABS and code == ABS_SLOT then finger = value
+      elseif kind == EV_ABS and finger > 0 then code = nil -- only the first finger counts
+      elseif kind == EV_ABS and code == ABS_X then x = value
       elseif kind == EV_ABS and code == ABS_Y then y = value
+      elseif kind == EV_SYN then -- the end of one report, the first one says where the finger came down
+        if down and not from_x then from_x, from_y = x or 0, y or 0 end
       elseif (kind == EV_KEY and code == BTN_TOUCH) or (kind == EV_ABS and code == ABS_TRACKING_ID) then
         local pressed = value ~= (kind == EV_KEY and 0 or LIFTED)
         if pressed then
           down = down or time
         elseif down then
           local length = time - down
-          down = nil
-          return x or 0, y or 0, length
+          local start_x, start_y = from_x or x or 0, from_y or y or 0
+          down, from_x, from_y = nil, nil, nil
+          return x or 0, y or 0, length, start_x, start_y
         end
       end
     end

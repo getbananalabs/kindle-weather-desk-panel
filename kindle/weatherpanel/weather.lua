@@ -1,7 +1,7 @@
 -- Downloads the weather and air quality into the state folder.
 -- Plain http on purpose: the certificates in old Kindle firmware are out of date.
 local files, json, unix_time = require("files"), require("json"), require("dates")
-local homeassistant = require("homeassistant")
+local homeassistant, warnings = require("homeassistant"), require("warnings")
 local M = {}
 
 local GEOCODING = "http://geocoding-api.open-meteo.com/v1/search?count=10&name="
@@ -10,6 +10,11 @@ local FORECAST = "http://api.open-meteo.com/v1/forecast?forecast_days=8"
   .. "&hourly=temperature_2m,weather_code,is_day,precipitation,snowfall,precipitation_probability"
   .. "&daily=weather_code,sunrise,sunset&"
 local AIR_QUALITY = "http://air-quality-api.open-meteo.com/v1/air-quality?current=european_aqi&"
+-- For the screen with details, whatever the source of the other weather is
+local DETAILS = "http://api.open-meteo.com/v1/forecast?forecast_days=4&hourly=temperature_2m,precipitation,wind_gusts_10m"
+  .. ",uv_index,relative_humidity_2m,pressure_msl&"
+local POLLEN = "http://air-quality-api.open-meteo.com/v1/air-quality"
+  .. "?current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&"
 local THINGSPEAK = "http://api.thingspeak.com/channels/%s/feeds/last.json"
 local OLDEST_READING = 3 * 3600 -- a sensor that has been silent for longer is ignored
 
@@ -17,12 +22,17 @@ local function encode(text)
   return (text:gsub("[^%w%-_%.]", function(c) return string.format("%%%02X", c:byte()) end))
 end
 
-local function download(url, state)
+local function download_text(url, state, options)
   local path = state .. "/download"
   os.remove(path)
-  os.execute("curl -s -f -L -m 25 -o '" .. path .. "' '" .. url:gsub("'", "%%27") .. "'")
+  os.execute("curl -s -f -L -m 25 " .. (options or "") .. " -o '" .. path .. "' '" .. url:gsub("'", "%%27") .. "'")
   local text = files.read(path)
   os.remove(path)
+  return text
+end
+
+local function download(url, state)
+  local text = download_text(url, state)
   local data = json(text)
   return type(data) == "table" and data or nil, text
 end
@@ -76,7 +86,8 @@ local function own_readings(conf, state, now)
 end
 
 -- Returns true when there is a new forecast. note = a function that takes a message for the log
-function M.fetch(conf, state, now, note)
+function M.fetch(config, state, now, note, assets)
+  local conf = config.conf
   local lat, lon = coordinates(conf, state)
   os.remove(state .. "/noplace")
   if not lat then
@@ -114,6 +125,21 @@ function M.fetch(conf, state, now, note)
   add("temperature", "%.2f", celsius(own.temperature))
   add("feels", "%.2f", celsius(own.feels_like))
   files.write(state .. "/extra.json", "{" .. table.concat(fields, ",") .. "}")
+
+  if config.has_screen("details") then
+    local details, text = download(DETAILS .. position, state)
+    if details and details.hourly then
+      files.write(state .. "/details.json", text)
+      files.write(state .. "/details_fetched", string.format("%d", now))
+      local pollen, pollen_text = download(POLLEN .. position, state)
+      if pollen and pollen.current then files.write(state .. "/pollen.json", pollen_text)
+      else os.remove(state .. "/pollen.json") end
+    end
+  end
+  -- These servers only speak https. The certificates in the Kindle are old, so the panel brings its own
+  warnings.fetch(conf, state, function(url)
+    return download_text(url, state, "--cacert '" .. assets .. "/certificates.txt'")
+  end, note)
   return true
 end
 

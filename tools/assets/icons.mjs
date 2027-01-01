@@ -63,6 +63,9 @@ export const ICONS = {
   gear: [52, 52, svg(52, 52, gear('#444'))],
   gearbusy: [52, 52, svg(52, 52, pressed(gear('#fff'), 6.5, .75))],
   busy: [52, 52, svg(52, 52, pressed(arrow('#fff'), 7.5, .84))],
+  dot0: [14, 14, svg(14, 14, '<circle cx="7" cy="7" r="5.2" fill="#fff" stroke="#444" stroke-width="2.4"/>')],
+  dot1: [14, 14, svg(14, 14, '<circle cx="7" cy="7" r="6.4" fill="#444"/>')],
+  warning: [54, 48, svg(54, 48, '<path d="M27 5L50 43H4z" fill="#fff" stroke="#000" stroke-width="4.5" stroke-linejoin="round"/><path d="M27 18v12M27 36.5v.5" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>')],
   close: [44, 44, svg(44, 44, '<path d="M9 9l26 26M35 9l-26 26" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>')],
 };
 for (const [name, content] of Object.entries(WEATHER)) {

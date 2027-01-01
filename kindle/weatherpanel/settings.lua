@@ -1,10 +1,11 @@
 -- The settings window over the weather. Reads the touches itself until it is closed.
 -- Leaves one word for run.sh in the file result: close, redraw, refresh or exit.
 local canvas, files, light, touch = require("draw"), require("files"), require("light"), require("touch")
-local languages = require("lang.languages")
+local warnings, languages = require("warnings"), require("lang.languages")
+local config_screens = require("config").SCREENS
 local M = {}
 
-local X, Y, W, H = 244, 116, 960, 840
+local X, Y, W, H = 244, 64, 960, 944
 local PAD, CONTROLS, CONTROLS_WIDTH, GAP = 60, 300, 600, 12
 local ROW, RADIUS, LINE = 88, 18, 3
 local REFRESH_CHOICES = { 30, 60, 180 } -- minutes, in the order of texts.settings.times
@@ -15,7 +16,7 @@ function M.run(o)
   local config = o.config
   local flip = config.conf.ROTATE == "left"
   local store = o.dir .. "/brightness"
-  local result, buttons = "close", {}
+  local result, buttons, page = "close", {}, nil -- page: nil or "screens"
 
   local function tell(name, text) files.write(o.dir .. "/" .. name, text .. "\n") end
   local function still_used() tell("active", string.format("%d", os.time())) end
@@ -59,15 +60,42 @@ function M.run(o)
     end
   end
 
-  local function draw(first_time)
-    local texts = config.texts().settings
-    buttons = {}
-    canvas.clear(X, Y, W, H)
-    canvas.frame(X, Y, W, H, 34, 5)
-    canvas.text("title", X + PAD, Y + 92, texts.title)
-    button(X + W - PAD - ROW, Y + 30, ROW, ROW, "close", false, function() return "close" end)
-    canvas.rect(X + PAD, Y + 140, W - 2 * PAD, LINE)
+  -- What the panel shows, each part on or off
+  local function draw_screens(texts)
+    local row = 0
+    local function switch(label, on, action)
+      local y = Y + 168 + row * 104
+      row = row + 1
+      canvas.text("body", X + PAD, y + 57, label)
+      for i, name in ipairs({ texts.on, texts.off }) do
+        local selected = (i == 1) == on
+        button(X + 600 + (i - 1) * 156, y, 144, ROW, name, selected, function()
+          if not selected then action(i == 1) end
+        end)
+      end
+    end
+    for _, name in ipairs(config_screens) do
+      switch(texts.names[name], config.has_screen(name), function(on)
+        config.toggle_screen(name)
+        if on and name == "details" then result = "refresh" -- it needs data of its own
+        elseif result ~= "refresh" then result = "redraw" end
+      end)
+    end
+    if warnings.place(config.conf) then
+      switch(texts.warnings, config.conf.SHOW_WARNINGS ~= "off", function(on)
+        config.choose("SHOW_WARNINGS", on and "on" or "off")
+        if on then result = "refresh" elseif result ~= "refresh" then result = "redraw" end
+      end)
+    else
+      canvas.text("body", X + PAD, Y + 168 + row * 104 + 57, texts.warnings)
+      canvas.text("label", X + 600, Y + 168 + row * 104 + 57, texts.in_config)
+    end
+    canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
+    button(X + PAD, Y + 756, 840, 96, texts.back, false, function() page = nil end)
+    canvas.text("label", X + W / 2, Y + 904, texts.swipe, "center")
+  end
 
+  local function draw_main(texts)
     brightness(Y + 168, texts)
 
     local refresh
@@ -76,7 +104,7 @@ function M.run(o)
     end
     choice(Y + 398, texts.every, texts.times, refresh, function(i)
       config.choose("REFRESH_MINUTES", string.format("%d", REFRESH_CHOICES[i]))
-      result = "redraw"
+      if result ~= "refresh" then result = "redraw" end
     end)
 
     local names, language = {}, nil
@@ -84,17 +112,31 @@ function M.run(o)
       names[i] = entry[2]
       if entry[1] == config.conf.LANGUAGE then language = i end
     end
-    choice(Y + 502, texts.language, names, language, function(i)
+    choice(Y + 606, texts.language, names, language, function(i)
       config.choose("LANGUAGE", languages[i][1])
-      result = "redraw"
+      if result ~= "refresh" then result = "redraw" end
     end)
 
-    canvas.rect(X + PAD, Y + 620, W - 2 * PAD, LINE)
-    button(X + PAD, Y + 652, 408, 96, texts.refresh, false, function() return "refresh" end)
-    button(X + W - PAD - 408, Y + 652, 408, 96, texts.exit, false, function() return "exit" end)
+    choice(Y + 502, texts.screens, { texts.choose }, nil, function() page = "screens" end)
+
+    canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
+    button(X + PAD, Y + 756, 408, 96, texts.refresh, false, function() return "refresh" end)
+    button(X + W - PAD - 408, Y + 756, 408, 96, texts.exit, false, function() return "exit" end)
     if o.battery then
-      canvas.text("label", X + W / 2, Y + 800, texts.info:format(o.battery, o.version or "?"), "center")
+      canvas.text("label", X + W / 2, Y + 904, texts.info:format(o.battery, o.version or "?"), "center")
     end
+
+  end
+
+  local function draw(first_time)
+    local texts = config.texts().settings
+    buttons = {}
+    canvas.clear(X, Y, W, H)
+    canvas.frame(X, Y, W, H, 34, 5)
+    canvas.text("title", X + PAD, Y + 92, page and texts.screens or texts.title)
+    button(X + W - PAD - ROW, Y + 30, ROW, ROW, "close", false, function() return "close" end)
+    canvas.rect(X + PAD, Y + 140, W - 2 * PAD, LINE)
+    if page then draw_screens(texts) else draw_main(texts) end
 
     local image = o.state .. "/modal.pgm"
     local position = canvas.save_area(image, X, Y, W, H, flip)

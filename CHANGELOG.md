@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+- Two new screens. **Weather details** shows the next 36 hours: temperature, precipitation, wind gusts, UV index, humidity, pressure and pollen. **This day in history** has about six events for every day of the year
+- Move a finger sideways to turn the screens. Dots at the bottom show which one you see
+- Official weather warnings from MeteoAlarm for countries in Europe. Set for example `WARNINGS=czechia, Praha`
+- Everybody chooses what the panel shows, in the settings under **Screens** or with `SCREENS` in `config.txt`. With `SCREENS=weather` it looks the same as before
+- With `WEATHER_SOURCE=home-assistant`, the details are off until you turn them on, because they come from Open-Meteo
+- The panel takes up 1 MB, because the events for the whole year are stored on the Kindle
+
+To update, copy the files from the new folder `weatherpanel` into the old one and keep your `config.txt`, `settings.txt` and `update.pem`, or run `npm run send`.
+
 ## 1.2.1
 
 - The panel takes up 0.5 MB instead of 1.9 MB and looks exactly the same. Letters and icons are packed without any loss and unpacked only when they are drawn

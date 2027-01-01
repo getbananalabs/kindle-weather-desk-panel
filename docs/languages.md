@@ -7,4 +7,6 @@
 5. Add the language to the test that begins with `fits in every language` in `tests/screen.test.mjs` and run `npm test`. It draws the panel all year round and reports texts that do not fit.
 6. Look at the result with `npm run preview`.
 
+The screen with history needs its own file with events, `assets/history-de.txt`, one event on a line: month and day, year, text, separated by tabs. Set `file` in the section `history` of your language to `de`. Until the file exists, the panel shows the events in English. `tools/build-history.mjs` collects suggestions from Wikipedia and checks the finished selection.
+
 Name days are optional. A language that has them sets `names`, a table of months and days like `names_cs.lua`, and `nameday`, the sentence for today and tomorrow.

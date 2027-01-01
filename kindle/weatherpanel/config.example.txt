@@ -8,6 +8,14 @@ LONGITUDE=
 # en or cs
 LANGUAGE=en
 
+# Screens you can turn with a finger, in this order: weather, details, history
+# Empty = all of them. With Home Assistant, details stay off unless you write them here
+SCREENS=
+
+# Official weather warnings, only for countries in Europe: the country and your area, for example: czechia, Praha
+# Names of countries and areas are on https://feeds.meteoalarm.org, see the README. Empty = no warnings
+WARNINGS=
+
 # Where the forecast comes from: open-meteo or home-assistant.
 # Home Assistant also needs LOCAL_DATA_URL below, see docs/home-assistant.md
 WEATHER_SOURCE=open-meteo
@@ -29,7 +37,7 @@ POWER=awake
 # Front light: auto (follows the light in the room) or 0 (off) to 24.
 # The page sensors on the frame change it too: right = brighter, left = dimmer.
 # auto remembers the change: auto+3 is always 3 levels brighter, auto-3 dimmer.
-# Brightness, update interval and language can also be changed on the screen. Those choices win over this file.
+# Brightness, update interval, screens and language can also be changed on the screen. Those choices win over this file.
 BRIGHTNESS=auto
 
 # Hours with the front light off, for example 01:00-06:00. A touch lights the screen for a minute. Empty = never

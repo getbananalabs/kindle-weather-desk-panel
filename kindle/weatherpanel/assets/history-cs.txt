@@ -1,0 +1,2326 @@
+0101	1001	Štěpán I. Svatý se stal prvním uherským králem.
+0101	1876	V českých zemích se začala úředně používat metrická soustava.
+0101	1922	Sloučením Prahy s 37 sousedními obcemi vznikla Velká Praha se 676 tisíci obyvatel.
+0101	1977	Charta 77 vydala svůj první dokument, Prohlášení Charty 77.
+0101	1993	Po zániku Československa vznikly Česká republika a Slovenská republika.
+0101	1999	Jedenáct evropských zemí začalo používat společnou měnu euro.
+0102	1492	Poslední granadský emír odevzdal své město. Na Pyrenejském poloostrově tak skončila vláda Maurů.
+0102	1873	Vyšlo první číslo obnoveného časopisu Lumír. Redigovali ho Jan Neruda a Vítězslav Hálek.
+0102	1905	V rusko-japonské válce padla ruská námořní pevnost Port Arthur.
+0102	1921	Hra Karla Čapka R.U.R. měla světovou premiéru v Klicperově divadle v Hradci Králové.
+0102	1959	Z kosmodromu Bajkonur odstartovala sovětská sonda Luna 1, která jako první proletěla kolem Měsíce.
+0102	1965	Československá televize poprvé vysílala Večerníček.
+0103	1521	Papež Lev X. vyloučil z církve Martina Luthera, který odmítl odvolat své teze.
+0103	1868	V Japonsku skončil šógunát Tokugawa a vlády se znovu ujal císař. Začaly reformy Meidži.
+0103	1884	V Praze se poprvé hrála česky Bizetova opera Carmen v překladu Elišky Krásnohorské.
+0103	1957	Americká firma Hamilton uvedla na trh první elektrické náramkové hodinky.
+0103	1959	Aljaška se stala 49. státem USA.
+0103	1983	Kopřivnická Tatra spustila sériovou výrobu těžkých nákladních automobilů řady Tatra 815.
+0104	1797	Valentin Vodnik začal vydávat první noviny ve slovinštině.
+0104	1896	V pražském Rudolfinu se konal první koncert České filharmonie.
+0104	1948	Barma, dnešní Myanmar, vyhlásila nezávislost na Velké Británii.
+0104	1981	Československá televize poprvé vysílala dětský pořad Studio Kamarád, kterým provázeli Jů a Hele.
+0104	2004	Na Marsu úspěšně přistálo americké vozítko Spirit.
+0104	2010	V Dubaji byla otevřena nejvyšší budova světa Burdž Chalífa.
+0105	1875	V Paříži byla otevřena Opéra Garnier, jeden ze dvou operních domů ve městě.
+0105	1887	Josef Rössler-Ořovský předvedl na Václavském náměstí lyže, které si přivezl z Norska.
+0105	1914	Americká automobilka Ford zavedla osmihodinovou pracovní dobu.
+0105	1933	V San Franciscu začala stavba mostu Golden Gate.
+0105	1953	V pařížském divadle Théâtre de Babylone byla poprvé uvedena hra Samuela Becketta Čekání na Godota.
+0105	1968	Alexander Dubček vystřídal Antonína Novotného v čele Komunistické strany Československa.
+0106	1017	Knut Veliký byl korunován anglickým králem.
+0106	1584	V Čechách skončila platnost juliánského kalendáře. Po pondělí 6. ledna následovalo úterý 17. ledna.
+0106	1838	Samuel Morse provedl první úspěšné pokusy s elektrickým telegrafem.
+0106	1907	Maria Montessori otevřela v Římě svůj první Dům dětí, první montessoriovskou školu.
+0106	1977	Prohlášení Charty 77 otiskly noviny na Západě.
+0106	1978	Spojené státy vrátily Maďarsku uherskou korunu.
+0107	1610	Galileo Galilei poprvé pozoroval dalekohledem měsíce planety Jupiter.
+0107	1714	Anglický inženýr Henry Mill získal patent na psací stroj.
+0107	1785	Francouz Jean-Pierre Blanchard a Američan John Jeffries jako první přeletěli v balonu průliv La Manche.
+0107	1954	Firma IBM představila v New Yorku první systém pro strojový překlad.
+0107	1966	V Praze začala stavba podpovrchové tramvaje. O rok později se z ní stal projekt metra.
+0107	1999	Česká televize uvedla první díl pořadu Marka Ebena Na plovárně. Hostem byl Michael Kocáb.
+0108	1297	Francesco Grimaldi obsadil pevnost na Monacké skále. Rod Grimaldiů tak získal vládu nad Monakem.
+0108	1422	Husité vedení Janem Žižkou porazili u Habrů vojsko Zikmunda Lucemburského.
+0108	1920	Byla založena Církev československá, která později přijala název Církev československá husitská.
+0108	1959	Charles de Gaulle se stal francouzským prezidentem.
+0108	1973	Odstartovala sovětská sonda Luna 21, která na Měsíc dopravila vozítko Lunochod 2.
+0108	2004	Britská královna Alžběta II. pokřtila Queen Mary 2, v té době největší osobní loď v historii.
+0109	1370	Karel IV. omezil dovoz cizích vín do Prahy, aby podpořil vlastníky českých vinic.
+0109	1520	Zemský sněm povolil Štěpánu Šlikovi razit jáchymovský tolar.
+0109	1916	Bitva o Gallipoli skončila po téměř roce tureckým vítězstvím nad Velkou Británií a Francií.
+0109	1939	Jiří Voskovec, Jan Werich a Jaroslav Ježek se po uzavření Osvobozeného divadla rozhodli pro emigraci.
+0109	1991	Federální shromáždění přijalo Listinu základních práv a svobod.
+0109	2007	Steve Jobs představil světu první iPhone.
+0110	1608	Vyšel cestopis Kryštofa Haranta z Polžic a Bezdružic o výpravě do Benátek, Svaté země a Egypta.
+0110	1863	V Londýně byl zprovozněn první úsek metra.
+0110	1927	V Německu měl premiéru vědeckofantastický film Metropolis režiséra Fritze Langa.
+0110	1929	Belgický kreslíř Hergé vydal první díl komiksu o Tintinovi, Tintin v zemi Sovětů.
+0110	1946	V Londýně se sešlo první Valné shromáždění OSN. Zúčastnili se ho zástupci 51 zemí.
+0110	1992	Do Tichého oceánu spadl kontejner s 29 tisíci plovoucích hraček. Jejich pouť pomohla poznat mořské proudy.
+0110	2002	První blok jaderné elektrárny Temelín poprvé dosáhl plného výkonu 1000 megawattů.
+0111	1158	Vladislav II. přijal v Řezně z rukou Fridricha I. Barbarossy královskou korunu jako druhý Přemyslovec.
+0111	1569	V londýnské katedrále svatého Pavla se losovala první anglická loterie, o které se dochoval záznam.
+0111	1787	William Herschel objevil Titanii a Oberon, první známé měsíce planety Uran.
+0111	1927	Třicet šest filmařů se v hotelu Ambassador dohodlo na založení Akademie filmového umění a věd.
+0111	1972	Východní Pákistán se přejmenoval na Bangladéš.
+0111	1987	Československá televize začala vysílat pořad zahraničních zajímavostí Objektiv.
+0112	1463	Brňané získali právo vozit zboží do Benátek a zpět bez povinné zastávky ve Vídni.
+0112	1782	Císař Josef II. zrušil kláštery bez obecně prospěšné činnosti, v českých zemích více než třetinu všech.
+0112	1945	Rudá armáda zahájila viselsko-oderskou operaci, při níž zatlačila německá vojska za Odru.
+0112	1969	Britská rocková kapela Led Zeppelin vydala své první album. Pojmenovala ho po sobě.
+0112	1977	Rudé právo otisklo článek Ztroskotanci a samozvanci, který měl zdiskreditovat Chartu 77.
+0112	2005	NASA vypustila sondu Deep Impact určenou k průzkumu komety Tempel 1.
+0113	1128	Papež Honorius II. uznal řád templářských rytířů.
+0113	1404	Anglický parlament zakázal alchymistům vyrábět vzácné kovy. Obával se, že by zruinovali království.
+0113	1822	Byla vyhlášena nezávislost Řecka. Osmanská říše ji uznala až o osm let později.
+0113	1942	Při zkušebním letu německého Heinkelu He 280 bylo poprvé úspěšně použito vystřelovací sedadlo.
+0113	1968	Automobilka Tatra se dohodla s firmou Carrozzeria Alfredo Vignale na návrhu vozů Tatra 613.
+0113	2011	Filip Jícha byl vyhlášen nejlepším házenkářem světa za rok 2010.
+0114	1639	V Hartfordu v Connecticutu byla přijata první ústava v amerických koloniích.
+0114	1897	Švýcarský horolezec Matthias Zurbriggen jako první stanul na Aconcague, nejvyšší hoře Ameriky.
+0114	1913	V Brně byl založen fotbalový klub SK Židenice, dnešní Zbrojovka.
+0114	1943	Franklin Delano Roosevelt a Winston Churchill se sešli na konferenci v Casablance.
+0114	1967	Shromáždění Human Be-In v San Franciscu zahájilo éru hippies.
+0114	2000	Astronom Miloš Tichý objevil na hvězdárně Kleť planetku Vepřoknedlozelo.
+0114	2005	Evropská sonda Huygens přistála na povrchu Saturnova měsíce Titanu.
+0115	1559	Alžběta I. byla korunována anglickou královnou.
+0115	1900	Na Kladensku začala velká hornická stávka. Mezi horníky promluvil i pozdější prezident Masaryk.
+0115	1943	Ve Spojených státech byla dokončena stavba obří úřední budovy – Pentagonu.
+0115	1989	Na Václavském náměstí v Praze začaly mohutné protikomunistické demonstrace, později nazvané Palachův týden.
+0115	2001	Byla spuštěna anglická Wikipedie, první ze všech jazykových verzí.
+0115	2009	Dopravní letadlo Airbus A320 letící z New Yorku nouzově přistálo na řece Hudson.
+0116	1547	Šestnáctiletý Ivan IV. Hrozný byl korunován prvním carem vší Rusi.
+0116	1556	Císař Karel V. odstoupil a španělským králem se stal jeho syn Filip II.
+0116	1707	Skotský parlament schválil zákony o unii, které položily základ Velké Británie.
+0116	1957	V Liverpoolu byl otevřen hudební klub Cavern Club.
+0116	1969	Student Jan Palach se na Václavském náměstí obětoval na protest proti okupaci Československa.
+0116	1996	Astronomové na Kleti objevili planetku, která později dostala jméno Járacimrman.
+0117	1377	Papež Řehoř XI. přenesl papežské sídlo z Avignonu zpět do Říma.
+0117	1773	Výprava Jamese Cooka jako první překročila jižní polární kruh.
+0117	1775	Knihkupec Wolfgang Christian Gerle otevřel v Praze první veřejnou čítárnu a půjčovnu knih v českých zemích.
+0117	1867	Werner von Siemens předvedl první dynamo, které mění pohyb v elektrickou energii.
+0117	1929	V komiksu se poprvé objevil Pepek námořník.
+0117	1931	Na pražské Štvanici se hrál první hokejový zápas na první umělé ledové ploše v Československu.
+0118	1409	Václav IV. vydal Dekret kutnohorský, kterým omezil vliv cizinců na pražské univerzitě.
+0118	1535	Francisco Pizarro založil Limu.
+0118	1707	Císař Josef I. podpořil žádost Christiana Willenberga o založení pražské inženýrské školy, předchůdkyně ČVUT.
+0118	1871	Pruský král Vilém I. byl ve Versailles prohlášen německým císařem. Německo se poprvé sjednotilo.
+0118	1911	Americký letec Eugene Burton Ely jako první přistál s letadlem na palubě lodi.
+0118	1919	V Paříži začala mírová konference po první světové válce.
+0118	1969	V Moravském krasu byla objevena Amatérská jeskyně.
+0119	1354	Karel IV. osvobodil pražské obchodníky od cel v německých městech říše.
+0119	1787	Ve Stavovském divadle měla při Mozartově návštěvě Prahy premiéru jeho Pražská symfonie.
+0119	1978	V německém Emdenu skončila evropská výroba Volkswagenu Brouk.
+0119	1983	Na trh přišel převratný osobní počítač Apple Lisa.
+0119	1993	Česká republika a Slovensko se staly členy Organizace spojených národů.
+0119	2006	K Plutu odstartovala planetární sonda New Horizons.
+0120	1265	Poprvé zasedal volený anglický parlament.
+0120	1548	Ferdinand I. založil reskriptem vydaným v Augsburgu apelační soud.
+0120	1785	Nosticovo divadlo uvedlo hru Odběhlec z lásky synovské, první profesionální představení v češtině v Praze.
+0120	1967	Skupina The Rolling Stones vydala album Between the Buttons.
+0120	1981	V den nástupu prezidenta Ronalda Reagana bylo v Teheránu propuštěno 52 amerických rukojmích.
+0120	1998	Václav Havel byl na dalších pět let znovu zvolen prezidentem České republiky.
+0121	1789	V Bostonu vyšel první americký román The Power of Sympathy Williama Hilla Browna.
+0121	1904	V Brně měla premiéru opera Leoše Janáčka Její pastorkyňa.
+0121	1919	V Dublinu byla vyhlášena nezávislost Irska.
+0121	1930	Na křižovatce Václavského náměstí s Vodičkovou a Jindřišskou ulicí začal fungovat první automatický semafor v Praze.
+0121	1967	Českoslovenští házenkáři porazili ve finále Dánsko 14:11 a stali se poprvé mistry světa.
+0121	1976	Nadzvukový Concorde se vydal na svůj první komerční let.
+0122	1506	Papež Julius II. povolal do Vatikánu 150 švýcarských žoldnéřů a založil Švýcarskou gardu.
+0122	1517	Osmanští Turci dobyli Káhiru.
+0122	1927	Britský rozhlas vysílal první živě komentovaný přenos fotbalového zápasu.
+0122	1933	Čeští fašisté přepadli kasárny v brněnských Židenicích. Jejich pokus o puč skončil nezdarem.
+0122	1944	Při operaci Shingle se spojenci vylodili u Anzia a Nettuna.
+0122	1982	V pražské Branické ulici měla premiéru hra Divadla Járy Cimrmana Lijavec.
+0123	1571	Královna Alžběta I. slavnostně otevřela londýnskou Královskou burzu.
+0123	1843	Jakub Kryštof Rad získal patent na kostkový cukr.
+0123	1960	Jacques Piccard a Don Walsh sestoupili v batyskafu Trieste na dno Mariánského příkopu.
+0123	1990	Václav Havel navrhl vypustit z názvu státu slovo „socialistická“. Spory o název dostaly jméno pomlčková válka.
+0123	1996	Vyšla první verze programovacího jazyka Java.
+0123	1997	Madeleine Albrightová se jako první žena stala ministryní zahraničí USA.
+0124	1458	Matyáš Korvín byl zvolen uherským králem.
+0124	1634	Císař Ferdinand II. zbavil Valdštejna vrchního velení.
+0124	1848	V Kalifornii bylo nalezeno zlato. Začala kalifornská zlatá horečka.
+0124	1937	Předseda vlády Milan Hodža oznámil rozhodnutí postavit v Praze metro. První úsek měl být hotov v roce 1942.
+0124	1939	V lese v Chřibech začala prvním zásekem sekery stavba česko-slovenské dálnice.
+0124	1984	Na trh přišly první počítače Macintosh.
+0125	1437	Zikmund Lucemburský udělil Táboru výsady královského města.
+0125	1533	Anglický král Jindřich VIII. se tajně oženil se svou druhou ženou Annou Boleynovou.
+0125	1683	Na Karlově mostě byla osazena socha svatého Jana Nepomuckého podle návrhu Jana Brokofa.
+0125	1817	V římském divadle Teatro Valle měla premiéru Rossiniho opera Popelka.
+0125	1924	Ve francouzském Chamonix začaly první zimní olympijské hry.
+0125	2004	Na Marsu přistálo vozítko Opportunity.
+0126	1347	Papež Klement VI. vydal v Avignonu bulu, která bývá považována za založení Univerzity Karlovy.
+0126	1790	Ve Vídni měla premiéru Mozartova opera Cosi fan tutte.
+0126	1905	V jihoafrickém dole byl nalezen největší diamant v historii, později pojmenovaný Cullinan.
+0126	1907	Císař František Josef I. schválil zákony, které v Předlitavsku zavedly všeobecné a rovné volební právo pro muže.
+0126	1926	John Logie Baird poprvé veřejně předvedl televizní vysílání.
+0126	1993	Václav Havel byl zvolen prezidentem České republiky.
+0127	1888	Ve Spojených státech byla založena společnost National Geographic Society.
+0127	1906	V Glasgow byl spuštěn na vodu zaoceánský parník Empress of Ireland.
+0127	1944	Skončilo obléhání Leningradu.
+0127	1944	Ve Zlíně vyjely první trolejbusy.
+0127	1945	Byl osvobozen koncentrační tábor v Osvětimi. Výročí je Mezinárodním dnem památky obětí holokaustu.
+0127	2004	Film Želary režiséra Ondřeje Trojana získal nominaci na Oscara za nejlepší cizojazyčný film.
+0128	1077	Král Jindřich IV. předstoupil ve sporu o investituru před papeže Řehoře VII. jako kajícník.
+0128	1813	V Anglii poprvé vyšel román Jane Austenové Pýcha a předsudek.
+0128	1820	Fabian Gottlieb von Bellingshausen objevil Antarktidu.
+0128	1919	Byla založena Masarykova univerzita.
+0128	1977	Umělci v Národním divadle podepsali takzvanou Antichartu, rezoluci proti signatářům Charty 77.
+0128	1986	Krátce po startu havaroval raketoplán Challenger. Sedmičlenná posádka zahynula.
+0129	1307	Král Rudolf Habsburský potvrdil Brňanům, že v Čechách a na Moravě nemusejí ze svého zboží platit clo.
+0129	1616	Nizozemští mořeplavci Willem Schouten a Jacob Le Maire objevili mys Horn.
+0129	1845	Zemský sněm schválil založení českého divadla v Praze.
+0129	1886	Karl Benz získal patent na první automobil poháněný benzinem.
+0129	1956	V Curychu měla premiéru Dürrenmattova hra Návštěva staré dámy.
+0129	2017	Rychlobruslařka Martina Sáblíková pojedenácté v řadě vyhrála Světový pohár na tratích 3 a 5 kilometrů.
+0130	1649	Po smrti krále Karla I. se Anglie stala republikou. Později stanul v jejím čele Oliver Cromwell.
+0130	1807	Vysloužilý major Isaac de Rivaz získal francouzský patent na výbušný motor.
+0130	1933	Adolf Hitler byl jmenován říšským kancléřem. Skončila tím Výmarská republika.
+0130	1943	Českoslovenští vojáci v čele s Ludvíkem Svobodou odjeli na frontu k Sokolovu a Charkovu.
+0130	1969	Beatles zahráli na střeše vydavatelství Apple Records v Londýně. Bylo to jejich poslední veřejné vystoupení.
+0130	2004	Jaromír Jágr odehrál v newyorské Madison Square Garden svůj tisící zápas v NHL.
+0131	1846	V Praze byla otevřena Měšťanská beseda, středisko české národně uvědomělé společnosti.
+0131	1901	V Moskvě mělo premiéru Čechovovo drama Tři sestry.
+0131	1958	Spojené státy vypustily do vesmíru svou první družici Explorer 1.
+0131	1961	Do vesmíru se v americkém programu Mercury vydal šimpanz Ham.
+0131	1984	Chirurg Pavel Firt provedl se svým týmem první úspěšnou transplantaci srdce v Československu.
+0131	1990	V sovětské Moskvě byla otevřena první restaurace McDonald's.
+0201	1342	Král Jan Lucemburský založil na dnešním Smíchově kartuziánský klášter.
+0201	1411	Toruňský mír ukončil válku Polska a Litvy s Řádem německých rytířů.
+0201	1896	V Turíně měla premiéru Pucciniho opera Bohéma.
+0201	1946	Maďarsko bylo prohlášeno republikou.
+0201	1981	Premiéru měl film režiséra Jiřího Menzela Postřižiny.
+0201	1990	Zanikla komunistická Státní bezpečnost.
+0202	1536	Španělský conquistador Pedro de Mendoza založil Buenos Aires.
+0202	1709	Byl zachráněn trosečník Alexander Selkirk, předloha Robinsona Crusoe ze slavného Defoeova románu.
+0202	1943	Kapitulací severní skupiny německé 6. armády skončila bitva u Stalingradu.
+0202	1971	V íránském Ramsaru byla podepsána úmluva o ochraně mokřadů.
+0202	1983	Lékaři v Brně v čele s Vladimírem Kořístkem poprvé v Československu transplantovali játra.
+0202	1993	Václav Havel se stal prvním prezidentem České republiky.
+0203	1342	Povodeň v Praze zničila 170 let starý Juditin most.
+0203	1488	Mořeplavec Bartolomeu Dias obeplul mys Dobré naděje a přistál na africkém pobřeží.
+0203	1625	Ve Florencii měla premiéru opera La liberazione di Ruggiero skladatelky Francesky Cacciniové.
+0203	1646	Císař Ferdinand III. odměnil Brno výsadami za úspěšnou obranu před Švédy.
+0203	1907	V Praze měla premiéru symfonie Asrael, kterou Josef Suk věnoval Antonínu Dvořákovi.
+0203	1966	Sovětská sonda Luna 9 jako první měkce přistála na Měsíci.
+0204	1600	Tycho Brahe a Johannes Kepler se poprvé setkali v Benátkách nad Jizerou.
+0204	1719	V Praze vyšly první české noviny.
+0204	1932	V americkém Lake Placid začaly třetí zimní olympijské hry.
+0204	1945	Začala jaltská konference.
+0204	1948	Srí Lanka získala nezávislost.
+0204	1994	Začala vysílat televize Nova.
+0205	1365	Na Karlštejně byla vysvěcena kaple svatého Kříže.
+0205	1796	V Praze se sešla Společnost vlasteneckých přátel umění, předchůdkyně dnešní Národní galerie.
+0205	1916	V Curychu zahájil činnost Kabaret Voltaire.
+0205	1919	Charlie Chaplin, Mary Pickfordová, Douglas Fairbanks a D. W. Griffith založili společnost United Artists.
+0205	1936	V New Yorku měl premiéru film Charlieho Chaplina Moderní doba.
+0205	1974	Sonda Mariner 10 při průletu kolem Venuše jako první využila gravitační manévr.
+0206	1228	Václav I. byl korunován takzvaným mladším českým králem.
+0206	1886	Clemens Winkler objevil prvek germanium.
+0206	1936	V Garmisch-Partenkirchenu začaly čtvrté zimní olympijské hry.
+0206	1951	Komunistický politik Gustáv Husák byl zatčen vlastními spolustraníky. Ve vězení strávil přes devět let.
+0206	1952	Alžběta II. se po smrti svého otce Jiřího VI. stala britskou královnou.
+0206	1989	V Polsku začala u kulatého stolu jednání mezi opoziční Solidaritou a komunistickou vládou.
+0207	1311	Jan Lucemburský byl v Praze korunován českým králem a Eliška Přemyslovna českou královnou.
+0207	1497	Girolamo Savonarola uspořádal ve Florencii první veřejné pálení luxusních předmětů.
+0207	1847	V pražské nemocnici Na Františku provedl Celestýn Opitz jednu z prvních evropských operací v éterové narkóze.
+0207	1968	V Malostranské besedě měla premiéru hra Divadla Járy Cimrmana Domácí zabijačka.
+0207	1984	Astronaut Bruce McCandless se jako první člověk volně vznášel ve vesmíru bez připoutání k lodi.
+0207	1999	Ke kometě Wild 2 odstartovala sonda Stardust.
+0208	1672	Isaac Newton představil Královské společnosti objev, že hranol rozkládá světlo na barevné spektrum.
+0208	1724	Petr I. Veliký nařídil založit v Petrohradě akademii věd.
+0208	1865	Gregor Mendel představil v Brně výsledky svých pokusů, z nichž vzešly zákony dědičnosti.
+0208	1926	Začalo hrát Osvobozené divadlo.
+0208	1928	John Logie Baird uskutečnil televizní přenos z Londýna do New Yorku.
+0208	1993	Měnovou odlukou od Slovenska vznikla koruna česká.
+0209	1895	William G. Morgan v Massachusetts poprvé představil volejbal.
+0209	1900	Byla založena tenisová soutěž Davis Cup.
+0209	1920	Norsko získalo Špicberskou dohodou svrchovanost nad Špicberky.
+0209	1970	Československá televize začala pokusně vysílat druhý program.
+0209	1971	Apollo 14 se vrátilo na Zemi po třetím přistání lidí na Měsíci.
+0209	1996	Tým vědců v Darmstadtu připravil prvek kopernicium.
+0210	1364	Lucemburkové a Habsburkové si v Brně smluvně slíbili, že po vymření jednoho rodu zdědí jeho země druhý.
+0210	1763	Pařížský mír ukončil sedmiletou válku. Británie získala Kanadu a Floridu.
+0210	1906	Na vodu byla spuštěna britská bitevní loď Dreadnought, která měla převratnou konstrukci.
+0210	1975	Na náměstí Republiky v Praze byl otevřen obchodní dům Kotva.
+0210	1996	Šachový mistr světa Garri Kasparov poprvé prohrál partii s počítačem Deep Blue firmy IBM.
+0210	2006	V italském Turíně začaly zimní olympijské hry.
+0211	1826	V Londýně byla založena univerzita University College London.
+0211	1929	Lateránskými smlouvami mezi Itálií a Svatým stolcem vznikl Městský stát Vatikán.
+0211	1929	V Litvínovicích u Českých Budějovic naměřili −42,2 °C, nejnižší teplotu na území Česka.
+0211	1955	V Československu se vysílal první přímý televizní přenos ze sportu, hokej Prahy se švédským Leksandem.
+0211	1979	V Íránu zvítězila islámská revoluce vedená ajatolláhem Chomejním.
+0211	1987	Film Jiřího Menzela Vesničko má středisková získal nominaci na Oscara za nejlepší cizojazyčný film.
+0212	1541	Španělský conquistador Pedro de Valdivia založil město Santiago de Chile.
+0212	1736	Ve Vídni se konala svatba Marie Terezie a Františka Štěpána Lotrinského.
+0212	1784	Spojením Starého Města, Nového Města, Malé Strany a Hradčan vzniklo královské hlavní město Praha.
+0212	1889	V pražském Národním divadle měla premiéru Dvořákova opera Jakobín.
+0212	1950	Albert Einstein varoval v televizi před výrobou vodíkové bomby.
+0212	2001	Americká sonda Shoemaker přistála na asteroidu Eros.
+0213	1633	Galileo Galilei přijel do Říma, aby před inkvizicí obhajoval své učení o otáčení Země.
+0213	1886	Jan Gebauer s podporou Tomáše Garrigua Masaryka zpochybnil pravost Rukopisů královédvorského a zelenohorského.
+0213	1895	Bratři Lumièrové si dali patentovat kinematograf, filmovou kameru a projektor v jednom.
+0213	1974	Spisovatel Alexandr Solženicyn, nositel Nobelovy ceny, byl vyhoštěn ze Sovětského svazu.
+0213	1992	Československo se oficiálně připojilo k internetu. První bylo pražské ČVUT.
+0213	2020	Rychlobruslařka Martina Sáblíková se stala mistryní světa v závodě na 3000 metrů.
+0214	1580	Petr Vok z Rožmberka se oženil s Kateřinou z Ludanic.
+0214	1876	Alexander Graham Bell požádal o patent na telefon.
+0214	1945	Americké letectvo bombardovalo Prahu.
+0214	1946	Veřejnosti byl představen ENIAC, první univerzální elektronický počítač.
+0214	1970	Československá televize poprvé zkusila vysílat barevně, a to z mistrovství světa v lyžování ve Vysokých Tatrách.
+0214	2000	Kosmická sonda NEAR Shoemaker vstoupila na oběžnou dráhu planetky Eros.
+0215	1386	Litevský velkokníže Jagello přijal křest. Otevřel si tak cestu na polský trůn.
+0215	1493	Kryštof Kolumbus popsal na palubě lodi Niña v otevřeném dopise své objevy v Novém světě.
+0215	1763	Hubertusburský mír ukončil sedmiletou válku v Evropě.
+0215	1786	William Herschel objevil mlhovinu Kočičí oko.
+0215	1921	Proběhlo první československé sčítání lidu.
+0215	1991	Představitelé Československa, Maďarska a Polska založili ve Visegrádu Visegrádskou skupinu.
+0216	1862	V Praze byla založena organizace Sokol.
+0216	1918	Ve Vilniusu byla vyhlášena nezávislost Litvy.
+0216	1922	Českoslovenští hokejisté vyhráli ve Svatém Mořici mistrovství Evropy.
+0216	1923	Howard Carter otevřel pohřební komoru faraona Tutanchamona.
+0216	2005	Vstoupil v platnost Kjótský protokol o omezení emisí skleníkových plynů.
+0216	2014	Eva Samková vyhrála na olympijských hrách v Soči závod ve snowboardcrossu.
+0217	1754	Marie Terezie nařídila sčítání lidu, první na území Česka.
+0217	1904	V milánské La Scale měla premiéru Pucciniho opera Madam Butterfly.
+0217	1959	Do vesmíru odstartovala první meteorologická družice Vanguard 2.
+0217	1992	Veřejnosti se otevřela vyhlídka a restaurace na Žižkovském vysílači v Praze.
+0217	1996	Garri Kasparov zvítězil v prvním šachovém zápase s počítačem Deep Blue.
+0217	2000	Společnost Microsoft uvedla operační systém Windows 2000.
+0218	1126	Český kníže Soběslav I. porazil v bitvě u Chlumce německého krále Lothara III.
+0218	1229	Císař Fridrich II. získal pro křižáky Jeruzalém, Nazaret a Betlém dohodou, bez použití síly.
+0218	1318	Rada Starého Města pražského schválila nejstarší dochovaná cechovní pravidla v Čechách, a to krejčím.
+0218	1930	Clyde Tombaugh objevil na fotografiích z ledna trpasličí planetu Pluto.
+0218	1952	Z pražské továrny Praga vyjel první prototyp nákladního vozu V3S, známého jako vejtřaska.
+0218	2021	Na Marsu úspěšně přistálo americké vozítko Perseverance.
+0219	1819	Britský kapitán William Smith objevil Livingstonův ostrov v souostroví Jižní Shetlandy.
+0219	1909	Smetanova Prodaná nevěsta se poprvé hrála v newyorské Metropolitní opeře. Zpívala v ní Ema Destinnová.
+0219	1960	V Řeži u Prahy byl uveden do provozu první cyklotron v Československu.
+0219	1984	Skončila zimní olympiáda v Sarajevu. Českoslovenští sportovci na ní získali šest medailí.
+0219	1986	Začala výstavba sovětské vesmírné stanice Mir.
+0219	1992	Film Jana Svěráka Obecná škola získal nominaci na Oscara za nejlepší cizojazyčný film.
+0220	1570	Císař Maxmilián II. nařídil v Praze prodávat maso, ryby a chléb na váhu. Nařízení vydrželo tři týdny.
+0220	1811	Císař František I. snížil hodnotu papírových peněz o čtyři pětiny.
+0220	1816	V Římě měla premiéru Rossiniho opera Lazebník sevillský.
+0220	1948	Nekomunističtí ministři československé vlády podali demisi.
+0220	1962	John Glenn jako první Američan obletěl Zemi.
+0220	1970	V Istanbulu začala stavba Bosporského mostu, první pevné spojnice obou břehů průlivu.
+0221	1420	Husité dobyli Sezimovo Ústí.
+0221	1848	Karel Marx a Friedrich Engels vydali Komunistický manifest.
+0221	1916	Začala bitva u Verdunu, nejdelší střetnutí první světové války.
+0221	1946	V Olomouci byla obnovena Univerzita Palackého.
+0221	1947	Edwin Land představil v New Yorku instantní fotoaparát Polaroid.
+0221	1972	Americký prezident Richard Nixon přijel do Čínské lidové republiky, aby zlepšil vzájemné vztahy.
+0221	1976	Ve švédském Örnsköldsviku začaly první zimní paralympijské hry.
+0222	1076	Papež Řehoř VII. vyloučil z církve panovníka Jindřicha IV.
+0222	1846	Zvon svobody zazněl naposledy. Umlčela ho rozšiřující se prasklina.
+0222	1973	V Praze začal provoz na Nuselském mostě.
+0222	1993	Samostatná Česká republika se stala členem UNESCO.
+0222	1997	Vědci představili ovci Dolly, prvního savce naklonovaného z buňky dospělého zvířete.
+0222	1998	Čeští hokejisté vyhráli olympijský turnaj v Naganu.
+0223	1654	Ferdinand III. spojil Karolinum s jezuitskou kolejí. Vznikla Karlo-Ferdinandova univerzita v Praze.
+0223	1856	Stavovské divadlo v Praze uvedlo jako první v Čechách Wagnerovu operu Lohengrin.
+0223	1893	Rudolf Diesel získal patent na dieselový motor.
+0223	1941	Americký chemik Glenn Seaborg a jeho tým poprvé prokázali prvek plutonium.
+0223	1947	Byla založena Mezinárodní organizace pro normalizaci, známá pod zkratkou ISO.
+0223	1987	Astronomové pozorovali supernovu SN 1987A.
+0224	1527	Ferdinand I. Habsburský byl v Praze korunován českým králem.
+0224	1582	Papež Řehoř XIII. vyhlásil reformu kalendáře.
+0224	1876	Premiéru mělo Ibsenovo drama Peer Gynt.
+0224	1938	Americká firma DuPont představila první zubní kartáček se syntetickými vlákny.
+0224	2008	Markéta Irglová získala s Glenem Hansardem Oscara za píseň Falling Slowly z filmu Once.
+0224	2018	Ester Ledecká jako první žena vyhrála na jedné zimní olympiádě zlato ve dvou různých sportech.
+0224	2022	Rusko zahájilo invazi na Ukrajinu.
+0225	1570	Na Staroměstském náměstí v Praze lidé poprvé spatřili živého slona a lva.
+0225	1836	Samuel Colt získal patent na zbraň s otáčivým válcem.
+0225	1948	Prezident Edvard Beneš přijal demisi ministrů. Komunistický převrat v Československu byl dokončen.
+0225	1954	V Praze začalo ze studia v Měšťanské besedě pravidelné televizní vysílání.
+0225	1956	Nikita Chruščov v tajném projevu odsoudil Stalinovy zločiny a kult osobnosti.
+0225	1991	Zástupci šesti států rozhodli v Budapešti o rozpuštění Varšavské smlouvy.
+0226	1815	Napoleon Bonaparte uprchl z vyhnanství na ostrově Elba.
+0226	1861	Císař František Josef I. vydal novou ústavu, známou jako únorová.
+0226	1917	V New Yorku byla nahrána skladba Livery Stable Blues, považovaná za první jazzovou nahrávku na světě.
+0226	1935	Britský inženýr Robert Watson-Watt poprvé vyzkoušel radar.
+0226	1990	Jiří Dienstbier a Eduard Ševardnadze podepsali smlouvu o odchodu sovětských vojsk z Československa.
+0226	2016	Simone Moro, Alex Txikon a Ali Sadpara dokončili první zimní výstup na Nanga Parbat.
+0227	1790	Vznikla Česká expedice, pražské nakladatelství a knihkupectví Václava Matěje Krameria.
+0227	1826	Wilhelm von Biela zpozoroval kometu, která dnes nese jeho jméno.
+0227	1933	V budově německého Říšského sněmu vypukl požár.
+0227	1950	Jiráskovou hrou Pan Johanes zahájilo činnost Ústřední loutkové divadlo.
+0227	1951	Dodatek americké ústavy omezil úřad prezidenta na dvě funkční období.
+0227	1964	Italská vláda požádala o pomoc při záchraně šikmé věže v Pise.
+0228	1883	František Křižík rozsvítil na Staroměstském náměstí v Praze elektrické obloukové lampy.
+0228	1914	Skončilo poslední zasedání moravského zemského sněmu.
+0228	1953	James D. Watson a Francis Crick oznámili, že odhalili strukturu DNA, slavnou dvoušroubovici.
+0228	1983	Americká televize odvysílala poslední díl seriálu M*A*S*H.
+0228	1991	Skončila válka v Zálivu.
+0228	2013	Papež Benedikt XVI. odstoupil z úřadu.
+0229	1644	Abel Tasman vyplul na druhou výpravu, při níž prozkoumal severozápadní pobřeží Austrálie.
+0229	1720	Švédská královna Ulrika Eleonora se vzdala trůnu ve prospěch svého manžela Fridricha.
+0229	1768	Polští šlechtici založili Barskou konfederaci.
+0229	1784	Velká povodeň s ledovými krami těžce poškodila Karlův most v Praze.
+0229	1920	Byla schválena Ústavní listina Československé republiky.
+0229	1944	Vyloděním Američanů na ostrově Los Negros začala bitva o Admiralitní ostrovy.
+0301	1785	V pražském Klementinu naměřili −27,6 °C, nejnižší teplotu za celé období měření 1775–2019.
+0301	1815	Napoleon Bonaparte se po útěku z Elby vylodil na francouzském pobřeží nedaleko Cannes.
+0301	1920	Slovenské národní divadlo zahájilo činnost operou Bedřicha Smetany Hubička.
+0301	1936	Ve Spojených státech byla dokončena Hooverova přehrada.
+0301	1955	Byla vyhlášena nejstarší chráněná krajinná oblast v České republice, Český ráj.
+0301	1966	Sovětská sonda Veněra 3 dopadla na Venuši.
+0302	1458	Český sněm zvolil králem Jiřího z Poděbrad, dosavadního zemského správce.
+0302	1896	Francouzský fyzik Henri Becquerel oznámil objev nového záření, které později dostalo název radioaktivita.
+0302	1930	Vynálezce Ludvík Očenášek vypustil na Bílé hoře v Praze osm raket. Některé vystoupaly do výšky 2000 metrů.
+0302	1949	Americký letoun Lucky Lady II jako první obletěl Zemi bez mezipřistání.
+0302	1956	Francouzské Maroko získalo nezávislost a stalo se samostatným královstvím.
+0302	1978	Vladimír Remek letěl do vesmíru jako první člověk, který nebyl občanem SSSR ani USA.
+0303	1861	Ruský car Alexandr II. zrušil nevolnictví.
+0303	1918	Německo, Rakousko-Uhersko a Rusko uzavřely brestlitevský mír.
+0303	1931	Kongres Spojených států oficiálně schválil státní hymnu.
+0303	1938	V Saúdské Arábii bylo nalezeno první ložisko ropy.
+0303	1972	K Jupiteru odstartovala sonda Pioneer 10.
+0303	1978	Sojuz 28 s Vladimírem Remkem na palubě se spojil s orbitální stanicí Saljut 6.
+0304	1493	Kryštof Kolumbus se vrátil z první výpravy do Ameriky a přistál v Lisabonu.
+0304	1836	Císař Ferdinand I. povolil stavbu Severní dráhy z Vídně do Bochnie, s odbočkou k Brnu.
+0304	1877	V moskevském Velkém divadle měl premiéru Čajkovského balet Labutí jezero.
+0304	1890	Ve Skotsku byl slavnostně uveden do provozu železniční most Forth Rail Bridge.
+0304	1936	Poprvé vzlétla vzducholoď Hindenburg.
+0304	1940	Na Pustevny začala pravidelně jezdit lanovka s 88 jednomístnými sedačkami.
+0305	1416	Král Václav IV. potvrdil Brnu právo vybudovat jeho první vodovod.
+0305	1871	Na Staroměstské radnici v Praze se konal první občanský sňatek v Českém království.
+0305	1936	Poprvé vzlétl prototyp britské stíhačky Spitfire, která později sehrála významnou roli v bitvě o Británii.
+0305	1946	Winston Churchill ve Fultonu varoval před sovětským imperialismem a použil výraz železná opona.
+0305	1970	Smlouva o nešíření jaderných zbraní vstoupila v platnost po ratifikaci 43 státy.
+0305	1981	Byl představen počítač ZX81.
+0306	1521	Mořeplavec Ferdinand Magellan objevil souostroví Mariany a přistál na ostrově Guam.
+0306	1645	Proběhla bitva u Jankova, jedna z nejtěžších v třicetileté válce.
+0306	1948	Premiéru měla hra Divotvorný hrnec v režii Jiřího Voskovce.
+0306	1957	Ghana jako první země subsaharské Afriky získala nezávislost na Spojeném království.
+0306	1986	Sovětská sonda Vega 1 prolétla 8900 kilometrů od Halleyovy komety.
+0306	1990	Z názvu České socialistické republiky vypustila Česká národní rada slovo socialistická.
+0307	1876	Alexander Graham Bell získal patent na telefon.
+0307	1908	V Praze vyjela první veřejná autobusová linka v Čechách. Vedla z Malostranského náměstí na Pohořelec.
+0307	1911	Britský fyzik Ernest Rutherford představil na přednášce svůj planetární model atomu.
+0307	1912	Roald Amundsen oznámil světu, že jeho výprava dosáhla jižního pólu.
+0307	1916	V Mnichově vznikla letecká továrna, z níž se později stala automobilka BMW.
+0307	1936	Nacistické Německo obsadilo demilitarizované Porýní a porušilo tím Versailleskou smlouvu.
+0307	1948	Václav Neumann poprvé dirigoval Českou filharmonii. Zaskočil za nemocného Rafaela Kubelíka.
+0308	1010	Perský básník Firdausí dokončil epos Šáhnáme, Knihu králů.
+0308	1348	Karel IV. založil Nové Město pražské.
+0308	1618	Johannes Kepler formuloval třetí Keplerův zákon.
+0308	1917	V Rusku vypukla únorová revoluce.
+0308	1950	Krasobruslařka Ája Vrzáňová získala v Londýně titul mistryně světa.
+0308	1971	Joe Frazier porazil Muhammada Aliho v boxerském zápase století. Oba do té doby neprohráli.
+0309	1009	V análech německého kláštera Quedlinburg se objevila první známá zmínka o Litvě.
+0309	1497	Mikuláš Koperník pořídil první zápisky ze svých pozorování vesmíru.
+0309	1500	Portugalský mořeplavec Pedro Álvares Cabral vyplul z Lisabonu se 13 loďmi do Indie.
+0309	1776	Skotský ekonom a filozof Adam Smith vydal knihu Bohatství národů.
+0309	1959	Na veletrhu hraček v New Yorku se poprvé představila panenka Barbie.
+0309	1968	Okresní konference KSČ začaly vyjadřovat podporu Dubčekově politice změn. Začínalo pražské jaro.
+0310	1222	Král Přemysl Otakar I. vydal velké privilegium české církve, která se tak stala samostatným stavem.
+0310	1535	Španělský biskup Tomás de Berlanga objevil Galapágy, Želví ostrovy.
+0310	1876	Alexander Graham Bell uskutečnil první úspěšný telefonní hovor.
+0310	1945	Začala ostravsko-opavská operace, která skončila osvobozením Ostravy a okolních měst.
+0310	1978	Skončil let prvního československého kosmonauta Vladimíra Remka.
+0310	2006	Sonda Mars Reconnaissance Orbiter se dostala na oběžnou dráhu Marsu.
+0311	1500	Český sněm přijal Vladislavské zřízení zemské, první obdobu české ústavy.
+0311	1848	Shromáždění ve Svatováclavských lázních v Praze žádalo svobodu tisku a rovnoprávnost češtiny s němčinou.
+0311	1879	Japonsko připojilo ostrovní stát Rjúkjú v Tichém oceánu.
+0311	1956	Československá televize poprvé vysílala Sportovní vteřiny, dnešní Branky, body, vteřiny.
+0311	1990	Litva jako první ze sovětských republik vyhlásila nezávislost.
+0311	2011	Japonsko zasáhlo silné zemětřesení a vlna tsunami, která způsobila havárii jaderné elektrárny Fukušima.
+0312	1365	Byla založena Vídeňská univerzita.
+0312	1930	Mahátma Gándhí se svými stoupenci vyrazil na solný pochod.
+0312	1938	Nacistické Německo provedlo anšlus Rakouska.
+0312	1965	Československo prodalo firmě NPDC Wichterleho patent na kontaktní čočky.
+0312	1979	Ve Spojených státech měl premiéru film Miloše Formana Vlasy.
+0312	1999	Česká republika vstoupila spolu s Maďarskem a Polskem do NATO.
+0313	1639	Harvardova univerzita dostala jméno po knězi Johnu Harvardovi.
+0313	1781	William Herschel objevil planetu Uran.
+0313	1855	Císař František Josef I. zrušil trestnici na brněnském hradě Špilberku.
+0313	1918	Bitva u Bachmače skončila vítězstvím československých legií.
+0313	1930	Lowellova observatoř oznámila objev Pluta, tehdy považovaného za devátou planetu.
+0313	1988	Byl otevřen podmořský tunel Seikan mezi japonskými ostrovy Honšú a Hokkaidó.
+0314	1402	Jan Hus se stal správcem a kazatelem Betlémské kaple v Praze.
+0314	1875	Poprvé zazněl Vyšehrad, první část cyklu Bedřicha Smetany Má vlast.
+0314	1921	Vyšel první sešit Osudů dobrého vojáka Švejka Jaroslava Haška. Měl 32 stran.
+0314	1931	V Bombaji měl premiéru první indický mluvený film Alam Ara.
+0314	1939	Československo se rozpadlo a vznikl Slovenský stát.
+0314	2016	Z kosmodromu Bajkonur odstartovala k Marsu evropsko-ruská sonda Trace Gas Orbiter.
+0315	1878	Tomáš Masaryk se oženil s Charlottou Garrigue, dcerou podnikatele z New Yorku.
+0315	1917	Ruský car Mikuláš II. se vzdal trůnu.
+0315	1929	Americký astronom Edwin Hubble publikoval práci, která doložila rozpínání vesmíru.
+0315	1939	Vojska nacistického Německa začala okupovat Čechy a Moravu.
+0315	1956	V New Yorku měl premiéru muzikál My Fair Lady podle Shawovy hry Pygmalion.
+0315	1985	Byla zaregistrována první internetová doména s příponou .com, symbolics.com.
+0316	1621	Indiánský náčelník pozdravil osadníky v Plymouthu anglicky: „Welcome, Englishmen! My name is Samoset.“
+0316	1891	V Praze začala stavba Petřínské rozhledny.
+0316	1926	Americký inženýr Robert Goddard poprvé úspěšně odpálil raketu na kapalné palivo.
+0316	1938	V Praze měla premiéru opera Bohuslava Martinů Julietta.
+0316	1939	Adolf Hitler podepsal na Pražském hradě výnos o zřízení Protektorátu Čechy a Morava.
+0316	1966	Americká loď Gemini 8 se spojila se stupněm Agena. Bylo to první spojení těles na oběžné dráze.
+0317	1737	V Bostonu se poprvé slavil Den svatého Patrika, pravděpodobně zásluhou irských přistěhovalců.
+0317	1861	Viktor Emanuel II. byl prohlášen králem sjednocené Itálie.
+0317	1901	V Paříži začala výstava 71 obrazů Vincenta van Gogha. Velkého uznání se dočkal až 11 let po smrti.
+0317	1902	Anna Honzáková promovala jako první Češka, která získala titul doktorky medicíny na českém území.
+0317	1952	V Praze začaly vozit cestující tramvaje Tatra T1.
+0317	2005	Česká Národní knihovna získala na aukci v Paříži zlomek latinského překladu Dalimilovy kroniky.
+0318	1766	Britský parlament zrušil kolkový zákon, který vyvolal odpor v amerických koloniích.
+0318	1848	V češtině vyšel první svazek Dějin národu českého v Čechách a v Moravě Františka Palackého.
+0318	1922	V Indii byl Mahátma Gándhí odsouzen k šesti letům vězení za občanskou neposlušnost.
+0318	1931	Firma Schick uvedla na trh první elektrický holicí strojek.
+0318	1939	V pražské ulici Na Poříčí byl otevřen obchodní dům Bílá labuť.
+0318	1971	Na letišti v pražských Kbelích proběhla první bariérová zkouška v Československu. Testovala se Škoda 100.
+0319	1279	Mongolové zvítězili v námořní bitvě u Jiangmenu a ukončili vládu dynastie Song v Číně.
+0319	1729	Jan Nepomucký byl prohlášen za svatého.
+0319	1823	Císař Agustín I. se musel vzdát trůnu a Mexiko se stalo republikou.
+0319	1896	Z pražského Karlína začala jezdit elektrická tramvaj do Vysočan.
+0319	1919	Kopřivnická vozovka začala pro své automobily používat název Tatra.
+0319	1944	Německá vojska obsadila Maďarsko.
+0320	1475	V Praze byl položen základní kámen Prašné brány.
+0320	1602	Vznikla Nizozemská východoindická společnost.
+0320	1852	V USA vyšel román Harriet Beecher Stoweové Chaloupka strýčka Toma.
+0320	1916	Albert Einstein publikoval obecnou teorii relativity.
+0320	1992	Ve Vodičkově ulici v Praze byla otevřena první česká restaurace McDonald's.
+0320	2003	Spojené státy a jejich spojenci zahájili útok na Irák.
+0321	1871	Otto von Bismarck byl jmenován německým říšským kancléřem.
+0321	1963	Ve Spojených státech byla kvůli nedostatku peněz uzavřena věznice Alcatraz.
+0321	1964	Mladoboleslavská automobilka představila veřejnosti nový vůz Škoda 1000 MB.
+0321	1966	V Praze se uskutečnila první úspěšná transplantace ledviny v Československu. Dárkyní byla pacientova matka.
+0321	1999	Bertrand Piccard a Brian Jones jako první obletěli Zemi v balonu.
+0321	2006	Jack Dorsey odeslal první zprávu na síti Twitter, dnešní X.
+0322	1312	Papež Klement V. zrušil templářský řád.
+0322	1945	Osoblaha se stala prvním osvobozeným městem na území dnešního Česka.
+0322	1960	Arthur Schawlow a Charles Townes získali první patent na laser.
+0322	1968	Prezident Antonín Novotný se vzdal funkce.
+0322	1993	Společnost Intel dodala první procesory Pentium s kmitočtem 60 MHz.
+0322	1995	Kosmonaut Valerij Poljakov se vrátil na Zemi po 438 dnech ve vesmíru.
+0323	1897	Ženám bylo povoleno studium na pražské filozofické fakultě.
+0323	1900	Britský archeolog Arthur Evans začal s vykopávkami v Knossu, kde hledal palác bájného krále Mínoa.
+0323	1933	Německý říšský sněm schválil zmocňovací zákon, další krok nacistů k uchopení moci.
+0323	1948	V Tanvaldu se uskutečnilo první pokusné televizní vysílání v Československu.
+0323	1950	Při OSN byla založena Světová meteorologická organizace.
+0323	1956	Elvis Presley vydal své první studiové album.
+0323	2001	Vesmírná stanice Mir ukončila službu řízeným zánikem.
+0324	1603	Skotský král Jakub VI. nastoupil po smrti Alžběty I. i na anglický trůn.
+0324	1721	Johann Sebastian Bach věnoval Braniborské koncerty markraběti Kristiánu Ludvíkovi.
+0324	1882	Robert Koch oznámil objev bakterie, která způsobuje tuberkulózu.
+0324	1913	Při lyžařském závodě na hřebenech Krkonoš zahynuli Bohumil Hanč a Václav Vrbata.
+0324	1969	Vyšla deska Karla Kryla Bratříčku, zavírej vrátka.
+0324	1997	Film Jana Svěráka Kolja získal Oscara za nejlepší cizojazyčný film.
+0325	1420	V bitvě u Sudoměře porazil Jan Žižka vojsko katolických pánů.
+0325	1436	Byl vysvěcen florentský dóm s kupolí, kterou navrhl Filippo Brunelleschi.
+0325	1655	Holandský astronom Christiaan Huygens objevil Saturnův měsíc Titan.
+0325	1932	Do kin přišel film Lelíček ve službách Sherlocka Holmese s Vlastou Burianem ve dvojroli.
+0325	1957	Šest zemí podepsalo Římské smlouvy a založilo Evropské hospodářské společenství.
+0325	1996	Hjakutakeova kometa se nejvíce přiblížila k Zemi, na desetinu vzdálenosti Země od Slunce.
+0326	1419	Zatmění Slunce si lidé v Čechách vyložili jako zlé znamení.
+0326	1636	V Nizozemsku byla založena Univerzita v Utrechtu.
+0326	1775	Císařské vojsko potlačilo u Chlumce povstání sedláků.
+0326	1939	Němečtí okupanti zavedli i v Praze trvale jízdu vpravo.
+0326	1979	Egyptský prezident Sádát a izraelský premiér Begin podepsali ve Washingtonu mírovou smlouvu.
+0326	1995	V platnost vstoupily schengenské dohody, které zrušily pravidelné kontroly na společných hranicích.
+0327	1357	Za účasti Karla IV. byl slavnostně otevřen hrad Karlštejn.
+0327	1802	Napoleon uzavřel mír v Amiensu, kterým skončily francouzské revoluční války.
+0327	1871	V prvním mezinárodním zápase v ragby porazilo Skotsko Anglii.
+0327	1960	Tým pražského výzkumného ústavu pod vedením Zdeňka Blažka namíchal první Kofolu.
+0327	1976	Ve Washingtonu byl otevřen první úsek metra.
+0327	1996	Do České republiky přijela královna Alžběta II. Byla to první státní návštěva britského panovníka v zemi.
+0328	1566	Velmistr maltézských rytířů položil základní kámen Valletty, budoucího hlavního města Malty.
+0328	1709	Německý alchymista Johann Friedrich Böttger odhalil tajemství výroby bílého porcelánu.
+0328	1776	Kníže Pjotr Urusov založil divadelní společnost, budoucí moskevské Velké divadlo.
+0328	1799	Nosticovo divadlo v Praze koupili čeští stavové. Od té doby se nazývalo Stavovské.
+0328	1979	V americké jaderné elektrárně Three Mile Island došlo k havárii reaktoru. Obešla se bez obětí.
+0328	1991	Česká vláda a koncern Volkswagen podepsaly smlouvu o vstupu do automobilky Škoda.
+0329	1871	V Londýně byla otevřena koncertní síň Royal Albert Hall.
+0329	1886	Wilhelm Steinitz porazil Johannese Zukertorta a stal se prvním mistrem světa v šachu.
+0329	1896	Na Císařské louce v Praze se hrálo první derby Sparty se Slavií.
+0329	1974	Americká sonda Mariner 10 se poprvé přiblížila k Merkuru a poslala na Zemi jeho snímky.
+0329	1976	Miloš Forman získal Oscara za režii filmu Přelet nad kukaččím hnízdem.
+0329	2004	Do NATO vstoupilo sedm zemí včetně Slovenska.
+0330	1796	Carl Friedrich Gauss dokázal, že pravidelný sedmnáctiúhelník lze sestrojit pravítkem a kružítkem.
+0330	1842	Crawford Long poprvé použil při operaci anestezii.
+0330	1856	Pařížská mírová smlouva ukončila krymskou válku.
+0330	1920	Národní shromáždění schválilo definitivní podobu československé vlajky.
+0330	1968	Prezidentem Československa byl zvolen generál Ludvík Svoboda.
+0330	2010	Velký hadronový urychlovač v CERNu zahájil výzkumný provoz.
+0331	1462	Papež Pius II. zrušil kompaktáta, o jejichž potvrzení ho žádalo české poselstvo.
+0331	1814	Vojska protifrancouzské koalice dobyla Paříž.
+0331	1901	V Národním divadle měla premiéru opera Antonína Dvořáka Rusalka.
+0331	1943	Na newyorské Broadwayi měl premiéru muzikál Oklahoma!, dílo dvojice Rodgers a Hammerstein.
+0331	1966	K Měsíci odstartovala sovětská sonda Luna 10.
+0331	2005	Byla objevena trpasličí planeta Makemake.
+0401	1778	Obchodník Oliver Pollock z New Orleansu vytvořil symbol dolaru $.
+0401	1899	V Olomouci začala jezdit elektrická tramvaj.
+0401	1913	Byl otevřen Jedličkův ústav, první český ústav pro tělesně postižené.
+0401	1918	Ve Spojeném království vzniklo Královské letectvo, Royal Air Force.
+0401	1948	George Gamow a Ralph Alpher představili teorii o horkém počátku vesmíru, později známou jako velký třesk.
+0401	1976	Steve Jobs, Steve Wozniak a Ronald Wayne založili firmu Apple.
+0402	1513	Španělský mořeplavec Juan Ponce de León objevil Floridu.
+0402	1800	Ve vídeňském Burgtheateru měla premiéru Beethovenova Symfonie č. 1.
+0402	1902	V Los Angeles otevřeli v cirkusovém stanu první americké kino určené jen k promítání filmů.
+0402	1921	V Těšíně, rozděleném na polský Cieszyn a Český Těšín, skončil provoz tramvají.
+0402	1975	V Torontu byla dokončena věž CN Tower, s 553 metry do roku 2007 nejvyšší volně stojící stavba světa.
+0402	1981	V Praze byl otevřen Palác kultury, dnešní Kongresové centrum Praha.
+0402	1982	Argentinské jednotky obsadily Port Stanley a začala válka o Falklandy.
+0403	1254	Přemysl Otakar II. uzavřel mír s uherským králem Bélou IV. a ponechal si Horní a Dolní Rakousy.
+0403	1420	Praha se na sněmu svolaném knězem Janem Želivským přiklonila na stranu kalicha.
+0403	1933	Britská expedice uskutečnila první let nad Mount Everestem.
+0403	1948	Prezident Harry Truman podepsal Marshallův plán, ekonomickou pomoc poválečné Evropě.
+0403	1966	Sovětská sonda Luna 10 se stala první umělou družicí Měsíce.
+0403	1973	Martin Cooper ze společnosti Motorola poprvé telefonoval z mobilního telefonu.
+0404	1147	Z tohoto dne pocházejí první historické zprávy o Moskvě.
+0404	1581	Francis Drake byl po obeplutí zeměkoule povýšen do rytířského stavu.
+0404	1875	Poprvé zazněla Smetanova Vltava.
+0404	1949	Byla založena Severoatlantická aliance.
+0404	1958	Premiéru měl animovaný film Stvoření světa Eduarda Hofmana a Jeana Effela. Komentář namluvil Jan Werich.
+0404	1975	Bill Gates a Paul Allen založili společnost Microsoft.
+0405	1242	Novgorodský kníže Alexandr Něvský porazil livonské rytíře v bitvě na Čudském jezeře.
+0405	1355	Karel IV. byl v Římě korunován císařem.
+0405	1614	Indiánská princezna Pocahontas se ve Virginii provdala za anglického osadníka Johna Rolfa.
+0405	1937	Na novém letišti v Praze-Ruzyni přistálo první letadlo a začal provoz.
+0405	1945	Československá vláda schválila na svém prvním zasedání Košický vládní program.
+0405	1962	Lékaři v Bostonu poprvé úspěšně transplantovali ledvinu mezi nepříbuznými lidmi.
+0406	1327	Básník Francesco Petrarca potkal Lauru, kterou pak celý život opěvoval ve svých verších.
+0406	1814	Napoleon Bonaparte se bezpodmínečně vzdal císařského trůnu.
+0406	1896	V Athénách začaly první novodobé olympijské hry.
+0406	1943	Poprvé vyšel Malý princ Antoina de Saint-Exupéryho.
+0406	1974	Automobilka Tatra předala zákazníkům prvních pět osobních vozů Tatra 613.
+0406	2015	Pražské metro se rozrostlo o čtyři stanice, linka A dojela až k nemocnici Motol.
+0407	1348	Karel IV. vydal zakládací listinu pražské univerzity.
+0407	1795	Francouzský Konvent stanovil délku metru jako desetimiliontinu čtvrtiny pařížského poledníku.
+0407	1827	Anglický chemik John Walker prodal první zápalky, které vynalezl o rok dříve.
+0407	1927	Uskutečnilo se první veřejné televizní vysílání na dálku, z Washingtonu do New Yorku.
+0407	1948	OSN založila Světovou zdravotnickou organizaci.
+0407	1993	Do oběhu se dostala padesátikoruna, první mince nové české měny.
+0408	1341	Básník Francesco Petrarca byl korunován vavřínovým věncem.
+0408	1378	Papežem byl zvolen Urban VI. Spory o jeho volbu vedly k velkému církevnímu rozkolu.
+0408	1861	Protestantský patent přiznal protestantům v habsburské monarchii plnou náboženskou rovnoprávnost.
+0408	1911	Nizozemský fyzik Heike Kamerlingh Onnes objevil supravodivost.
+0408	1971	První kongres Mezinárodní romské unie ustanovil Mezinárodní romský den.
+0408	1999	Premiéru měla komedie Jana Hřebejka Pelíšky, divácky nejúspěšnější film roku.
+0409	1241	Mongolové porazili v bitvě u Lehnice vojska polských vévodů a jejich spojenců.
+0409	1609	Španělsko a Spojené provincie nizozemské podepsaly dvanáctileté příměří.
+0409	1865	Kapitulací vojsk Konfederace pod velením generála Leeho skončila americká občanská válka.
+0409	1940	Německo zahájilo invazi do Dánska a Norska.
+0409	1960	Národní shromáždění rozdělilo Československo do deseti krajů.
+0409	1987	Michail Gorbačov přijel na návštěvu Československa. Lidé si s ním spojovali naděje na změnu.
+0410	1815	Obří výbuch sopky Tambora v Indonésii ochladil celou Zemi. Roku 1816 se proto říká rok bez léta.
+0410	1881	První telefonní linka v Čechách spojila správu dolu v Ledvicích s nádražím v Duchcově.
+0410	1896	Řek Spyridon Luis překvapivě vyhrál maraton na prvních novodobých olympijských hrách.
+0410	1912	Z anglického Southamptonu vyplul na svou první plavbu parník Titanic.
+0410	1968	Film Jiřího Menzela Ostře sledované vlaky získal Oscara za nejlepší cizojazyčný film.
+0410	1998	Spojené království a Irsko uzavřely Velkopáteční dohodu o Severním Irsku.
+0411	1549	Jiří Melantrich z Aventina dokončil tisk prvního vydání své Bible, později zvané Melantriška.
+0411	1727	Poprvé zazněly Matoušovy pašije Johanna Sebastiana Bacha.
+0411	1909	Bylo založeno město Tel Aviv.
+0411	1919	Byla založena Mezinárodní organizace práce.
+0411	1964	V Mladé Boleslavi vyrobili poslední dvoudveřovou Octavii. Na řadě byla Škoda 1000 MB.
+0411	1976	Začal prodej počítače Apple I.
+0412	1606	Union Jack se stal novou vlajkou Anglie a Skotska.
+0412	1835	V pražské Královské oboře se konaly první moderní dostihy v Praze.
+0412	1930	V Brně měla premiéru poslední opera Leoše Janáčka Z mrtvého domu.
+0412	1954	Bill Haley se skupinou Comets nahrál píseň Rock Around the Clock.
+0412	1961	Sovětský kosmonaut Jurij Gagarin se na palubě lodi Vostok 1 stal prvním člověkem ve vesmíru.
+0412	1981	Prvním startem raketoplánu Columbia začala nová éra letů do vesmíru.
+0413	1125	Českým knížetem byl zvolen Soběslav I., nejmladší syn krále Vratislava II.
+0413	1598	Francouzský král Jindřich IV. vydal edikt nantský.
+0413	1742	V Dublinu poprvé zaznělo Händelovo oratorium Mesiáš.
+0413	1918	V Obecním domě v Praze přednesl spisovatel Alois Jirásek Národní přísahu.
+0413	1970	Na Apollu 13 vybuchla kyslíková nádrž. Posádka byla v ohrožení a musela se vzdát přistání na Měsíci.
+0413	1997	Tiger Woods se stal nejmladším golfistou, který vyhrál turnaj Masters.
+0414	1433	Husité po třech měsících jednání opustili církevní koncil v Basileji, který jejich požadavky nepřijal.
+0414	1912	Parník Titanic narazil na své první plavbě přes Atlantik ve 23:40 na ledovec.
+0414	1927	Ve Švédsku byla založena automobilka Volvo.
+0414	1938	V Javoříčských jeskyních byl objeven Dóm gigantů.
+0414	1946	Na Brněnskou přehradu byla spuštěna první osobní výletní loď. Jmenovala se Brno.
+0414	2003	Projekt Lidský genom dokončil rozluštění 99 % lidské DNA.
+0415	1628	Císař Ferdinand II. povýšil českokrumlovské panství na knížectví.
+0415	1818	V Praze bylo založeno Národní muzeum.
+0415	1874	Claude Monet, Auguste Renoir, Edgar Degas a další malíři odmítnutí Salonem uspořádali vlastní výstavu.
+0415	1912	V severním Atlantiku se na své první plavbě potopil parník Titanic.
+0415	1949	V Praze vzniklo Státní nakladatelství dětské knihy, pozdější Albatros.
+0415	1955	Čechoameričan Ray Kroc otevřel v Illinois první franšízovou restauraci McDonald's.
+0416	1632	Albrecht z Valdštejna byl jmenován vrchním velitelem císařských vojsk.
+0416	1705	Anglická královna Anna povýšila Isaaca Newtona do rytířského stavu.
+0416	1880	Na Vltavě v Praze začala osobní lodní doprava. Zajišťovaly ji čtyři malé parníky.
+0416	1917	Vladimir Iljič Lenin se vrátil z exilu do Petrohradu.
+0416	1945	Začala bitva o Berlín.
+0416	1972	K Měsíci odstartovalo Apollo 16.
+0417	1492	Španělští panovníci pověřili Kryštofa Kolumba, aby našel cestu do Indie západním směrem.
+0417	1961	Kubánští emigranti s podporou CIA se v zátoce Sviní neúspěšně pokusili svrhnout Fidela Castra.
+0417	1964	Jerrie Mock jako první žena sama obletěla svět. Cesta jí trvala 29 dní.
+0417	1966	Poprvé se šel pochod Praha–Prčice. Trasa z Prahy měřila 65 kilometrů.
+0417	1969	Alexandra Dubčeka vystřídal v čele KSČ Gustáv Husák.
+0417	1989	V Polsku byl po sedmiletém zákazu povolen odborový svaz Solidarita.
+0418	1506	Papež Julius II. položil základní kámen nové baziliky svatého Petra.
+0418	1521	Martin Luther odmítl ve Wormsu odvolat své učení.
+0418	1906	San Francisco zničilo silné zemětřesení.
+0418	1906	Bertha von Suttnerová převzala Nobelovu cenu za mír jako první nositelka této ceny narozená v Čechách.
+0418	1920	Konaly se první volby do parlamentu Československé republiky.
+0418	1966	Československý film Obchod na korze získal Oscara za nejlepší cizojazyčný film.
+0419	1839	Londýnská smlouva uznala Belgii za samostatné království.
+0419	1880	Stremayrova nařízení zaručila češtině rovnoprávnost s němčinou při styku občanů se státními úřady.
+0419	1943	Začalo povstání ve varšavském ghettu, nejvýznamnější akce židovského odboje za druhé světové války.
+0419	1956	Monacký kníže Rainier III. a herečka Grace Kellyová měli církevní svatbu.
+0419	1995	Televize Nova odvysílala první díl prvního českého rodinného sitcomu Nováci.
+0419	2021	Na Marsu poprvé vzlétl vrtulníček Ingenuity.
+0420	1534	Francouzský mořeplavec Jacques Cartier vyplul se dvěma loděmi na svou první cestu do Ameriky.
+0420	1841	Vyšly Vraždy v ulici Morgue Edgara Allana Poea, považované za první moderní detektivku.
+0420	1854	Z Ringhofferovy dílny vyjel první český železniční vagon.
+0420	1902	Marie a Pierre Curieovi získali chlorid radia.
+0420	1977	V Praze měla premiéru hra Divadla Járy Cimrmana Posel z Liptákova.
+0420	1990	Československo dostalo nový název Česká a Slovenská Federativní Republika.
+0421	1526	Bábur zvítězil v bitvě u Pánípatu a položil základy Mughalské říše.
+0421	1783	V Praze bylo Lessingovou hrou Emilia Galotti slavnostně otevřeno Nosticovo divadlo.
+0421	1895	Woodville Latham a jeho synové předvedli první filmový promítací přístroj v USA.
+0421	1945	Americká vojska vstoupila na československé území a osvobodila Aš.
+0421	1960	Hlavním městem Brazílie se místo Ria de Janeira stala Brasília.
+0421	1990	Papež Jan Pavel II. přijel do Československa. Byla to první oficiální návštěva papeže v zemi.
+0422	1370	V Paříži byly položeny základy královské pevnosti Bastila.
+0422	1529	Smlouva ze Zaragozy rozdělila vliv Španělska a Portugalska na východní polokouli.
+0422	1876	Ve Filadelfii se hrál první zápas baseballové Národní ligy.
+0422	1947	Jiří Hanzelka a Miroslav Zikmund vyrazili z Prahy na cestu přes Afriku do Jižní Ameriky.
+0422	1957	Poprvé se losovala Sportka. Jedna sázka stála tři koruny.
+0422	2016	Zástupci více než 170 zemí podepsali Pařížskou dohodu o změně klimatu.
+0423	1348	Anglický král Eduard III. založil Podvazkový řád, nejstarší rytířský řád.
+0423	1500	Mořeplavec Pedro Álvares Cabral přistál v Brazílii a zabral ji pro portugalskou korunu.
+0423	1836	V Praze vyšel Máj Karla Hynka Máchy v nákladu 600 výtisků.
+0423	1920	V Antverpách začalo v rámci olympijských her první mistrovství světa v ledním hokeji.
+0423	1996	Ondřej Neff začal vydávat Neviditelného psa, první český ryze internetový deník.
+0423	2005	Na YouTube se objevilo první video. Natočeno bylo u slonů v zoologické zahradě v San Diegu.
+0424	1547	Císař Karel V. porazil v bitvě u Mühlberku vojska protestantských knížat.
+0424	1811	Na pražské konzervatoři, nejstarší ve střední Evropě, začala výuka.
+0424	1916	V Dublinu vypuklo velikonoční povstání proti britské nadvládě.
+0424	1961	Na hladinu byla vyzvednuta švédská válečná loď Vasa, která se potopila v roce 1628.
+0424	1990	Do vesmíru byl vynesen Hubbleův teleskop.
+0424	2007	V Desné byla otevřena první veřejná dobíjecí stanice pro elektromobily v České republice.
+0425	1926	V milánské La Scale měla premiéru Pucciniho opera Turandot.
+0425	1945	Americká a sovětská vojska se setkala na Labi u města Torgau.
+0425	1953	Francis Crick a James Watson poprvé popsali dvojitou šroubovici DNA.
+0425	1974	Karafiátová revoluce ukončila v Portugalsku diktaturu.
+0425	1976	Českoslovenští hokejisté vyhráli v polských Katovicích mistrovství světa.
+0425	1996	První česká polární expedice dosáhla severního pólu.
+0426	1564	V anglickém Stratfordu nad Avonou byl pokřtěn William Shakespeare.
+0426	1803	Tisíce úlomků, které dopadly u francouzského L'Aigle, přesvědčily vědce, že meteority existují.
+0426	1875	V Praze zahájila provoz Zemská porodnice u Apolináře. Jako první se v ní narodila holčička.
+0426	1945	Sovětská vojska osvobodila Brno.
+0426	1964	Spojením Tanganiky a Zanzibaru vznikla Tanzanie.
+0426	1986	V černobylské jaderné elektrárně explodoval reaktor. Šlo o nejhorší jadernou havárii v dějinách.
+0427	1452	Jiří z Poděbrad byl zvolen zemským správcem Českého království.
+0427	1810	Ludwig van Beethoven složil klavírní skladbu Pro Elišku.
+0427	1855	Novinář Karel Havlíček Borovský byl propuštěn z vyhnanství v Brixenu.
+0427	1908	V Londýně začaly IV. letní olympijské hry.
+0427	1919	V pražském Klementinu bylo poprvé vystaveno pět z jedenácti dokončených pláten Slovanské epopeje.
+0427	2005	Poprvé vzlétl obří dvoupodlažní letoun Airbus A380.
+0428	1611	V Manile vznikla Univerzita svatého Tomáše, nejstarší dosud fungující univerzita v Asii.
+0428	1789	Na lodi Bounty vypukla vzpoura. Posádka vysadila kapitána Williama Bligha do člunu uprostřed Tichého oceánu.
+0428	1892	Poprvé zazněla předehra Antonína Dvořáka Karneval.
+0428	1923	Na pražském autosalonu se představil malý vůz Tatra 11 s převratným páteřovým podvozkem.
+0428	1947	Norský mořeplavec Thor Heyerdahl vyplul na voru Kon-Tiki z Peru do Polynésie.
+0428	2001	Do vesmíru odstartoval první vesmírný turista Dennis Tito.
+0429	1086	Císař Jindřich IV. potvrdil hranice pražského biskupství. Listina podrobně popisuje okraje Čech a Moravy.
+0429	1429	Johanka z Arku přivedla posily a zásoby do obleženého Orléansu.
+0429	1826	Skotský astronom James Dunlop objevil galaxii Centaurus A.
+0429	1899	Camille Jenatzy jako první člověk překonal v automobilu rychlost 100 km/h.
+0429	1945	Americká armáda osvobodila koncentrační tábor Dachau.
+0429	1956	V Praze skončil sjezd spisovatelů, na kterém zaznělo volání po zrušení cenzury.
+0430	1006	V souhvězdí Vlka zazářila nejjasnější supernova v zaznamenané historii.
+0430	1344	Papež Klement VI. povýšil pražské biskupství na arcibiskupství.
+0430	1803	Spojené státy koupily od Francie Louisianu za 15 milionů dolarů.
+0430	1916	V českých zemích byl poprvé zaveden letní čas.
+0430	1945	Sovětská vojska osvobodila Ostravu.
+0430	1975	Severovietnamské jednotky obsadily Saigon.
+0501	1786	Ve Vídni měla premiéru Mozartova opera Figarova svatba.
+0501	1931	V New Yorku byl otevřen mrakodrap Empire State Building.
+0501	1951	V Mnichově zahájilo vysílání rádio Svobodná Evropa.
+0501	1953	Z budovy Měšťanské besedy začala vysílat Československá televize.
+0501	1978	Japonec Naomi Uemura dorazil se psím spřežením na severní pól. Jako první to dokázal sám.
+0501	2004	Evropská unie se rozšířila o deset zemí včetně Česka a Slovenska.
+0502	1808	Obyvatelé Madridu povstali proti francouzským okupantům. Začala španělská válka za nezávislost.
+0502	1896	V Budapešti začal jezdit první úsek metra.
+0502	1926	Loutkář Josef Skupa poprvé představil publiku Hurvínka.
+0502	1939	Začala stavba dálnice z Prahy přes Brno do Zlína. O tři roky později ji zastavila válka.
+0502	1945	Rudá armáda dobyla Berlín. Její vojáci vztyčili rudou vlajku na budově Říšského sněmu.
+0502	2000	Prezident Bill Clinton oznámil, že přístup k systému GPS už nebude omezen na americkou armádu.
+0503	1469	Katolická šlechta zvolila v Olomouci českým králem Matyáše Korvína.
+0503	1494	Kryštof Kolumbus poprvé spatřil ostrov, který dnes známe jako Jamajku.
+0503	1645	Švédské vojsko generála Lennarta Torstensona začalo obléhat Brno.
+0503	1715	Severní Evropa zažila úplné zatmění Slunce. Edmond Halley ho předpověděl s přesností na čtyři minuty.
+0503	1967	Na světové výstavě v Montrealu měl premiéru český Kinoautomat. Diváci v něm zasahovali do děje filmu.
+0503	2002	Vznikla česká Wikipedie.
+0504	1802	V habsburské monarchii byla zrušena doživotní vojenská služba.
+0504	1814	Napoleon připlul na ostrov Elba, kde začal jeho exil.
+0504	1904	Spojené státy zahájily stavbu Panamského průplavu.
+0504	1904	Charles Rolls a konstruktér Henry Royce se v Manchesteru dohodli na spolupráci. Vznikla firma Rolls-Royce.
+0504	1945	Generál Dwight D. Eisenhower vydal rozkaz k postupu amerických vojsk do západního Československa.
+0504	1953	Ernest Hemingway získal Pulitzerovu cenu za novelu Stařec a moře.
+0504	1979	Margaret Thatcherová se jako první žena stala britskou premiérkou.
+0505	1862	Mexická armáda porazila Francouze v bitvě u Puebly. Vítězství připomíná svátek Cinco de Mayo.
+0505	1891	Koncertem, na kterém dirigoval i Petr Iljič Čajkovskij, byla otevřena dnešní Carnegie Hall.
+0505	1945	Bojem o budovu rozhlasu začalo v Praze povstání proti německé okupaci.
+0505	1955	Spolková republika Německo získala plnou suverenitu.
+0505	1961	Alan Shepard se jako první Američan dostal do vesmíru.
+0505	1996	Čeští hokejisté se poprvé od rozdělení Československa stali mistry světa.
+0506	1346	Papež Klement VI. potvrdil, že česká královská koruna je zasvěcena svatému Václavovi.
+0506	1682	Dvůr francouzského krále Ludvíka XIV. se přestěhoval z Louvru do Versailles.
+0506	1757	Pruský král Fridrich II. Veliký porazil rakouská vojska v bitvě u Štěrbohol a oblehl Prahu.
+0506	1840	Ve Spojeném království se začala používat první poštovní známka na světě, Penny Black.
+0506	1889	V Paříži byla během světové výstavy otevřena Eiffelova věž.
+0506	1945	Americká armáda generála Pattona osvobodila Plzeň.
+0506	1994	V Calais byl slavnostně otevřen Eurotunel.
+0507	1458	Jiří z Poděbrad byl korunován českým králem.
+0507	1718	Jean-Baptiste Le Moyne založil město New Orleans.
+0507	1915	Německá ponorka potopila parník Lusitania. Přispělo to ke vstupu USA do první světové války.
+0507	1945	V Remeši byl podepsán protokol o bezpodmínečné kapitulaci Německa.
+0507	1946	Vznikla společnost Tokyo Tsushin Kogyo, kterou dnes svět zná jako Sony.
+0507	1960	V divadle Semafor měla premiéru hra Jiřího Suchého a Miroslava Horníčka Zuzana je sama doma.
+0508	1429	Francouzské vojsko vedené Johankou z Arku osvobodilo Orléans a zvrátilo vývoj stoleté války.
+0508	1850	Karel Havlíček Borovský začal v Kutné Hoře vydávat časopis Slovan.
+0508	1886	Lékárník John Pemberton začal v Atlantě prodávat Coca-Colu jako šumivý lék.
+0508	1945	Karl Dönitz v rozhlase nařídil bezpodmínečnou kapitulaci všech německých ozbrojených sil.
+0508	1978	Reinhold Messner a Peter Habeler vystoupili jako první na Mount Everest bez kyslíkových přístrojů.
+0508	1991	Na Benešovsku dopadl jasný bolid. Zbytky meteoritu se našly až o dvacet let později.
+0509	1894	V pražském Národním divadle měla premiéru hra bratří Mrštíků Maryša.
+0509	1901	V Melbourne byl otevřen první australský parlament.
+0509	1926	Americký letec Richard Evelyn Byrd oznámil, že jako první přeletěl severní pól.
+0509	1945	Do Prahy vjely tanky Rudé armády.
+0509	1958	Na světové výstavě Expo 58 v Bruselu se poprvé představila Laterna magika.
+0509	1974	Pražské metro zahájilo provoz na trase C.
+0509	2003	Do vesmíru odstartovala japonská sonda Hayabusa.
+0510	1503	Kryštof Kolumbus objevil Kajmanské ostrovy. Nazval je Las Tortugas podle množství želv.
+0510	1824	V Londýně se veřejnosti poprvé otevřela Národní galerie.
+0510	1868	Na hoře Říp se sešlo 20 000 lidí na prvním táboru lidu. Žádali spravedlnost pro české země.
+0510	1869	Zatlučením zlatého hřebu v Utahu byla dokončena první železnice napříč Spojenými státy.
+0510	1940	Winston Churchill se stal britským premiérem.
+0510	1991	Byly vyhlášeny národní parky Šumava a Podyjí.
+0510	1994	Nelson Mandela se ujal úřadu jako první černošský prezident Jihoafrické republiky.
+0511	1189	Císař Fridrich I. Barbarossa vyrazil z Řezna na třetí křížovou výpravu.
+0511	1813	Tři cestovatelé se vydali hledat cestu přes Modré hory. Otevřeli tak osadníkům vnitrozemí Austrálie.
+0511	1889	Klub českých turistů vyznačil první turistickou cestu v Čechách.
+0511	1910	Americký Kongres zřídil v Montaně národní park Glacier.
+0511	1926	Vzducholoď Norge vyrazila na cestu k severnímu pólu.
+0511	1946	Začal první ročník festivalu Pražské jaro.
+0512	1364	V Krakově byla založena Jagellonská univerzita, nejstarší v Polsku.
+0512	1551	V Limě vznikla Univerzita svatého Marka, nejstarší dosud fungující univerzita v Americe.
+0512	1743	Marie Terezie byla v Praze korunována českou královnou.
+0512	1905	V Praze naposledy vyjela koněspřežná tramvaj.
+0512	1926	Vzducholoď Norge dosáhla severního pólu.
+0512	1949	Skončila blokáda Berlína.
+0513	1779	Těšínský mír ukončil válku o bavorské dědictví.
+0513	1894	V Karlových Varech se otevřel nově postavený Grandhotel Pupp.
+0513	1911	Jan Kašpar přeletěl z Pardubic do Velké Chuchle. Trasu dlouhou 121 kilometrů zvládl za 92 minut.
+0513	1950	Velkou cenou Velké Británie začaly závody Formule 1. Celý ročník vyhrál Ital Giuseppe Farina.
+0513	1995	Britka Alison Hargreavesová zdolala jako první žena Mount Everest bez kyslíku a bez pomoci šerpů.
+0513	2001	Čeští hokejisté se potřetí za sebou stali mistry světa.
+0514	1643	Ludvík XIV. usedl na francouzský trůn. Byly mu čtyři roky.
+0514	1796	Angličan Edward Jenner provedl první očkování proti pravým neštovicím.
+0514	1853	Americký podnikatel Gail Borden požádal o patent na výrobu kondenzovaného mléka.
+0514	1948	Izrael vyhlásil nezávislost. V čele vlády stanul David Ben Gurion.
+0514	1970	Divadlo Járy Cimrmana uvedlo v Malostranské besedě premiéru hry Vražda v salonním coupé.
+0514	1973	Do vesmíru odstartovala první americká vesmírná stanice Skylab.
+0514	2000	Čeští hokejisté porazili v Petrohradě ve finále Slovensko a obhájili titul mistrů světa.
+0515	1618	Johannes Kepler potvrdil svůj objev třetího zákona pohybu planet.
+0515	1891	V Praze začala Jubilejní zemská výstava. Navštívilo ji přes dva a půl milionu lidí.
+0515	1905	Dražbou pozemků v dnešním centru bylo založeno město Las Vegas.
+0515	1928	V krátkém filmu Plane Crazy se poprvé objevil Mickey Mouse.
+0515	1955	Ve Vídni byla podepsána státní smlouva, která Rakousku vrátila suverenitu.
+0515	1969	Vyšlo první číslo komiksu Čtyřlístek.
+0515	1996	Premiéru měl film Jana Svěráka Kolja, pozdější držitel Oscara.
+0516	1770	Konala se svatba Ludvíka XVI. a Marie Antoinetty.
+0516	1868	V Praze byl položen základní kámen Národního divadla. Premiéru měla i Smetanova opera Dalibor.
+0516	1884	Italský vynálezce Angelo Moriondo získal patent na přístroj pro přípravu espressa.
+0516	1888	Nikola Tesla popsal v přednášce, jak střídavým proudem přenášet elektřinu na velké vzdálenosti.
+0516	1929	V Hollywoodu se poprvé udělovaly ceny filmové akademie, pozdější Oscary.
+0516	1945	Prezident Edvard Beneš se z londýnského exilu vrátil do Prahy.
+0516	1975	Džunko Tabei vystoupila jako první žena na Mount Everest.
+0517	1642	Francouzi založili v Kanadě osadu Ville-Marie, dnešní Montreal.
+0517	1792	Byla podepsána Buttonwoodská dohoda o obchodování s cennými papíry, základ newyorské burzy.
+0517	1917	Vyšel Manifest českých spisovatelů, který vyzýval poslance k boji za sebeurčení národa.
+0517	1970	Thor Heyerdahl vyplul z Maroka přes Atlantik na papyrovém člunu Ra II.
+0517	1989	Václav Havel byl podmínečně propuštěn z vězení.
+0517	1991	Horolezec Leopold Sulovský vystoupil jako první Čech na Mount Everest.
+0518	1498	Portugalský mořeplavec Vasco da Gama připlul k břehům Indie.
+0518	1804	Senát prohlásil Napoleona Bonaparta francouzským císařem.
+0518	1891	V Praze byla slavnostně otevřena historická budova Národního muzea.
+0518	1899	Jiří Guth-Jarkovský, Josef Rössler-Ořovský a další založili Český výbor pro hry olympijské.
+0518	1910	Země prošla ohonem Halleyovy komety.
+0518	1923	Pravidelné vysílání zahájil Československý rozhlas.
+0518	1969	K Měsíci odstartovala kosmická loď Apollo 10 s posádkou.
+0519	1798	Napoleon vyplul na výpravu do Egypta.
+0519	1802	Napoleon Bonaparte založil Řád čestné legie.
+0519	1919	Turečtí nacionalisté vedení Mustafou Kemalem Atatürkem začali válku za nezávislost.
+0519	1935	V Československu se konaly parlamentní volby.
+0519	1974	Vynálezce Rubik sestrojil kostku, která nese jeho jméno.
+0519	2005	Do kin přišly Hvězdné války: Epizoda III – Pomsta Sithů.
+0520	1420	Do Prahy vstoupilo husitské vojsko Jana Žižky, aby posílilo obranu města proti křížové výpravě.
+0520	1570	Abraham Ortelius vydal Theatrum Orbis Terrarum, první moderní atlas světa.
+0520	1873	Levi Strauss získal patent na džíny.
+0520	1927	Charles Lindbergh odstartoval z Long Islandu k sólovému letu přes Atlantik bez mezipřistání.
+0520	1929	V Praze vznikla mezinárodní loutkářská organizace UNIMA.
+0520	1938	Kvůli zhoršení mezinárodní situace povolalo Československo do zbraně první ročník záloh.
+0520	1978	K Venuši odstartovala americká sonda Pioneer 12.
+0521	1881	Majitel cukrovaru Bedřich Frey si jako první Pražan nechal zavést telefon z bytu do kanceláře.
+0521	1898	Automobil Präsident vyrazil z Kopřivnice do Vídně. Cesta dlouhá 328 kilometrů mu trvala 14,5 hodiny.
+0521	1904	V Paříži byla založena fotbalová federace FIFA.
+0521	1924	Redaktor Národních listů Richard Durdil poprvé použil slovo rozhlas.
+0521	1927	Charles Lindbergh dokončil první sólový přelet Atlantského oceánu.
+0521	1995	Papež Jan Pavel II. v Olomouci svatořečil Jana Sarkandra a Zdislavu z Lemberka.
+0521	2006	Obyvatelé Černé Hory se v referendu rozhodli ukončit společný stát se Srbskem.
+0522	1618	Předáci protestantské opozice se v Praze tajně domluvili na defenestraci místodržících.
+0522	1671	Ludvík XIV. udělil zakládací listinu městu Versailles.
+0522	1849	Budoucí prezident Abraham Lincoln získal patent na zařízení, které zvedalo lodě přes překážky v řece.
+0522	1921	Vznikla Československá obec legionářská.
+0522	1998	V Lisabonu byla otevřena světová výstava Expo 98, první v Portugalsku.
+0522	2010	Poprvé bylo doloženo, že někdo zaplatil za zboží bitcoiny.
+0523	1541	Jacques Cartier vyplul z francouzského Saint-Malo na svou třetí výpravu.
+0523	1618	Čeští stavové vyhodili z oken Pražského hradu dva místodržící a písaře. Začala třicetiletá válka.
+0523	1788	Jakub Jan Ryba byl jmenován učitelem v Rožmitále pod Třemšínem.
+0523	1856	Anglický astronom N. R. Pogson objevil planetku Isis.
+0523	1926	Začalo pravidelné letecké spojení Praha–Brno–Bratislava–Košice.
+0523	1998	Byly zveřejněny výsledky referenda, v němž Severní Irsko schválilo Velkopáteční dohodu.
+0523	2010	Čeští hokejisté porazili ve finále Rusko 2:1 a stali se mistry světa.
+0524	1283	Do Prahy přijel nový český král, jedenáctiletý Václav II.
+0524	1391	V Praze byla založena Betlémská kaple.
+0524	1626	Peter Minuit koupil od indiánů ostrov Manhattan pro kolonii Nové Nizozemí.
+0524	1862	V Londýně byl otevřen Westminsterský most přes Temži.
+0524	1934	Tomáš Garrigue Masaryk byl počtvrté zvolen československým prezidentem.
+0524	1976	Kalifornská vína na pařížské degustaci překvapivě porazila francouzská.
+0524	1989	Zoo ve Dvoře Králové nad Labem otevřela veřejnosti safari.
+0525	1891	Na Jubilejní zemské výstavě v Praze poprvé vzlétl balon Kysibelka.
+0525	1946	Jordánsko vyhlásilo nezávislost na Spojeném království.
+0525	1955	Britové George Band a Joe Brown zdolali jako první Kančendžengu, třetí nejvyšší horu světa.
+0525	1961	Prezident John F. Kennedy vyhlásil cíl dopravit do roku 1970 člověka na Měsíc a bezpečně zpět.
+0525	1963	Dvaatřicet afrických zemí založilo v Addis Abebě Organizaci africké jednoty.
+0525	1977	Premiéru měl první film ságy Star Wars, dnes známý jako Nová naděje.
+0525	1996	Jan Železný hodil oštěpem 98,48 metru a vytvořil světový rekord, který dodnes platí.
+0526	1521	Císař Karel V. podepsal Wormský edikt a uvalil na Martina Luthera říšskou klatbu.
+0526	1896	Poprvé byl zveřejněn Dow Jonesův index amerického akciového trhu.
+0526	1897	Vyšel román Drákula irského spisovatele Brama Stokera.
+0526	1916	V Národním divadle v Praze měla premiéru Janáčkova opera Její pastorkyňa.
+0526	1923	Ve Francii se poprvé jel vytrvalostní závod 24 hodin Le Mans.
+0526	1928	Bylo otevřeno nově vybudované brněnské výstaviště.
+0526	2008	Na Marsu přistála americká sonda Phoenix.
+0527	1703	Car Petr Veliký založil Petrohrad.
+0527	1897	Konal se první ročník běžeckého závodu Běchovice–Praha.
+0527	1930	Na Manhattanu byl otevřen Chrysler Building, tehdy nejvyšší budova světa.
+0527	1936	Zaoceánský parník Queen Mary vyplul na svou první cestu přes Atlantik.
+0527	1937	V San Franciscu se pěším otevřel most Golden Gate. Auta na něj směla o den později.
+0527	1942	Jozef Gabčík a Jan Kubiš provedli v Praze atentát na Reinharda Heydricha.
+0527	2001	Roman Šebrle překonal jako první desetibojař hranici 9 000 bodů.
+0528	1310	Princezna Eliška Přemyslovna uprchla z Pražského hradu v přestrojení za stařenu.
+0528	1889	Ve Francii byla založena firma Michelin.
+0528	1893	V Moskvě se veřejnosti otevřela Treťjakovská galerie.
+0528	1961	V Londýně vznikla mezinárodní organizace Amnesty International.
+0528	1987	Západoněmecký pilot Mathias Rust přistál s letadlem na jednom z moskevských mostů.
+0528	2002	Čeští fotbalisté do 21 let získali ve Švýcarsku titul mistrů Evropy.
+0529	1453	Turci v čele se sultánem Mehmedem II. dobyli Konstantinopol. Byzantská říše zanikla.
+0529	1660	Karel II. Stuart se v den svých narozenin stal králem. Anglie se vrátila k monarchii.
+0529	1855	Na brněnském Špilberku bylo zrušeno vězení.
+0529	1914	Na sjezdu českých lékařů a přírodozpytců vznikl návrh reformy českého chemického názvosloví.
+0529	1919	Arthur Eddington při zatmění Slunce poprvé ověřoval platnost obecné teorie relativity.
+0529	1953	Edmund Hillary a šerpa Tenzing Norgay stanuli jako první lidé na vrcholu Mount Everestu.
+0529	1966	V Mexiku byl otevřen Aztécký stadion.
+0530	1434	Umírnění kališníci a katolíci porazili v bitvě u Lipan tábority a sirotky vedené Prokopem Holým.
+0530	1814	Pařížská smlouva měla ukončit napoleonské války a vrátila na francouzský trůn Bourbony.
+0530	1866	V Prozatímním divadle v Praze měla premiéru Prodaná nevěsta Bedřicha Smetany.
+0530	1918	Byla podepsána Pittsburská dohoda o budoucím společném státu Čechů a Slováků.
+0530	1935	Baseballista Babe Ruth odehrál svůj poslední zápas.
+0530	1966	K Měsíci odstartovala americká sonda Surveyor 1.
+0530	2003	Premiéru měl animovaný film Hledá se Nemo, oceněný Oscarem.
+0531	1669	Samuel Pepys kvůli slábnoucímu zraku ukončil svůj slavný deník.
+0531	1891	V Praze začala jezdit lanová dráha na Letnou.
+0531	1891	Ruský následník trůnu Mikuláš položil ve Vladivostoku základní kámen Transsibiřské magistrály.
+0531	1916	U Jutska začala největší námořní bitva první světové války.
+0531	1946	V Londýně bylo otevřeno letiště Heathrow.
+0531	2003	V Praze se „otevřel“ supermarket, který neexistoval. Filmaři tak natočili dokument Český sen.
+0601	1495	Ve skotských záznamech se objevila první písemná zmínka o whisky.
+0601	1543	Vesalius vydal v Basileji anatomický atlas Sedm knih o stavbě lidského těla.
+0601	1817	Vynálezce Josef Božek předvedl v Praze veřejnosti parní loď na Vltavě.
+0601	1850	V Praze byl zahájen provoz na Negrelliho viaduktu.
+0601	1953	V Československu byla vyhlášena měnová reforma. V Plzni vyvolala povstání.
+0601	1955	Na pražském Žižkově otevřela první moderní samoobsluha s potravinami v Československu.
+0601	2016	Ve Švýcarsku byl otevřen Gotthardský úpatní tunel, nejdelší železniční tunel na světě.
+0602	1541	Požár zničil dvě třetiny Malé Strany a severní část Pražského hradu. Shořely i zemské desky.
+0602	1896	Guglielmo Marconi získal patent na bezdrátový telegraf.
+0602	1898	Obchodník Ladislav Rott podal pražské městské radě první návrh na stavbu metra.
+0602	1946	Italové v referendu rozhodli o zrušení monarchie a vzniku republiky.
+0602	1953	Alžběta II. byla korunována britskou královnou.
+0602	1966	Sonda Surveyor 1 jako první americká sonda měkce přistála na Měsíci.
+0602	2003	K Marsu odstartovala evropská sonda Mars Express.
+0603	1421	Začal Čáslavský sněm, který odmítl Zikmunda Lucemburského jako krále a přijal čtyři artikuly pražské.
+0603	1539	Španělský mořeplavec Hernando de Soto prohlásil Floridu za majetek španělské koruny.
+0603	1888	Emil Kolben nastoupil jako elektroinženýr do Edisonovy firmy. Osobně ho přivítal Thomas Alva Edison.
+0603	1893	Antonín Dvořák se po dokončení Novosvětské symfonie vydal s rodinou na prázdniny do Spillville.
+0603	1950	Francouzská expedice jako první zdolala himálajskou Annapurnu.
+0603	1965	Odstartovala loď Gemini 4. Edward White při jejím letu vystoupil jako první Američan do volného vesmíru.
+0603	2006	Po referendu o samostatnosti vznikla Republika Černá Hora.
+0604	1666	V Paříži měla premiéru Molièrova komedie Misantrop.
+0604	1848	Účastníci Slovanského sjezdu se v Praze sešli na slavnostní mši na dnešním Václavském náměstí.
+0604	1896	Henry Ford dokončil a vyzkoušel svůj první automobil Ford Quadricycle.
+0604	1920	Byla podepsána Trianonská mírová smlouva s Maďarskem.
+0604	1942	Začala námořní bitva u Midway, ve které Spojenci drtivě porazili japonské loďstvo.
+0604	1989	V Pekingu armáda potlačila studentské protesty na náměstí Nebeského klidu.
+0604	2008	Na Sokolovsku se začalo napouštět jezero Medard.
+0605	1661	Isaac Newton byl přijat ke studiu na Trinity College v Cambridgi.
+0605	1849	Dánsko se stalo konstituční monarchií.
+0605	1883	Z Paříže vyjel první pravidelný Orient Express.
+0605	1932	V Praze se znovu rozjela lanovka na Petřín, prodloužená a nově na elektrický pohon.
+0605	1947	Poprvé byla představena myšlenka Marshallova plánu.
+0605	1975	Egypt po osmi letech znovu otevřel Suezský průplav.
+0606	1523	Gustav Vasa byl zvolen švédským králem. Zanikla Kalmarská unie a Švédsko se osamostatnilo.
+0606	1619	České vojsko Jindřicha Matyáše Thurna došlo až k Vídni.
+0606	1861	V dnešním Martině začalo shromáždění Slováků, které přijalo Memorandum národa slovenského.
+0606	1944	Dnem D začalo vylodění Spojenců v Normandii.
+0606	1946	Vznikla Basketball Association of America, dnešní NBA.
+0606	1965	Skupina Rolling Stones vydala svou nejznámější skladbu Satisfaction.
+0606	1984	Vznikla počítačová hra Tetris.
+0607	1654	Ludvík XIV. byl korunován francouzským králem.
+0607	1781	V Praze byl položen základní kámen Stavovského divadla.
+0607	1905	Norsko rozpustilo unii se Švédskem a vyhlásilo nezávislost.
+0607	1948	Prezident Edvard Beneš abdikoval. Jeho nástupcem se stal Klement Gottwald.
+0607	1968	V dánském Billundu byl otevřen první Legoland.
+0607	1983	Mladoboleslavská automobilka uzavřela s firmou Bertone smlouvu na design budoucí Škody Favorit.
+0607	2008	Na Islandu vznikl národní park Vatnajökull.
+0608	1216	Sněm v Praze rozhodl, že český trůn bude dědit prvorozený syn panovníka.
+0608	1783	Na Islandu začala osmiměsíční erupce sopky Laki, která ochladila celou severní polokouli.
+0608	1856	Na ostrov Norfolk dorazilo 194 nových obyvatel z přelidněného Pitcairnova ostrova.
+0608	1867	Alžběta Bavorská, manželka císaře Františka Josefa I., byla v Budíně korunována uherskou královnou.
+0608	1907	Na náměstí Svobody v Brně otevřelo první stálé kino ve městě. Mělo 323 sedadel.
+0608	1949	Vyšel román 1984 anglického spisovatele George Orwella.
+0609	1815	Skončil Vídeňský kongres, který uspořádal Evropu po napoleonských válkách.
+0609	1869	Gregor Mendel přednášel v Brně o výsledcích svých pokusů s křížením rostlin.
+0609	1891	Francouzský malíř Paul Gauguin připlul na Tahiti.
+0609	1909	Alice Ramseyová vyrazila jako první žena autem napříč USA. Do San Francisca dojela za 59 dní.
+0609	1957	Rakouská expedice jako první vystoupila na Broad Peak, dvanáctou nejvyšší horu světa.
+0609	1958	V zámecké zahradě v Českém Krumlově zahájilo provoz otáčivé hlediště.
+0609	1993	Do oběhu se dostala korunová mince samostatné České republiky.
+0610	1348	Byl položen základní kámen hradu Karlštejna.
+0610	1596	Mořeplavci Willem Barents a Jacob van Heemskerck objevili Medvědí ostrov.
+0610	1916	V Mekce bylo vyhlášeno arabské povstání proti Turkům.
+0610	1934	Českoslovenští fotbalisté prohráli ve finále mistrovství světa s Itálií 1:2 po prodloužení.
+0610	1942	Nacisté vyhladili obec Lidice u Kladna.
+0610	1963	Byl vyhlášen Krkonošský národní park.
+0610	2003	K Marsu odstartovala americká sonda Spirit.
+0611	1496	Kryštof Kolumbus se vrátil ze své druhé výpravy do Ameriky.
+0611	1798	Napoleon obsadil Maltu.
+0611	1881	Premiérou Smetanovy Libuše bylo poprvé otevřeno Národní divadlo.
+0611	1888	V pražské Měšťanské besedě byl založen Klub českých turistů.
+0611	1901	Nový Zéland připojil ke svému území Cookovy ostrovy.
+0611	1949	Emil Zátopek překonal v Ostravě světový rekord v běhu na 10 kilometrů.
+0611	2004	Sonda Cassini proletěla kolem Saturnova měsíce Phoebe.
+0612	1550	Švédský král Gustav I. Vasa založil město Helsinki.
+0612	1771	U vsi Podmokly na Rokycansku byl nalezen poklad keltských mincí.
+0612	1817	Karl Drais předvedl v Mannheimu běhací stroj, předchůdce jízdního kola.
+0612	1848	V Praze vypukly Svatodušní bouře, boje studentů a dělníků s rakouským vojskem.
+0612	1869	Emil Škoda koupil strojírnu v Plzni.
+0612	1967	Do vesmíru odstartovala sonda Veněra 4.
+0612	1981	Premiéru měl film Dobyvatelé ztracené archy. Svět v něm poznal Indianu Jonese.
+0613	1774	Rhode Island zakázal dovoz otroků jako první britská kolonie v Severní Americe.
+0613	1878	Začal Berlínský kongres o uspořádání Balkánu po rusko-turecké válce.
+0613	1897	Začala jezdit elektrická tramvaj mezi Smíchovem a Košířemi.
+0613	1898	V Kanadě vzniklo teritorium Yukon s hlavním městem Dawson.
+0613	1911	V Paříži měl premiéru Stravinského balet Petruška.
+0613	1956	První ročník Poháru mistrů evropských zemí vyhrál Real Madrid.
+0613	2003	V Česku začalo referendum o vstupu do Evropské unie.
+0614	1642	Olomouc se za třicetileté války vzdala Švédům.
+0614	1931	V Praze měla premiéru operetní revue Trampské milování s písní Temně hučí Niagara.
+0614	1940	Německá armáda obsadila Paříž.
+0614	1951	Americký úřad pro sčítání lidu převzal UNIVAC I, první komerční počítač vyrobený v USA.
+0614	1966	Papež Pavel VI. zrušil Index zakázaných knih.
+0614	1985	Byla podepsána Schengenská smlouva.
+0614	1998	Autům se otevřel most přes Velký Belt, který spojuje dánské ostrovy Sjælland a Fyn.
+0615	1300	Básník Dante byl jmenován jedním ze šesti mužů, kteří vládli Florencii.
+0615	1520	Papež Lev X. odsoudil názory Martina Luthera.
+0615	1754	Prokop Diviš sestavil v Příměticích u Znojma bleskosvod, jeden z prvních na světě.
+0615	1846	Oregonská úmluva stanovila průběh hranice mezi USA a Kanadou v oblasti Oregonu.
+0615	1938	Novinář László Bíró získal britský patent na kuličkové pero.
+0615	1965	V divadle Semafor měla premiéru jazzová opera Dobře placená procházka.
+0615	2002	Při večerním vyzvánění ve Svatovítské katedrále puklo srdce zvonu Zikmund.
+0616	1426	Husité drtivě porazili křižácké vojsko v bitvě u Ústí nad Labem.
+0616	1884	V zábavním parku na Coney Islandu v New Yorku byla otevřena první horská dráha ve Spojených státech.
+0616	1903	V Detroitu byla založena automobilka Henryho Forda.
+0616	1911	Byla založena technologická společnost IBM.
+0616	1912	Na pražském Petříně byl odhalen Myslbekův pomník Karla Hynka Máchy.
+0616	1963	Valentina Těreškovová se na palubě lodi Vostok 6 stala první ženou ve vesmíru.
+0616	1994	Škoda Auto vyrobila miliontý vůz řady Favorit.
+0617	1397	Na hradě Kalmar vznikla unie Dánska, Švédska a Norska pod vládou jediného panovníka.
+0617	1885	Do New Yorku připlula socha Svobody.
+0617	1944	Island vyhlásil nezávislost na Dánsku a stal se republikou.
+0617	1948	V Praze zahájilo provoz autobusové nádraží Florenc.
+0617	1950	Lékař Richard Lawler provedl v Illinois první úspěšnou transplantaci ledviny.
+0617	1985	Odstartoval raketoplán Discovery. Letěl v něm Sultán bin Salmán, první Arab ve vesmíru.
+0618	1757	Rakouská vojska maršála Dauna porazila v bitvě u Kolína pruského krále Fridricha II. Velikého.
+0618	1767	Mořeplavec Samuel Wallis objevil Tahiti.
+0618	1815	Napoleon Bonaparte prohrál bitvu u Waterloo, která ho přinutila k druhé abdikaci.
+0618	1882	V Praze se konal první všesokolský slet.
+0618	1928	Amelia Earhartová přeletěla jako první žena Atlantik. Letěla jako cestující.
+0618	1940	Generál Charles de Gaulle pronesl svůj slavný projev k Francii.
+0618	1983	Do vesmíru odstartovala první Američanka. Sally Rideová letěla raketoplánem Challenger.
+0619	1846	V Hobokenu v New Jersey se odehrál první moderní baseballový zápas.
+0619	1898	Fotograf Jan Kříženecký otevřel Pavilon českého kinematografu.
+0619	1910	Jan Kašpar předvedl v Pardubicích první veřejný let v letadle vlastní konstrukce.
+0619	1964	Mezi Japonskem a USA začal fungovat první telefonní kabel.
+0619	1976	Švédský král Karel XVI. Gustav se oženil se Silvií Sommerlathovou.
+0619	1997	Dominik Hašek získal jako první Čech Hart Trophy pro nejlepšího hráče základní části NHL.
+0619	2006	Na Špicberkách začala výstavba celosvětové banky semen.
+0620	1410	Jan Hus vystoupil v Betlémské kapli proti ničení Viklefových knih.
+0620	1837	Na britský trůn nastoupila královna Viktorie.
+0620	1877	Alexander Graham Bell zřídil v kanadském Hamiltonu první komerční telefonní síť.
+0620	1963	Spojené státy a Sovětský svaz se dohodly na zřízení takzvané horké linky.
+0620	1976	Českoslovenští fotbalisté vyhráli mistrovství Evropy. Rozhodla penalta Antonína Panenky.
+0620	1996	V Praze se veřejnosti otevřel Tančící dům.
+0620	2003	Byl oznámen vznik nadace Wikimedia Foundation.
+0621	1621	Na Staroměstském náměstí v Praze zemřelo 27 odsouzených vůdců českého stavovského povstání.
+0621	1791	Ludvík XVI. se pokusil uprchnout z revoluční Francie. Ve Varennes ho i s rodinou zadrželi.
+0621	1903	Mezi Táborem a Bechyní začala jezdit první elektrifikovaná železnice v Rakousko-Uhersku.
+0621	1948	Společnost Columbia Records představila dlouhohrající gramofonovou desku.
+0621	1978	V Londýně měl premiéru muzikál Evita Tima Rice a Andrewa Lloyda Webbera.
+0621	1991	Československo opustil poslední transport sovětských vojáků.
+0621	2006	Dva nově objevené měsíce Pluta dostaly jména Nix a Hydra.
+0622	1448	Vznikla Poděbradská jednota. V jejím čele stanul Jiří z Poděbrad.
+0622	1633	Galileo Galilei před inkvizičním soudem odvolal učení, že Země obíhá kolem Slunce.
+0622	1847	V Londýně měla premiéru Verdiho opera Loupežníci.
+0622	1906	Haakon VII. byl korunován norským králem.
+0622	1941	Nacistické Německo bez vyhlášení války napadlo Sovětský svaz.
+0622	1976	Do vesmíru odstartovala sovětská orbitální stanice Saljut 5.
+0622	1978	Byl objeven Charon, měsíc Pluta.
+0623	1887	Písek jako první město v českých zemích zavedl veřejné elektrické osvětlení.
+0623	1894	Z podnětu Pierra de Coubertina byl v Paříži založen Mezinárodní olympijský výbor.
+0623	1928	Prezident Masaryk navštívil Pustevny při svatojánských ohních. V Beskydech jich hořelo na 600.
+0623	1955	V Praze na Strahově začala první celostátní spartakiáda.
+0623	1986	Polská horolezkyně Wanda Rutkiewiczová stanula jako první žena na vrcholu K2.
+0623	1991	Společnost Sega vydala první hru, ve které vystupuje ježek Sonic.
+0624	1314	Skotové vedení Robertem Brucem porazili v bitvě u Bannockburnu anglického krále Eduarda II.
+0624	1509	Jindřich VIII. byl korunován anglickým králem.
+0624	1893	Norský přírodovědec Fridtjof Nansen vyplul na lodi Fram do Arktidy.
+0624	1916	Mary Pickfordová získala jako první filmová hvězda smlouvu na milion dolarů.
+0624	1928	Na pražském Petříně byla otevřena Lidová hvězdárna, dnes Štefánikova.
+0624	1965	V Praze se veřejnosti otevřel plavecký stadion v Podolí.
+0624	1999	Jaromír Jágr získal Hart Trophy pro nejlepšího hráče základní části NHL.
+0625	1678	Elena Cornaro Piscopia získala jako první žena v historii univerzitní doktorát.
+0625	1876	Indiánské kmeny porazily americkou armádu v bitvě u Little Bighornu.
+0625	1905	Václav Vondřich vyhrál na motocyklu značky Laurin & Klement mezinárodní závod ve Francii.
+0625	1948	Američané se rozhodli zásobovat Západní Berlín leteckým mostem.
+0625	1950	Útokem severokorejské armády začala korejská válka.
+0625	1998	Vyšel operační systém Windows 98.
+0626	1284	Podle staré pověsti odvedl krysař z města Hameln sto třicet dětí, které beze stopy zmizely.
+0626	1886	Francouzský chemik Henri Moissan jako první vyrobil plynný fluor.
+0626	1906	V Le Mans se jel první automobilový závod Grand Prix. Vyhrál Maďar Ferenc Szisz na voze Renault.
+0626	1945	V San Franciscu byla přijata Charta OSN.
+0626	1968	V Československu byla během pražského jara zrušena cenzura.
+0626	1974	V supermarketu se při nákupu poprvé použil čárový kód. Byl na balíčku žvýkaček.
+0626	1997	Vyšla první kniha o Harrym Potterovi. Nakladatel jí vytiskl pouhých 5 650 výtisků.
+0627	1743	V bitvě u Dettingenu vedl britský panovník naposledy osobně svou armádu do boje.
+0627	1906	V Bubenči začala zkušebně fungovat první pražská čistírna odpadních vod.
+0627	1925	Automobilka Laurin & Klement se stala součástí koncernu Škoda.
+0627	1967	Do provozu byl uveden první bankomat.
+0627	1968	V časopise Literární listy a ve třech denících vyšel manifest Dva tisíce slov.
+0627	1977	Džibutsko získalo nezávislost na Francii.
+0628	1834	V Paříži vyšel epos Pan Tadeáš polského básníka Adama Mickiewicze.
+0628	1846	Adolphe Sax získal patent na saxofon.
+0628	1881	Spory o rozdělení pražské univerzity vyvrcholily bitkou českých a německých studentů v Chuchli.
+0628	1914	Atentát na následníka trůnu Františka Ferdinanda v Sarajevu se stal záminkou k první světové válce.
+0628	1919	Byla podepsána Versailleská smlouva, která formálně ukončila první světovou válku.
+0628	1974	Časopis Nature zveřejnil studii o tom, že freony ničí ozonovou vrstvu.
+0628	2026	V Doksanech na Litoměřicku naměřili 41,9 °C, nový teplotní rekord na českém území.
+0629	1613	Londýnské divadlo Globe vyhořelo během Shakespearovy hry. Požár způsobily jiskry z kanonu.
+0629	1902	Poprvé vyjela ozubnicová dráha z Tanvaldu do Harrachova.
+0629	1906	Ve státě Colorado vznikl národní park Mesa Verde.
+0629	1956	Prezident Eisenhower podepsal zákon, na jehož základě vznikla dálniční síť USA.
+0629	1989	Svobodná Evropa a Hlas Ameriky odvysílaly petici Několik vět, která žádala svobodu a demokracii.
+0629	1995	Raketoplán Atlantis se poprvé připojil k ruské vesmírné stanici Mir.
+0629	2008	Španělští fotbalisté porazili ve Vídni Německo 1:0 a podruhé se stali mistry Evropy.
+0630	1420	Bitva o Tábor skončila vítězstvím husitů.
+0630	1859	Francouzský akrobat Blondin přešel jako první člověk po laně Niagarské vodopády.
+0630	1894	V Londýně byl slavnostně otevřen most Tower Bridge přes Temži.
+0630	1905	Albert Einstein představil speciální teorii relativity.
+0630	1936	Vyšel román Margaret Mitchellové Jih proti Severu.
+0630	1991	Skončil odchod sovětských vojsk z Československa.
+0630	1997	Skončila britská správa Hongkongu. O půlnoci město přešlo pod Čínu.
+0701	1300	Ve Vlašském dvoře v Kutné Hoře začala ražba pražského groše.
+0701	1867	Spojením tří britských kolonií vznikla Kanada.
+0701	1903	Odstartoval první ročník cyklistického závodu Tour de France.
+0701	1908	Signál SOS se stal celosvětovým voláním o pomoc.
+0701	1979	Firma Sony představila walkman.
+0701	1991	Zástupci šesti zemí podepsali v Praze konec platnosti Varšavské smlouvy.
+0701	1997	Hongkong byl předán Číně.
+0702	1698	Anglický vynálezce Thomas Savery si nechal patentovat první prakticky využitelný parní stroj.
+0702	1699	Byla dokončena Diamantová monstrance, proslulé barokní zlatnické dílo z pražské Lorety.
+0702	1891	Skončily práce na stavbě Petřínské rozhledny.
+0702	1900	V Helsinkách měla premiéru Sibeliova symfonická báseň Finlandia.
+0702	1917	V bitvě u Zborova poprvé významně zasáhly do bojů na východní frontě československé legie.
+0702	1964	Americký prezident Lyndon Johnson podepsal zákon o občanských právech, který zakázal rasovou segregaci.
+0702	1976	Spojením severu a jihu země vznikla Vietnamská socialistická republika.
+0703	1608	Francouzský geograf a diplomat Samuel de Champlain založil kanadské město Québec.
+0703	1866	V bitvě u Hradce Králové Prusko rozhodlo válku s Rakouskem ve svůj prospěch.
+0703	1886	Karl Benz představil veřejnosti svůj motorový vůz Benz Patent Motorwagen.
+0703	1898	Premiéru měl první český hraný film, minutové Dostaveníčko ve mlýnici Jana Kříženeckého.
+0703	1977	Lékaři poprvé použili k vyšetření magnetickou rezonanci.
+0703	2003	Židovská čtvrť a bazilika svatého Prokopa v Třebíči byly zapsány na seznam světového dědictví UNESCO.
+0704	1054	V souhvězdí Býka se objevila supernova. Její zbytky dnes tvoří Krabí mlhovinu.
+0704	1204	Papež Inocenc III. prohlásil sázavského opata Prokopa za svatého.
+0704	1776	Americký kongres schválil Deklaraci nezávislosti. Vznikly Spojené státy americké.
+0704	1789	V Praze vyšlo první číslo Krameriových poštovských novin.
+0704	1865	Vyšla Alenka v říši divů.
+0704	1950	Začalo vysílat rádio Svobodná Evropa.
+0704	1997	Na Marsu přistála americká sonda Mars Pathfinder.
+0705	1436	V Jihlavě byla slavnostně vyhlášena basilejská kompaktáta. Zikmundovi otevřela cestu na český trůn.
+0705	1687	Isaac Newton vydal své dílo Philosophiae Naturalis Principia Mathematica.
+0705	1863	Velehrad slavil tisíc let od příchodu Cyrila a Metoděje na Velkou Moravu.
+0705	1946	Louis Réard představil v Paříži bikiny.
+0705	1975	Arthur Ashe vyhrál Wimbledon jako první muž černé pleti.
+0705	1990	Václav Havel byl znovu zvolen prezidentem Československa.
+0705	1996	Narodila se ovce Dolly, první savec úspěšně naklonovaný z tělesné buňky dospělého jedince.
+0706	1376	Václav, syn Karla IV., byl korunován římským králem.
+0706	1415	Mistr Jan Hus, odsouzený kostnickým koncilem za kacířství, zemřel na hranici na břehu Rýna.
+0706	1885	Louis Pasteur úspěšně vyzkoušel svou vakcínu proti vzteklině na malém Josephu Meisterovi.
+0706	1908	Robert Peary vyplul na výpravu k severnímu pólu.
+0706	1919	Britská vzducholoď R 34 jako první přeletěla Atlantský oceán z východu na západ.
+0706	1961	V Brně začalo vysílat nové studio Československé televize.
+0707	1456	Nový soud posmrtně očistil jméno Johanky z Arku.
+0707	1839	Do Brna přijel první vlak. Začal tak provoz na železniční trati mezi Brnem a Vídní.
+0707	1930	Začala stavba americké přehrady Boulder Dam, dnes známé jako Hooverova přehrada.
+0707	1954	Rádio poprvé odvysílalo píseň Elvise Presleyho.
+0707	1956	Trojice rakouských horolezců jako první vystoupila na vrchol Gašerbrumu II.
+0707	1973	Tenista Jan Kodeš vyhrál Wimbledon. Ve finále porazil Alexe Metreveliho.
+0707	1985	Národní pouť na Velehradě přerostla v jednu z největších demonstrací proti komunistickému režimu.
+0708	1497	Vasco da Gama vyplul na první přímou evropskou výpravu do Indie.
+0708	1876	Na zámku v Zákupech se setkali ruský car Alexandr II. a císař František Josef I. Jednali o Balkáně.
+0708	1889	Vyšlo první číslo novin The Wall Street Journal.
+0708	1997	NATO pozvalo Česko, Maďarsko a Polsko ke vstupu do aliance.
+0708	2003	K Marsu odstartovala americká sonda Opportunity.
+0708	2011	Raketoplán Atlantis se vydal na poslední let programu Space Shuttle.
+0709	1609	Rudolf II. vydal v Praze Majestát, který zaručil svobodu náboženského vyznání.
+0709	1789	Ve Versailles vzniklo Národní ústavodárné shromáždění, které mělo připravit francouzskou ústavu.
+0709	1816	Argentina vyhlásila nezávislost na Španělsku.
+0709	1846	Kapitán John Montgomery obsadil pro USA kalifornskou osadu Yerba Buena, dnešní San Francisco.
+0709	1968	Lékaři v Bratislavě provedli první transplantaci srdce ve střední a východní Evropě.
+0709	1991	Jihoafrická republika se po 30 letech vyloučení vrátila do olympijského hnutí.
+0710	1091	K tomuto dni se v Kosmově kronice váže první písemná zmínka o Brně.
+0710	1890	Wyoming se stal 44. státem USA.
+0710	1925	V Tennessee začal soud s Johnem Scopesem, který navzdory zákonu učil evoluční teorii.
+0710	1940	Německé útoky na konvoje v průlivu La Manche zahájily leteckou bitvu o Británii.
+0710	1947	Po jednání v Moskvě odvolala československá vláda svou účast na konferenci o Marshallově plánu.
+0710	1962	Odstartovala družice Telstar, která krátce nato přenesla přes Atlantik první živý televizní obraz.
+0711	1346	Karel Lucemburský, pozdější císař Karel IV., byl zvolen římským králem.
+0711	1533	Papež Klement VII. vyloučil z katolické církve anglického krále Jindřicha VIII.
+0711	1619	Nad Jimramovem proletělo podle kroniky „ohnivé mlýnské kolo“, patrně kulový blesk.
+0711	1809	Bitvu u Znojma mezi Francouzi a Rakušany ukončilo příměří.
+0711	1921	Mongolsko získalo nezávislost na Číně.
+0711	1960	Poslanci schválili novou ústavu a stát dostal název Československá socialistická republika.
+0711	1987	Počet lidí na Zemi překročil pět miliard.
+0712	1260	Český král Přemysl Otakar II. porazil v bitvě u Kressenbrunnu uherského krále Bélu IV.
+0712	1770	Anglický tesař James Hargreaves získal patent na spřádací stroj, který nahradil několik kolovratů.
+0712	1776	James Cook vyplul z Plymouthu na svou třetí výpravu.
+0712	1806	Pod Napoleonovým dohledem vznikl Rýnský spolek.
+0712	1940	V Británii vznikla 310. stíhací peruť, první československý útvar Královského letectva.
+0712	1971	Řidiči se poprvé svezli po dálnici D1. První úsek vedl z Prahy do Mirošovic a měřil 21 kilometrů.
+0713	1521	V Krakově se poprvé rozezněl zvon Zikmund.
+0713	1652	Na pražském Staroměstském náměstí byl vysvěcen Mariánský sloup.
+0713	1878	Berlínská smlouva zajistila úplnou samostatnost Srbska.
+0713	1925	Tým Karla Absolona našel Věstonickou venuši, asi 25 000 let starou sošku ze sídliště lovců mamutů.
+0713	1930	V Uruguayi začalo první mistrovství světa ve fotbale. Zúčastnilo se ho 13 týmů.
+0713	1966	V New Yorku vzniklo hnutí Haré Kršna.
+0714	1420	Husité v čele s Janem Žižkou odrazili v bitvě na Vítkově útok křižáků.
+0714	1789	Dobytím pařížské Bastily začala Velká francouzská revoluce.
+0714	1865	Výprava Edwarda Whympera jako první stanula na vrcholu Matterhornu.
+0714	1938	Howard Hughes obletěl zeměkouli za 91 hodin a vytvořil nový světový rekord.
+0714	1965	Sonda Mariner 4 při průletu kolem Marsu pořídila první fotografie jiné planety zblízka.
+0714	2015	Sonda New Horizons americké NASA jako první proletěla kolem trpasličí planety Pluto.
+0715	1410	V bitvě u Grunwaldu porazil polský král Vladislav II. Jagello Řád německých rytířů.
+0715	1783	Markýz de Jouffroy d'Abbans předvedl v Lyonu první plavbu člunu poháněného parním strojem.
+0715	1799	Francouzský kapitán Bouchard objevil v Egyptě Rosettskou desku, klíč k rozluštění hieroglyfů.
+0715	1916	William Boeing a George Conrad Westervelt založili leteckou firmu, dnes známou jako Boeing.
+0715	1928	Automobilová závodnice Eliška Junková oznámila konec kariéry.
+0715	1933	Wiley Post odstartoval k prvnímu sólovému letu kolem světa. Trval mu necelých osm dní.
+0715	1991	Vznikla Policie České republiky.
+0716	1054	Vzájemnou klatbou se rozešla východní a západní církev.
+0716	1410	Pražský arcibiskup Zbyněk Zajíc z Hazmburka nechal veřejně spálit spisy reformátora Jana Viklefa.
+0716	1782	Ve Vídni měla premiéru Mozartova opera Únos ze serailu.
+0716	1873	Bedřich Smetana začal skládat operu Dvě vdovy.
+0716	1935	V Oklahomě začaly sloužit první parkovací hodiny na světě.
+0716	1950	Fotbalisté Uruguaye se v Riu de Janeiru stali mistry světa. Brazílii porazili 2:1.
+0716	1951	Vyšel román J. D. Salingera Kdo chytá v žitě.
+0717	1593	Pod Letnou prorazili dělníci poslední část Rudolfovy štoly, která měla napájet rybníky v Královské oboře.
+0717	1936	Povstáním vojsk v Maroku začala španělská občanská válka.
+0717	1945	V Postupimi začala konference vítězných mocností o poválečném uspořádání Evropy.
+0717	1966	František Šťastný vyhrál na motocyklu Jawa Velkou cenu Východního Německa v nejprestižnější třídě.
+0717	1975	Na oběžné dráze se spojily kosmické lodě Sojuz 19 a Apollo.
+0717	1992	Slovenská národní rada přijala Deklaraci o svrchovanosti Slovenské republiky.
+0718	1870	První vatikánský koncil přijal dogma o papežské neomylnosti.
+0718	1891	Na pražské Letné vyjela Křižíkova tramvaj, první elektrická na území Česka. Trať měřila 766 metrů.
+0718	1898	Marie Curie-Skłodowská a Pierre Curie oznámili objev nového prvku. Navrhli pro něj název polonium.
+0718	1966	Z Floridy odstartovala kosmická loď Gemini 10 s Johnem Youngem a Michaelem Collinsem.
+0718	1968	Robert Noyce a Gordon Moore založili v Kalifornii společnost Intel.
+0718	1976	Čtrnáctiletá Rumunka Nadia Comaneciová získala jako první gymnastka na olympiádě známku 10.
+0719	1553	Anglickou královnou se stala Marie I. Tudorovna.
+0719	1595	Johannes Kepler dokončil ve Štýrském Hradci svou teorii geometrického uspořádání vesmíru.
+0719	1770	Brno zavedlo číslování domů. Domovní znamení od té doby sloužila jen jako ozdoba.
+0719	1900	V Paříži se otevřely první stanice metra.
+0719	1903	První ročník Tour de France vyhrál cyklista italského původu Maurice Garin.
+0719	1907	Mladoboleslavská firma Laurin & Klement se stala akciovou společností.
+0719	1976	V Nepálu vznikl národní park Sagarmatha.
+0720	1436	Císař Zikmund Lucemburský přijal české požadavky a otevřel si cestu na český trůn.
+0720	1708	Andreas Eberhardt směl v Brně provozovat nosítka, první veřejnou dopravu v českých zemích.
+0720	1944	Adolf Hitler přežil pokus o atentát, který vedl Claus von Stauffenberg.
+0720	1957	Československé házenkářky se staly mistryněmi světa. Ve finále porazily Maďarsko 7:1.
+0720	1960	Sirimavo Bandaranaike se na Cejlonu, dnešní Srí Lance, stala první premiérkou na světě.
+0720	1976	Na Marsu přistála americká sonda Viking 1.
+0720	2011	V Praze-Čakovicích proběhla první bezkontaktní platba v Česku.
+0721	1432	Velká povodeň v Praze pobořila Karlův most.
+0721	1773	Papež Klement XIV. zrušil jezuitský řád.
+0721	1831	Leopold I. se ujal vlády jako první belgický král.
+0721	1940	Britská vláda uznala československou exilovou vládu v Londýně.
+0721	1969	Americký astronaut Neil Armstrong vstoupil jako první člověk na povrch Měsíce.
+0721	2007	V angličtině vyšel poslední díl příběhů Harryho Pottera od J. K. Rowlingové.
+0722	1456	Obležení Bělehradu skončilo porážkou a ústupem osmanských vojsk.
+0722	1793	Skotský cestovatel Alexander Mackenzie dorazil přes americký kontinent k Tichému oceánu.
+0722	1894	Z Paříže do Rouenu se jel první automobilový závod.
+0722	1927	V Pestrém týdnu se poprvé objevil Ferda Mravenec Ondřeje Sekory, tehdy ještě bez puntíkovaného šátku.
+0722	1963	Na pražské Národní třídě zahájila činnost poetická vinárna Viola.
+0722	1994	V pražském Divadle Spirála měl českou premiéru muzikál Jesus Christ Superstar.
+0723	1829	William Burt si v USA nechal patentovat psací stroj.
+0723	1891	Vzduchoplavec Surcouf podnikl první volný let balonem v Čechách. Přistál na Pankráci.
+0723	1903	Automobilka Ford prodala svůj první vůz, Model A.
+0723	1923	Karel Čapek přijel do Jindřichova Hradce, aby tu dokončil román Krakatit.
+0723	1982	Mezinárodní velrybářská komise rozhodla o ukončení komerčního lovu velryb.
+0723	1992	Zástupci ODS a HZDS se v Bratislavě dohodli na zániku československé federace.
+0723	2015	Keplerův vesmírný dalekohled objevil planetu podobnou Zemi v obyvatelné zóně hvězdy, která připomíná Slunce.
+0724	1701	Francouzští osadníci založili Detroit.
+0724	1848	Poslanec Hans Kudlich ze Slezska předložil říšskému sněmu návrh na zrušení poddanství.
+0724	1911	Hiram Bingham objevil pozůstatky inckého sídla Machu Picchu.
+0724	1933	Na pláni Dlouhá míle u Ruzyně začala stavba nového pražského letiště.
+0724	1969	Apollo 11 se vrátilo z Měsíce a přistálo ve vodách Tichého oceánu.
+0724	1973	Zpěvák Jiří Schelinger natočil svůj největší hit Holubí dům od Zdeňka Svěráka a Jaroslava Uhlíře.
+0725	1648	Švédské vojsko vtrhlo do Prahy a vyrabovalo umělecké sbírky po císaři Rudolfu II.
+0725	1788	Wolfgang Amadeus Mozart dokončil symfonii číslo 40.
+0725	1891	Na pražský Petřín vyjela pozemní lanovka. Poháněla ji vodní převaha.
+0725	1976	Sonda Viking 1 pořídila slavný snímek „Tváře na Marsu“.
+0725	1978	V britském Oldhamu se narodila Louise Brownová, první dítě počaté ve zkumavce.
+0725	1984	Kosmonautka Světlana Savická vystoupila jako první žena do volného vesmíru.
+0726	1855	Božena Němcová vydala Babičku.
+0726	1887	Ludvík Lazar Zamenhof vydal ve Varšavě první učebnici esperanta.
+0726	1945	Postupimská deklarace vyzvala Japonsko ke kapitulaci.
+0726	1956	Egyptský prezident Gamál Násir znárodnil Suezský průplav.
+0726	1983	Jarmila Kratochvílová zaběhla světový rekord na 800 metrů.
+0726	2016	Solar Impulse 2 dokončil oblet Země jako první letoun poháněný sluneční energií.
+0727	1549	Jezuitský kněz František Xaverský doplul do Japonska.
+0727	1866	Parník Great Eastern dokončil pokládku telegrafního kabelu přes Atlantik.
+0727	1952	Emil Zátopek vyhrál olympijský maraton v Helsinkách a získal tam třetí zlatou medaili.
+0727	1953	Podpis dohody o příměří fakticky ukončil korejskou válku.
+0727	1983	V pražském Klementinu naměřili 37,8 °C, nejvíc za celé období 1775–2019.
+0727	1996	Vodní slalomářka Štěpánka Hilgertová získala první olympijské zlato pro samostatnou Českou republiku.
+0727	2012	V Londýně začaly XXX. letní olympijské hry.
+0728	1353	Anna Svídnická, třetí žena Karla IV., byla korunována českou královnou.
+0728	1420	Zikmund Lucemburský se nechal korunovat českým králem, přestože krátce předtím prohrál na Vítkově.
+0728	1821	Peru vyhlásilo nezávislost na Španělsku.
+0728	1914	Rakousko-Uhersko vyhlásilo válku Srbsku. Začala první světová válka.
+0728	1916	Plzeňská radnice vyhlásila středu a pátek za bezmasé dny, kdy řezníci nesměli prodávat maso.
+0728	1928	V Amsterdamu začaly IX. letní olympijské hry.
+0728	2022	Odstřel ukončil existenci vysílače Topolná.
+0729	1817	V Brně bylo založeno Moravské zemské muzeum, druhé nejstarší v českých zemích.
+0729	1836	V Paříži byl slavnostně odhalen Vítězný oblouk.
+0729	1899	Zástupci států podepsali první haagskou úmluvu, která stanovila pravidla vedení války.
+0729	1921	V Hradci Králové naměřili 40,0 °C. Nejvyšší teplotou na území dnešního Česka to zůstalo až do roku 1983.
+0729	1957	Vznikla Mezinárodní agentura pro atomovou energii.
+0729	1981	Princ Charles se oženil s Dianou Spencerovou.
+0730	1119	Prahou se prohnalo jedno z nejsilnějších tornád v historii Česka.
+0730	1419	Lid vedený knězem Janem Želivským vtrhl na Novoměstskou radnici. Pražská defenestrace zahájila husitskou revoluci.
+0730	1932	V Los Angeles začaly X. letní olympijské hry.
+0730	1966	Na Ještědu byl položen základní kámen nového hotelu a vysílače.
+0730	1971	František Venclovský přeplaval jako první Čech kanál La Manche.
+0730	1971	David Scott a James Irwin z Apolla 15 přistáli na Měsíci a jako první po něm jezdili vozidlem.
+0730	1980	Tichomořské Vanuatu získalo nezávislost.
+0731	1619	Země Koruny české přijaly novou společnou ústavu, Českou konfederaci.
+0731	1856	Christchurch se stal prvním městem na Novém Zélandu.
+0731	1919	Německo schválilo výmarskou ústavu.
+0731	1920	K Československu bylo připojeno Valticko, Dyjský trojúhelník a část Vitorazska.
+0731	1936	Norský král Haakon VII. slavnostně otevřel horskou Cestu trolů.
+0731	1954	Italská výprava jako první zdolala K2, druhou nejvyšší horu světa.
+0801	1291	Smlouvou o věčném spolku tří zemí vznikla Švýcarská konfederace.
+0801	1786	Caroline Herschelová objevila jako první žena kometu.
+0801	1832	Mezi Českými Budějovicemi a Lincem začala pravidelně jezdit koněspřežka.
+0801	1907	Robert Baden-Powell zahájil na ostrově Brownsea první skautský tábor.
+0801	1936	Do provozu byl uveden první československý fototelegraf.
+0801	1944	Varšava povstala proti německým okupantům.
+0801	1981	V USA začala vysílat hudební televize MTV.
+0802	1798	Zničení francouzské floty u Abúkíru zhatilo Napoleonovo tažení do Egypta.
+0802	1892	Měnová reforma v Rakousku-Uhersku rozhodla, že zlatý nahradí koruna.
+0802	1939	Z Prahy vyjel poslední úspěšný vlak, kterým Nicholas Winton zachraňoval židovské děti.
+0802	1945	Konference v Postupimi skončila uzavřením Postupimské dohody.
+0802	1956	Vznikl Národní park Panenské ostrovy.
+0802	1959	Veřejnosti se otevřela první část Koněpruských jeskyní.
+0802	1990	Irácká armáda vpadla do Kuvajtu. Začala válka v Zálivu.
+0803	1492	Kryštof Kolumbus vyplul ze španělského přístavu Palos na svou první objevitelskou výpravu.
+0803	1778	V Miláně se otevřelo divadlo La Scala.
+0803	1857	Louis Pasteur představil své poznatky o kvasinkách a mikrobech a položil základy kvasné chemie.
+0803	1936	Americký sprinter Jesse Owens vyhrál na olympijských hrách v Berlíně běh na 100 metrů.
+0803	1958	Atomová ponorka USS Nautilus dosáhla jako první plavidlo severního pólu.
+0803	2016	Praha vyloučila segwaye ze širšího centra města.
+0804	1306	V Olomouci zemřel český král Václav III. a s ním vymřeli Přemyslovci po meči.
+0804	1427	Husité porazili v bitvě u Tachova vojska třetí křížové výpravy.
+0804	1789	Revoluční Francie zrušila poddanství a šlechtická privilegia.
+0804	1851	Misionář a badatel David Livingstone dosáhl horního toku řeky Zambezi.
+0804	1863	V Martině vzniklo národní kulturní sdružení Matica slovenská.
+0804	1984	Africký stát Horní Volta přijal nový název Burkina Faso.
+0805	1619	Vojsko českých stavů porazilo císařskou armádu v bitvě u Dolních Věstonic.
+0805	1772	Prusko, Rusko a Rakousko si poprvé rozdělily Polsko.
+0805	1884	V New Yorku byl položen základní kámen ke stavbě sochy Svobody.
+0805	1888	Bertha Benzová ujela jako první řidička automobilem 106 kilometrů z Mannheimu do Pforzheimu.
+0805	1962	Jihoafrická policie zatkla Nelsona Mandelu. Ve vězení strávil přes 27 let.
+0805	1966	Skupina The Beatles vydala album Revolver.
+0806	1806	Abdikací císaře Františka II. zanikla Svatá říše římská.
+0806	1926	Americká plavkyně Gertrude Ederleová přeplavala jako první žena Lamanšský průliv.
+0806	1932	V Benátkách začal první ročník filmového festivalu, nejstaršího na světě.
+0806	1945	Spojené státy svrhly atomovou bombu na japonské město Hirošima.
+0806	1965	Skupina The Beatles vydala v Anglii album Help!
+0806	1996	Vědci NASA zveřejnili článek o možných stopách primitivního života v meteoritu z Marsu.
+0807	1819	Armáda Simóna Bolívara zvítězila nad španělskými roajalisty v bitvě u Boyacá.
+0807	1877	Královské Vinohrady I. dostaly nové jméno Žižkov.
+0807	1909	Alice Ramseyová a její tři přítelkyně projely jako první ženy autem napříč USA. Trvalo jim to 59 dnů.
+0807	1957	Vláda rozhodla o nové automobilce v Mladé Boleslavi a o vývoji vozu, z něhož se stala Škoda 1000 MB.
+0807	1961	Sovětský kosmonaut German Titov strávil jako první člověk ve vesmíru více než den.
+0807	1974	Provazochodec Philippe Petit přešel po laně mezi věžemi Světového obchodního centra v New Yorku.
+0807	2002	V Česku začala nejničivější povodeň novodobých dějin.
+0808	1576	Byl položen základní kámen Uranienborgu, observatoře Tychona Braha.
+0808	1588	Anglická flota porazila v bitvě u Gravelines španělskou Armadu.
+0808	1786	Jacques Balmat a Michel Paccard vystoupili jako první na Mont Blanc.
+0808	1877	Taneční mistr Josef Vydra vzlétl balonem ze zahrady nuselského pivovaru a stal se prvním českým pilotem.
+0808	1956	Jedenáctiletý Zbyněk Jašek našel první tiskovou literku z bývalé tiskárny českých bratří.
+0808	1967	Pět států jihovýchodní Asie založilo organizaci ASEAN.
+0808	2008	V Pekingu začaly XXIX. letní olympijské hry.
+0809	1791	Císař Leopold II. nechal převézt z Vídně do Prahy svatováclavskou korunu.
+0809	1902	V Londýně byl korunován britský král Eduard VII.
+0809	1942	V obleženém Leningradu měla premiéru 7. symfonie Dmitrije Šostakoviče. Město velmi povzbudila.
+0809	1945	Spojené státy svrhly atomovou bombu na japonské město Nagasaki.
+0809	1967	Československá vláda rozhodla, že Praha místo podpovrchových tramvají postaví metro.
+0809	1974	Richard Nixon rezignoval kvůli aféře Watergate jako první prezident USA.
+0809	1988	Kanadský hokejista Wayne Gretzky přestoupil z Edmontonu do Los Angeles.
+0810	1292	Král Václav II. založil na Zbraslavi cisterciácký klášter.
+0810	1519	Mořeplavec Magellan vyplul ze Sevilly na cestu kolem světa.
+0810	1628	Švédská válečná loď Vasa se potopila hned na své první plavbě.
+0810	1846	Ve Washingtonu byl založen Smithsonův institut.
+0810	1907	Kníže Scipione Borghese vyhrál s velkým náskokem automobilový závod z Pekingu do Paříže.
+0810	1946	Spojením znárodněných elektrotechnických podniků vznikla TESLA.
+0811	1804	Vzniklo Rakouské císařství a František II. se prohlásil rakouským císařem.
+0811	1866	V americkém Newportu se otevřelo první kluziště pro kolečkové brusle.
+0811	1882	V Praze začala pracovat první telefonní ústředna. Měla 11 účastníků a hlásila se zvoláním „Ha-hej!“
+0811	1906	V Brně vystoupil Buffalo Bill se svou Wild West Show.
+0811	1921	Prezident T. G. Masaryk poprvé přijel na zámek Lány.
+0811	1934	Na ostrov Alcatraz v Sanfranciském zálivu dorazili první federální vězni.
+0811	1999	Evropa a Asie pozorovaly úplné zatmění Slunce. Z Česka bylo vidět jako částečné.
+0812	1833	Bylo založeno americké město Chicago.
+0812	1881	Pražské Národní divadlo poničil požár, pouhé dva měsíce po slavnostním otevření.
+0812	1908	Henry Ford zkonstruoval první automobil řady Model T.
+0812	1962	Po startu Vostoku 4 byly na oběžné dráze poprvé dvě kosmické lodě současně.
+0812	1976	Krátký film Kuťáci představil světu Pata a Mata.
+0812	1978	Praha otevřela první úsek metra A, ze stanice Dejvická na Náměstí Míru.
+0812	1981	Společnost IBM začala prodávat svůj první osobní počítač.
+0813	1521	Španělský dobyvatel Hernán Cortés dobyl Tenochtitlán, hlavní město Aztéků.
+0813	1775	Marie Terezie vydala nový robotní patent, který omezil robotu nejvýše na tři dny v týdnu.
+0813	1876	Festivalové divadlo v Bayreuthu se otevřelo prvním úplným uvedením Wagnerova cyklu Prsten Nibelungův.
+0813	1891	Balon Victor Hugo doletěl z pražské Stromovky za dvě hodiny až k Pardubicím.
+0813	1907	V New Yorku vyjely do ulic první taxíky.
+0813	1929	Pražské kino Lucerna poprvé promítalo zvukový film, americkou Loď komediantů.
+0813	1961	Komunistická vláda NDR začala stavět Berlínskou zeď.
+0814	1248	Začala stavba katedrály v Kolíně nad Rýnem. Trvala 632 let.
+0814	1370	Císař Karel IV. udělil Karlovým Varům městská práva.
+0814	1592	Anglický mořeplavec John Davis objevil neobydlené Falklandy.
+0814	1947	Pákistán vyhlásil nezávislost na Velké Británii.
+0814	1953	Jan Werich nabídl v Prostějově divačce Mileně Dvorské roli Marušky ve filmu Byl jednou jeden král.
+0814	1966	Lunar Orbiter 1 se jako první americká sonda dostal na oběžnou dráhu Měsíce.
+0815	1534	Ignác z Loyoly založil na Montmartru Tovaryšstvo Ježíšovo.
+0815	1645	Brno odrazilo poslední útok Švédů a ubránilo se jejich obléhání.
+0815	1843	V Kodani se otevřel zábavní park Tivoli, jeden z nejstarších dosud fungujících na světě.
+0815	1914	Slavnostně byl otevřen Panamský průplav.
+0815	1947	V Indii skončila britská koloniální vláda.
+0815	1969	Začal první hudební festival ve Woodstocku.
+0815	1991	Začala vysílat rozhlasová stanice Country Radio.
+0816	1419	Na hradě u Kunratic zemřel český král Václav IV.
+0816	1717	Princ Evžen Savojský porazil Turky v rozhodující bitvě u Bělehradu.
+0816	1876	V Bayreuthu měla premiéru Wagnerova opera Siegfried.
+0816	1896	Na kanadské řece Klondike se našlo zlato. Začala zlatá horečka.
+0816	1954	Tým Josefa Poulíka začal zkoumat slovanské hradiště v Mikulčicích.
+0816	1960	Kypr získal nezávislost na Velké Británii.
+0817	1812	Napoleon Bonaparte porazil ruskou armádu v bitvě u Smolenska.
+0817	1869	V Brně vyjela první koňská tramvaj v českých zemích.
+0817	1877	Asaph Hall objevil Phobos, větší ze dvou měsíců Marsu.
+0817	1945	Poprvé vyšla Farma zvířat George Orwella.
+0817	1970	Sověti vypustili sondu Veněra 7, která v prosinci úspěšně přistála na Venuši.
+0817	1982	Vyšlo první hudební CD, album The Visitors skupiny ABBA.
+0817	2006	Škoda Auto vyrobila stotisící Superb.
+0818	1201	Bylo založeno lotyšské město Riga.
+0818	1680	V Paříži vzniklo divadlo Comédie-Française.
+0818	1826	Hrad Křivoklát zachvátil požár. Zachránit se podařilo jen Královský sál a kapli.
+0818	1970	Mladoboleslavská automobilka představila novinářům sportovní kupé Škoda 110 R.
+0818	1976	Sovětská sonda Luna 24 přistála na Měsíci a odebrala vzorky z hloubky přes dva metry.
+0818	1990	Na pražském Strahově koncertovali The Rolling Stones.
+0819	1619	Čeští stavové sesadili z českého trůnu Ferdinanda II.
+0819	1856	Gail Borden získal patent na kondenzované mléko.
+0819	1889	V Praze vznikl první Český klub fotoamatérů.
+0819	1929	Na pražském náměstí Jiřího z Poděbrad začala stavba kostela podle návrhu Josipa Plečnika.
+0819	1944	Paříž povstala proti německé okupaci. Za šest dní byla svobodná.
+0819	1991	V Sovětském svazu začal puč proti Michailu Gorbačovovi.
+0820	1845	Z Olomouce do Prahy začala jezdit železnice. Slavnostní vlak přijel až z Vídně.
+0820	1891	Petřínská rozhledna v Praze se otevřela veřejnosti.
+0820	1968	Armády Varšavské smlouvy zahájily invazi do Československa.
+0820	1977	Do vesmíru odstartovala sonda Voyager 2.
+0820	1991	Estonsko vyhlásilo nezávislost na Sovětském svazu.
+0820	2012	V Dobřichovicích naměřili 40,4 °C, nejvíc v dosavadní historii měření v Česku.
+0821	1192	Joritomo Minamoto se stal šógunem a skutečným vládcem Japonska.
+0821	1751	Marie Terezie vydala Ohňový patent se zásadami ochrany před požáry.
+0821	1791	V pražském Klementinu začala první výstava průmyslových výrobků na evropské pevnině.
+0821	1911	Z pařížského Louvru zmizel obraz Mona Lisa od Leonarda da Vinciho.
+0821	1968	Vojska pěti států Varšavské smlouvy obsadila Československo a ukončila pražské jaro.
+0821	1987	Ve Spojených státech měl premiéru film Hříšný tanec.
+0821	2008	Oštěpařka Barbora Špotáková vyhrála na olympijských hrách v Pekingu v novém evropském rekordu.
+0822	1471	Vladislav Jagellonský byl korunován českým králem.
+0822	1485	Jindřich Tudor porazil u Bosworthu Richarda III. a v Anglii skončily války růží.
+0822	1785	Josef II. zrušil nevolnictví v Uhrách.
+0822	1791	Otroci na západě ostrova Hispaniola povstali proti Francouzům. Povstání vedlo k nezávislosti Haiti.
+0822	1864	Zástupci dvanácti států podepsali první ženevskou konvenci.
+0822	1976	Na Zemi přistálo pouzdro sondy Luna 24 se vzorky měsíční horniny.
+0823	1436	Zikmund Lucemburský slavnostně vjel do Prahy, kde nebyl 33 let.
+0823	1617	V Londýně vznikla první jednosměrná ulice na světě.
+0823	1866	Pražský mír ukončil prusko-rakouskou válku.
+0823	1966	Americká sonda Lunar Orbiter 1 pořídila první fotografie Země od Měsíce.
+0823	1967	V Ondřejově u Prahy byl slavnostně uveden do provozu dvoumetrový dalekohled.
+0823	1968	Marta Kubišová nazpívala Modlitbu pro Martu.
+0824	1335	Jan Lucemburský se v Trenčíně vzdal nároku na polskou korunu a pojistil si držení Slezska.
+0824	1814	Britské vojsko vypálilo Washington.
+0824	1926	Byl založen basketbalový tým FC Barcelona.
+0824	1940	V Lidových novinách vyšla povídka Zdeňka Jirotky Můj sluha Saturnin.
+0824	1991	Ukrajina vyhlásila nezávislost na Sovětském svazu.
+0824	1995	Microsoft uvedl na trh operační systém Windows 95.
+0824	2006	Astronomové na kongresu v Praze schválili novou definici planety. Pluto je od té doby trpasličí planeta.
+0825	1609	Galileo Galilei předvedl v Benátkách svůj první dalekohled.
+0825	1875	Angličan Matthew Webb přeplaval jako první člověk Lamanšský průliv.
+0825	1916	V USA vznikla Správa národních parků.
+0825	1921	Jaroslav Hašek se přestěhoval z Prahy do Lipnice, aby tam mohl v klidu psát Švejka.
+0825	1944	Paříž byla osvobozena. Do města vstoupil Charles de Gaulle.
+0825	1969	V Mladé Boleslavi začala sériová výroba vozů Škoda 100 a 110.
+0825	1981	Kolem Saturnu proletěla sonda Voyager 2.
+0826	1278	V bitvě na Moravském poli padl český král Přemysl Otakar II. Zvítězil Rudolf I. Habsburský.
+0826	1346	V bitvě u Kresčaku padl český král Jan Lucemburský. Nástupcem se stal jeho syn Karel.
+0826	1768	Mořeplavec James Cook vyplul na svou první průzkumnou plavbu.
+0826	1789	Francouzské národní shromáždění schválilo Deklaraci práv člověka a občana.
+0826	1859	Loď Novara přistála v Terstu po více než dvouleté plavbě kolem světa.
+0826	1972	V Mnichově začaly XX. letní olympijské hry.
+0826	1992	Václav Klaus a Vladimír Mečiar se ve vile Tugendhat dohodli na rozdělení Československa.
+0827	1238	Měšťan Rudger s manželkou Hodavou věnovali pozemky pro první nemocnici v Brně.
+0827	1783	Francouzský vynálezce Jacques Charles vypustil první balon plněný vodíkem. Letěl bez posádky.
+0827	1896	Britové porazili Zanzibar ve válce, která trvala asi tři čtvrtě hodiny.
+0827	1928	V Paříži byl podepsán Briandův–Kelloggův pakt, který odmítl válku jako nástroj politiky.
+0827	1935	Praha kvůli havarijnímu stavu zavřela pohyblivé schodiště na Letnou. Sloužilo devět let.
+0827	1939	Vzlétl první proudový letoun, Heinkel He 178.
+0827	1955	Ve Spojeném království poprvé vyšla Guinnessova kniha rekordů.
+0828	1791	Wolfgang Amadeus Mozart přijel na svou poslední návštěvu Prahy, aby tu uvedl operu La clemenza di Tito.
+0828	1867	Z Vídně se do Prahy natrvalo vrátily české korunovační klenoty.
+0828	1913	V nizozemském Haagu se slavnostně otevřel Palác míru.
+0828	1920	Československá fotbalová reprezentace odehrála své první oficiální utkání.
+0828	1936	V Praze se slavnostně otevřel první moderní trolejbusový provoz na území dnešního Česka.
+0828	1949	U Lipové-lázní na Jesenicku byla objevena jeskyně Na Pomezí.
+0828	1963	Martin Luther King přednesl při pochodu na Washington projev „I Have a Dream“.
+0829	1526	V bitvě u Moháče porazili Osmani Ludvíka Jagellonského. Habsburkům se otevřela cesta na český trůn.
+0829	1885	Gottlieb Daimler získal patent na první motocykl.
+0829	1906	Byly schváleny stanovy spolku pro založení Židovského muzea v Praze.
+0829	1944	Začalo Slovenské národní povstání.
+0829	1949	Sovětský svaz odpálil svou první atomovou pumu.
+0829	1966	Skupina The Beatles odehrála v San Franciscu svůj poslední veřejný koncert.
+0829	1973	Mladoboleslavská automobilka vyrobila miliontý vůz řady Škoda 1000 MB a Škoda 100/110.
+0830	1813	Ruská, rakouská a pruská vojska porazila Francouze v bitvě u Chlumce.
+0830	1873	Rakousko-uherská expedice objevila v Severním ledovém oceánu Zemi Františka Josefa.
+0830	1916	Ernest Shackleton zachránil ze Sloního ostrova zbytek trosečníků z lodi Endurance.
+0830	1940	Mladý hlasatel začal na pokračování tisknout román Jaroslava Foglara Záhada hlavolamu.
+0830	1953	Otevřela se zoologická zahrada v Brně.
+0830	1963	Spojené státy a Sovětský svaz zřídily horkou linku.
+0830	1984	NASA poprvé vypustila raketoplán Discovery.
+0831	1848	Ve Vídni měl premiéru Radeckého pochod Johanna Strausse staršího.
+0831	1906	Norský polárník Roald Amundsen proplul na lodi Gjøa jako první Severozápadním průjezdem.
+0831	1914	Z 250 dobrovolníků vznikla ve francouzské cizinecké legii Rota Nazdar.
+0831	1936	Radio Praha začalo pravidelně vysílat do zahraničí.
+0831	1957	Malajská federace, předchůdkyně dnešní Malajsie, získala nezávislost na Británii.
+0831	1997	Při automobilové nehodě v Paříži zahynula princezna Diana.
+0901	1310	Jan Lucemburský se oženil s Eliškou Přemyslovnou.
+0901	1598	Rudolf II. povýšil Hradčany na královské město. Současně vznikla čtvrť chudiny Nový Svět.
+0901	1914	Uhynula holubice Martha, poslední známá zástupkyně druhu holuba stěhovavého.
+0901	1939	Nacistické Německo přepadlo Polsko. Začala druhá světová válka.
+0901	1972	Americký šachista Bobby Fischer vyhrál v Reykjavíku zápas o titul a stal se jedenáctým mistrem světa.
+0901	1985	Americký oceánograf Robert Ballard objevil vrak Titaniku.
+0902	1347	Arcibiskup Arnošt z Pardubic korunoval v chrámu svatého Víta Karla IV. českým králem.
+0902	1666	V Londýně vypukl velký požár, který zničil na 10 000 budov včetně katedrály svatého Pavla.
+0902	1752	V Británii a jejích koloniích platil poslední den juliánský kalendář.
+0902	1919	V pražských ulicích se začali objevovat dopravní strážníci.
+0902	1945	Na palubě lodi USS Missouri byla podepsána japonská kapitulace. Druhá světová válka v Asii skončila.
+0902	1957	Do oběhu přišla nová koruna podle návrhu Marie Uchytilové. Platila až do roku 1993.
+0903	1448	Jiří z Poděbrad dobyl se svými oddíly Prahu, kterou do té doby ovládali katolíci.
+0903	1783	Pařížský mír mezi Spojenými státy a Velkou Británií formálně ukončil americkou válku za nezávislost.
+0903	1913	Ruská expedice objevila v Severním ledovém oceánu souostroví Severní země.
+0903	1939	Francie, Velká Británie, Austrálie a Nový Zéland vyhlásily válku nacistickému Německu.
+0903	1967	Švédsko přešlo přes noc na nová pravidla silničního provozu. Od rána se jezdilo vpravo.
+0903	1976	Sonda Viking 2 přistála na Marsu v oblasti Utopia Planitia.
+0903	1996	V Mladé Boleslavi začala sériová výroba vozu Škoda Octavia. Nový závod otevřel prezident Václav Havel.
+0904	1682	Anglický astronom Edmond Halley zpozoroval kometu, která dnes nese jeho jméno.
+0904	1837	Samuel Morse poprvé předvedl svůj telegraf. Pro jeho provoz vymyslel abecedu z teček a čárek.
+0904	1870	Císař Napoleon III. padl do pruského zajetí a v Paříži byla vyhlášena třetí republika.
+0904	1888	George Eastman získal patent na fotoaparát na svitkový film a zaregistroval ochrannou známku Kodak.
+0904	1890	Povodeň v Praze pobořila část Karlova mostu. Voda dosáhla až na Staroměstské náměstí.
+0904	1970	Premiéru měla filmová komedie Ďábelské líbánky s Vlastimilem Brodským a Janou Brejchovou.
+0904	1998	Vznikla společnost Google.
+0905	1723	Karel VI. byl slavnostně korunován českým králem.
+0905	1774	Ve Filadelfii začal první kontinentální kongres.
+0905	1914	Začala první bitva na Marně, v níž francouzská armáda zastavila německý postup k Paříži.
+0905	1976	Stanice ITV odvysílala první díl pořadu The Muppet Show.
+0905	1977	NASA vypustila sondu Voyager 1, dnes nejvzdálenější objekt vytvořený člověkem ve vesmíru.
+0905	2005	Televize Nova odvysílala první díl seriálu Ulice.
+0906	1673	Byl položen základní kámen chrámu svatého Mikuláše na Malé Straně.
+0906	1791	Ke korunovaci Leopolda II. českým králem měla v Praze premiéru Mozartova opera La clemenza di Tito.
+0906	1803	Britský chemik a fyzik John Dalton sestavil seznam relativních atomových hmotností.
+0906	1959	Na brněnském výstavišti začal první ročník Mezinárodního strojírenského veletrhu.
+0906	1970	Kytarista Jimi Hendrix odehrál svůj poslední koncert.
+0906	1976	Sovětský pilot Viktor Bělenko přeletěl se stíhačkou MiG-25 do Japonska a požádal tam o azyl.
+0906	1996	V Rotterdamu byl slavnostně otevřen Erasmův most.
+0907	1776	Americká miniponorka Turtle se neúspěšně pokusila potopit britskou loď. Byl to první bojový útok ponorky.
+0907	1812	Napoleon si v bitvě u Borodina otevřel cestu k Moskvě.
+0907	1836	V katedrále svatého Víta se konala poslední česká královská korunovace. Korunován byl Ferdinand I. Dobrotivý.
+0907	1848	Císař Ferdinand I. Dobrotivý podepsal zákon o zrušení poddanství.
+0907	1936	V zoologické zahradě v tasmánském Hobartu uhynul poslední známý vakovlk.
+0907	1996	Na koncert Michaela Jacksona na pražské Letenské pláni přišlo 130 000 diváků.
+0908	1941	Německá vojska začala obléhat Leningrad.
+0908	1944	Začala karpatsko-dukelská operace.
+0908	1966	Byl odvysílán první díl seriálu Star Trek.
+0908	1967	V Praze začala stavba dálnice do Bratislavy.
+0908	1972	Premiéru měla pohádková komedie Dívka na koštěti s Petrou Černockou v roli mladé čarodějnice Saxany.
+0908	2016	Ke studiu planetky Bennu odstartovala z Cape Canaveral sonda OSIRIS-REx.
+0908	2022	Na skotském zámku Balmoral zemřela ve věku 96 let britská královna Alžběta II.
+0909	1754	Za přítomnosti Marie Terezie byl v Olomouci vysvěcen sloup Nejsvětější Trojice.
+0909	1786	Císař Josef II. schválil založení brněnských Lužánek, prvního veřejného parku v českých zemích.
+0909	1850	Kalifornie se stala součástí Spojených států amerických.
+0909	1896	Německý chirurg Ludwig Rehn provedl první úspěšnou operaci srdce.
+0909	1908	V českých zemích se začaly úředně používat otisky prstů. Nahradily měření částí těla.
+0909	1945	Japonská armáda v Číně kapitulovala.
+0909	1976	Japonská firma JVC představila první videorekordér systému VHS.
+0910	1721	Nystadský mír ukončil severní válku. Rusko získalo švédská území v Pobaltí a stalo se velmocí.
+0910	1799	František I. založil dekretem uměleckou školu, dnešní Akademii výtvarných umění v Praze.
+0910	1846	Elias Howe získal patent na svůj vylepšený šicí stroj.
+0910	1919	Vítězné mocnosti první světové války podepsaly v Saint-Germain-en-Laye mírovou smlouvu s Rakouskem.
+0910	1993	Americká stanice FOX odvysílala první epizodu seriálu Akta X.
+0910	2008	Nedaleko Ženevy byl uveden do provozu obří urychlovač částic Large Hadron Collider.
+0911	1297	Skotové a Angličané se střetli v bitvě u Stirlingského mostu.
+0911	1746	Giovanni Domenico Maraldi objevil v souhvězdí Vodnáře hvězdokupu Messier 2.
+0911	1861	Čeština se stala vyučovacím jazykem na pražských školách.
+0911	1951	Takzvaný vlak svobody projel se 110 cestujícími přes střeženou hranici u Aše do Bavorska.
+0911	1966	Českoslovenští volejbalisté se na domácím šampionátu stali mistry světa.
+0911	1989	Maďarsko otevřelo hranici s Rakouskem. Na západ přes ni odešly tisíce východních Němců.
+0911	2001	Teroristé unesli v USA čtyři letadla a zaútočili na Světové obchodní centrum v New Yorku a na Pentagon.
+0912	1556	Karel V. se vzdal císařského trůnu ve prospěch svého mladšího bratra Ferdinanda.
+0912	1683	Rakouská a polská vojska porazila Turky v bitvě u Vídně.
+0912	1846	Elizabeth Barrettová se tajně provdala za Roberta Browninga a prchla s ním do Itálie.
+0912	1871	Císař František Josef I. potvrdil ochotu nechat se korunovat českým králem.
+0912	1940	Na jihozápadě Francie byla objevena jeskyně Lascaux s malbami z období paleolitu.
+0912	1956	Českoslovenští volejbalisté se ve Francii stali mistry světa.
+0912	1970	Odstartovala sovětská sonda Luna 16, která přistála na Měsíci a vrátila se se vzorky jeho půdy.
+0913	1376	Papež Řehoř XI. opustil Avignon a vydal se do Říma. Skončilo takzvané avignonské zajetí.
+0913	1814	Francis Scott Key napsal The Star-Spangled Banner, text hymny Spojených států amerických.
+0913	1866	Brno opustil poslední pruský voják. Dvouměsíční okupace města skončila.
+0913	1956	Firma IBM představila počítač 305 RAMAC, první s pevným diskem.
+0913	1993	Jicchak Rabin a Jásir Arafat stvrdili ve Washingtonu mírové dohody z Osla.
+0913	2008	Barbora Špotáková vytvořila světový rekord v hodu oštěpem: 72,28 metru.
+0914	1092	Českým knížetem se stal Břetislav II., nejstarší syn krále Vratislava.
+0914	1741	Georg Friedrich Händel dokončil oratorium Mesiáš.
+0914	1829	Drinopolský mír ukončil rusko-tureckou válku. Ruské lodě směly proplouvat Bosporem a Dardanelami.
+0914	1901	Theodore Roosevelt složil slib a stal se prezidentem Spojených států amerických.
+0914	1950	Odstřel v lomu Zlatý kůň na Berounsku odhalil Koněpruské jeskyně.
+0914	1959	Sovětská sonda Luna 2 dosáhla povrchu Měsíce jako první předmět vytvořený člověkem.
+0914	1993	Hrálo se první kolo prvního ročníku české hokejové extraligy.
+0915	1821	Kostarika, Salvador, Guatemala, Honduras a Nikaragua společně vyhlásily nezávislost na Španělsku.
+0915	1847	Pražské ulice poprvé osvětlilo 200 plynových lamp. Do té doby se svítilo jen olejem.
+0915	1907	Kouzelník Viktor Ponrepo otevřel v pražské Karlově ulici první stálé kino v českých zemích.
+0915	1916	Britská armáda nasadila v bitvě na Sommě poprvé v historii tanky.
+0915	1976	Kanada porazila ve finále Československo a vyhrála první ročník Kanadského poháru v ledním hokeji.
+0915	2000	V Sydney začaly letní olympijské hry.
+0915	2017	Sonda Cassini po dvacetileté misi řízeně zanikla v atmosféře Saturnu.
+0916	1597	Rudolf II. povolil střelcům hradních bran postavit Zlatnickou uličku na Pražském hradě.
+0916	1817	Václav Hanka ve Dvoře Králové údajně nalezl Rukopis královédvorský.
+0916	1946	Vznikla letecká společnost Alitalia.
+0916	1966	V rozhlasovém pořadu Nealkoholická vinárna U Pavouka poprvé zazněla zmínka o Járovi Cimrmanovi.
+0916	1975	Papua Nová Guinea získala nezávislost na Austrálii.
+0916	1976	V Jerevanu sjel trolejbus do přehrady. Plavec Šavarš Karapetjan z něj zachránil 20 lidí.
+0916	2026	Zoologové poprvé v Česku odchytili netopýra obrovského, největšího letouna Evropy.
+0917	1787	Ve Filadelfii byla podepsána Ústava Spojených států amerických.
+0917	1939	Sovětský svaz napadl Polsko a podpořil tak německou invazi.
+0917	1946	Zlínské Divadlo pracujících zahájilo činnost Drdovou hrou Hrátky s čertem.
+0917	1976	NASA slavnostně představila a pokřtila první raketoplán Enterprise.
+0917	1978	USA, Izrael a Egypt podepsaly dohody z Camp Davidu.
+0917	1991	Na internetu byla zveřejněna první verze linuxového jádra.
+0917	1999	Deník Metro otiskl údajný výrok Věry Pohlové: „Já bych všechny ty internety a počítače zakázala.“
+0918	1793	Prezident George Washington položil základní kámen Kapitolu ve Washingtonu.
+0918	1810	Chile vyhlásilo nezávislost na Španělsku.
+0918	1848	Na českých gymnáziích byla zavedena čeština jako vyučovací jazyk.
+0918	1851	Vznikl list New-York Daily Times, pozdější The New York Times.
+0918	1928	Poprvé vzlétla vzducholoď Graf Zeppelin. Za deset let nalétala 1,7 milionu kilometrů.
+0918	1994	Vítězslav Dostál vyjel z Prahy na kole kolem světa. Jako první Čech takovou cestu dokončil.
+0918	2006	Anúše Ansáríová se stala první vesmírnou turistkou.
+0919	1356	Angličané porazili Francouze v bitvě u Poitiers a zajali krále Jana II. Dobrého.
+0919	1783	Vzlétl balon bratří Montgolfierů s prvními pasažéry: kohoutem, kachnou a ovcí.
+0919	1837	Jan Evangelista Purkyně poprvé formuloval svou buněčnou teorii stavby těl živočichů.
+0919	1899	Císařským rozhodnutím byla v Brně zřízena Česká vysoká škola technická.
+0919	1926	V Miláně byl otevřen stadion San Siro.
+0919	1991	Na ledovci v Ötztalských Alpách byl nalezen Ötzi, přirozená mumie člověka z doby měděné.
+0919	2006	Oštěpař Jan Železný, světový rekordman, ukončil kariéru vítězstvím v Mladé Boleslavi.
+0920	1785	Papež Pius VI. založil českobudějovickou diecézi.
+0920	1870	Italská vojska vstoupila do Říma. Itálie se sjednotila a papežský stát zanikl.
+0920	1906	Na vodu byl spuštěn zaoceánský parník Mauretania, tehdy největší loď světa.
+0920	1946	Začal první ročník filmového festivalu v Cannes.
+0920	1952	Alfred Hershey a Martha Chaseová zveřejnili pokus, který dokázal, že nositelkou genetické informace je DNA.
+0920	1963	Premiéru měl film Vojtěcha Jasného Až přijde kocour.
+0920	2004	Wikipedie překonala hranici milionu článků ve více než 100 jazycích.
+0921	1551	V Mexiku byla založena univerzita, dnešní Mexická národní autonomní univerzita.
+0921	1895	V Americe byla otevřena první továrna na automobily, Duryea Motor Wagon Company.
+0921	1937	V angličtině vyšla kniha J. R. R. Tolkiena Hobit aneb Cesta tam a zase zpátky.
+0921	1937	Státní pohřeb prezidenta T. G. Masaryka se stal manifestací zármutku i víry v demokracii.
+0921	1962	Premiéru měl film Karla Zemana Baron Prášil, který spojil animaci s hranými scénami.
+0921	1964	Malta získala nezávislost na Spojeném království.
+0921	2001	Americká sonda Deep Space 1 prozkoumala při blízkém průletu Borrellyovu kometu.
+0922	1499	Basilejský mír přinesl Švýcarsku faktickou nezávislost na Svaté říši římské.
+0922	1575	V katedrále svatého Víta byl českým králem korunován Rudolf II.
+0922	1792	Francie zrušila monarchii. Od tohoto dne se později počítal revoluční kalendář.
+0922	1938	Generální stávka proti ústupkům Německu vedla v Československu k pádu Hodžovy vlády.
+0922	1986	Stanice NBC odvysílala první díl seriálu Alf.
+0922	1994	V Národním divadle měl premiéru Goldoniho Sluha dvou pánů s Miroslavem Donutilem.
+0923	1122	Papež Kalixtus II. a císař Jindřich V. ukončili wormským konkordátem boj o investituru.
+0923	1253	Novým panovníkem Českého království se stal Přemysl Otakar II.
+0923	1806	Lewisova a Clarkova expedice se vrátila do St. Louis.
+0923	1846	Johann Gottfried Galle objevil planetu Neptun díky výpočtům Urbaina Le Verriera.
+0923	1875	V Praze vyjela koněspřežná tramvaj. Datum se považuje za vznik pražské městské dopravy.
+0923	1938	Československo vyhlásilo všeobecnou mobilizaci.
+0924	1483	Na staroměstské a novoměstské radnici došlo ke druhé pražské defenestraci.
+0924	1815	Josef Božek předvedl ve Stromovce veřejnosti první zkušební jízdu svého parovozu.
+0924	1941	Svobodní Francouzi založili v Londýně národní výbor v čele s generálem de Gaullem.
+0924	1948	Vznikla japonská firma Honda, výrobce automobilů a motocyklů.
+0924	1957	V Barceloně byl otevřen Camp Nou, největší fotbalový stadion v Evropě.
+0924	1991	Skupina Nirvana vydala album Nevermind s písní Smells Like Teen Spirit.
+0925	1066	Anglický král Harold II. porazil v bitvě u Stamford Bridge norského krále Haralda III.
+0925	1513	Vasco Núñez de Balboa překročil Panamskou šíji a jako první Evropan spatřil Tichý oceán.
+0925	1870	V Praze měla premiéru konečná verze Smetanovy Prodané nevěsty s recitativy místo mluveného slova.
+0925	1926	V Ženevě byla sjednána úmluva, jejímž cílem bylo úplné potlačení otroctví.
+0925	1956	Začal fungovat TAT-1, první transatlantický podmořský telefonní kabel.
+0925	1957	V Řeži byl spuštěn první československý jaderný reaktor.
+0925	2005	Španěl Fernando Alonso se stal nejmladším mistrem světa formule 1.
+0926	1212	Přemysl Otakar I. dostal v Basileji od Fridricha II. Zlatou bulu sicilskou.
+0926	1687	Benátská střela při obléhání Athén částečně zničila Parthenón.
+0926	1905	Albert Einstein vydal článek, v němž představil speciální teorii relativity.
+0926	1953	V Praze byl otevřen Letenský tunel.
+0926	1960	John F. Kennedy a Richard Nixon se utkali v první televizní debatě kandidátů na prezidenta USA.
+0926	1973	Nadzvukový letoun Concorde přeletěl Atlantský oceán v rekordním čase.
+0926	1983	Sovětský podplukovník Stanislav Petrov rozpoznal falešný poplach a odvrátil hrozbu jaderné války.
+0927	1540	Papež Pavel III. potvrdil jezuitský řád, který založil Ignác z Loyoly.
+0927	1892	Antonín Dvořák připlul do New Yorku, aby se ujal vedení nové americké konzervatoře.
+0927	1905	Albert Einstein představil v článku o teorii relativity vztah mezi hmotou a energií, nejslavnější vzorec světa.
+0927	1908	Byl vyroben první sériový kus automobilu Ford model T.
+0927	1941	Zastupujícím říšským protektorem v Čechách a na Moravě byl jmenován Reinhard Heydrich.
+0927	1955	V České ulici v Brně se otevřela samoobslužná drogerie, jedna z prvních samoobsluh v Československu.
+0927	1981	Ve Francii zahájila provoz první trať rychlovlaků TGV mezi Paříží a Lyonem.
+0928	1066	Vilém Dobyvatel se vylodil v Anglii. Ještě téhož roku byl korunován anglickým králem.
+0928	1322	Česko-bavorské vojsko zvítězilo nad habsburským v bitvě u Mühldorfu.
+0928	1929	K tisíci letům od smrti svatého Václava byla otevřena katedrála svatého Víta na Pražském hradě.
+0928	1931	V Praze byla otevřena zoologická zahrada.
+0928	1939	Německo a Sovětský svaz podepsaly v Moskvě smlouvu o hranicích a přátelství.
+0928	2006	Pro mezinárodní lety se otevřelo letiště Suvarnabhumi v Bangkoku.
+0929	1829	V londýnských ulicích se poprvé objevili policisté nově založeného Scotland Yardu.
+0929	1883	Liberecké Divadlo F. X. Šaldy zahájilo činnost Schillerovou hrou Vilém Tell.
+0929	1916	Ropný magnát John D. Rockefeller se stal prvním miliardářem na světě.
+0929	1951	Emil Zátopek překonal ve Staré Boleslavi dva světové rekordy: v běhu na 20 km a v hodinovce.
+0929	1979	Jan Pavel II. navštívil Irsko jako první papež v historii.
+0929	2005	Televizní vysílač a hotel na Ještědu byl prohlášen národní kulturní památkou.
+0930	1846	Americký zubař William Morton poprvé vytrhl zub v anestezii.
+0930	1882	Na řece Fox ve Wisconsinu zahájila provoz první vodní elektrárna na světě.
+0930	1938	Československá vláda přijala mnichovský diktát a postoupila Sudety Německu.
+0930	1966	Botswana získala nezávislost na Spojeném království.
+0930	2006	Taťána Kuchařová se stala první českou Miss World.
+0930	2016	Evropská sonda Rosetta zakončila misi dopadem na povrch komety Čurjumov–Gerasimenko.
+1001	1756	Pruská a habsburská armáda se za sedmileté války střetly v bitvě u Lovosic.
+1001	1863	V Praze byla otevřena první městská vyšší dívčí škola.
+1001	1938	Nacistické Německo začalo po Mnichovské dohodě obsazovat československé pohraničí.
+1001	1949	Mao Ce-tung vyhlásil v Pekingu Čínskou lidovou republiku.
+1001	1960	Nigérie získala nezávislost na Velké Británii.
+1001	1964	V Japonsku začaly jezdit vysokorychlostní vlaky šinkansen.
+1001	1996	Začal vysílat Animal Planet, první mezinárodní televizní kanál o zvířatech.
+1002	1187	Saladin vstoupil do Jeruzaléma po 88 letech křižácké vlády.
+1002	1373	Karel IV. získal Braniborsko. Lucemburkům zůstalo do roku 1415.
+1002	1535	Jacques Cartier doplul do oblasti dnešního Montrealu a pojmenoval horu Mont Royal.
+1002	1608	Holandský optik Hans Lippershey požádal o patent na dalekohled.
+1002	1836	Charles Darwin se vrátil do Anglie z pětileté cesty kolem světa na lodi Beagle.
+1002	1870	Řím se stal hlavním městem sjednocené Itálie.
+1002	1965	V Brně bylo otevřeno Janáčkovo divadlo. Zahájila ho opera Příhody lišky Bystroušky.
+1003	1780	Za přítomnosti císaře Josefa II. byl položen základní kámen pevnosti Josefov.
+1003	1787	Wolfgang Amadeus Mozart přijel podruhé do Prahy, aby tu nastudoval operu Don Giovanni.
+1003	1926	Josef Laufer komentoval první přímý rozhlasový přenos fotbalového zápasu v Československu.
+1003	1929	Království Srbů, Chorvatů a Slovinců změnilo název na Království Jugoslávie.
+1003	1942	V Peenemünde poprvé úspěšně odstartovala raketa V-2.
+1003	1990	Německo se sjednotilo. NDR zanikla a stala se součástí Spolkové republiky.
+1003	2010	České basketbalistky skončily druhé na domácím mistrovství světa.
+1004	1582	Papež Řehoř XIII. zavedl gregoriánský kalendář. Po 4. říjnu následoval hned 15. říjen.
+1004	1830	Šestiletý Bedřich Smetana okouzlil hrou na klavír publikum v rodné Litomyšli.
+1004	1830	Belgie vyhlásila nezávislost na Nizozemsku.
+1004	1936	V Brně poprvé zazněla Dvořákova první symfonie Zlonické zvony.
+1004	1957	Sovětský svaz vypustil Sputnik 1, první umělou družici Země. Začala kosmická éra lidstva.
+1004	1967	V Malostranské besedě měla premiéru nejstarší hra Divadla Járy Cimrmana Akt.
+1004	2004	Soukromá loď SpaceShipOne podruhé během pěti dnů překonala hranici vesmíru a získala cenu X Prize.
+1005	1842	V Plzni uvařil sládek Josef Groll první várku plzeňského piva.
+1005	1910	V Portugalsku byla svržena monarchie a vyhlášena republika.
+1005	1920	V Praze vzniklo umělecké sdružení Devětsil.
+1005	1938	Prezident Edvard Beneš abdikoval.
+1005	1962	Skupina Beatles vydala svůj první velký hit Love Me Do.
+1005	1962	Pět evropských zemí podepsalo v Paříži smlouvu o zřízení dnešní Evropské jižní observatoře.
+1005	1969	Poprvé se vysílal pořad Monty Pythonův létající cirkus.
+1006	1600	Premiéru měla Euridice Jacopa Periho, nejstarší dochovaná opera.
+1006	1683	Třináct německých menonitských rodin přijelo na pozvání Williama Penna do okolí dnešní Filadelfie.
+1006	1908	Rakousko-Uhersko vyhlásilo anexi Bosny a Hercegoviny.
+1006	1923	Byly založeny Československé státní aerolinie, pozdější České aerolinie.
+1006	1946	Skauti z Moravské Ostravy založili mohylu na Ivančeně.
+1006	1952	Premiéru měla detektivní hra Agathy Christie Past na myši.
+1006	1973	Útokem Egypta a Sýrie na izraelské pozice začala jomkipurská válka.
+1007	1486	V Brně vyšla první tištěná kniha Agenda Olomucensis. Má 108 listů.
+1007	1571	Španělsko, Benátky a jejich spojenci porazili osmanské loďstvo v bitvě u Lepanta.
+1007	1806	Ralph Wedgwood si nechal v Londýně patentovat uhlový papír.
+1007	1913	Henry Ford zavedl při výrobě automobilů pohyblivou montážní linku.
+1007	1949	V sovětské okupační zóně byla vyhlášena Německá demokratická republika.
+1007	1959	Sovětská sonda Luna 3 poprvé vyfotografovala odvrácenou stranu Měsíce.
+1007	1989	V Rudém právu vyšlo přání Ferdinandu Vaňkovi. Skrytě blahopřálo k narozeninám Václavu Havlovi.
+1008	1600	San Marino přijalo psanou ústavu.
+1008	1809	Hrabě Metternich se stal rakouským ministrem zahraničí. Dějiny Evropy ovlivňoval až do roku 1848.
+1008	1893	Na Královských Vinohradech byl dokončen kostel svaté Ludmily architekta Josefa Mockera.
+1008	1906	Kadeřník Karl Ludwig Nessler předvedl v Londýně přístroj na trvalou ondulaci.
+1008	1941	Nacisté zakázali v protektorátu Sokol a zatkli přes 1500 jeho členů.
+1008	1945	Američan Percy Spencer požádal o patent na mikrovlnnou troubu.
+1009	1000	Leif Eriksson objevil Vinland. Evropané poprvé stanuli na půdě Severní Ameriky.
+1009	1410	V listinách byl poprvé zmíněn pražský Staroměstský orloj.
+1009	1701	V Connecticutu byla založena pozdější Yaleova univerzita, třetí nejstarší vysoká škola v USA.
+1009	1906	Poprvé vzlétla německá experimentální vzducholoď LZ 3.
+1009	1929	Byla zaregistrována značka motocyklů Jawa. Název spojil jméno Janeček a licenci Wanderer.
+1009	1986	V Londýně měl premiéru muzikál Fantom opery.
+1009	2011	Žokej Josef Váňa vyhrál na koni Tiumen Velkou pardubickou. Bylo to jeho osmé vítězství.
+1010	1780	Císař Josef II. položil základní kámen pevnosti a města Terezín.
+1010	1846	Anglický astronom William Lassell objevil Triton, největší měsíc Neptunu.
+1010	1871	Český sněm přijal fundamentální články o postavení Českého království v habsburské říši.
+1010	1964	V Tokiu začaly letní olympijské hry.
+1010	1970	Fidži vyhlásilo nezávislost.
+1010	1983	Sonda Veněra 15 dosáhla oběžné dráhy Venuše a začala radarem mapovat její povrch.
+1011	1424	Na počátku tažení na Moravu zemřel u Přibyslavi husitský hejtman Jan Žižka z Trocnova.
+1011	1745	Fyzik Ewald Georg von Kleist sestrojil leydenskou láhev, první použitelný elektrický kondenzátor.
+1011	1871	Heinrich Schliemann zahájil výkopy na kopci Hissarlik, díky nimž objevil bájnou Tróju.
+1011	1962	Začalo první zasedání druhého vatikánského koncilu.
+1011	1968	Odstartovala loď Apollo 7, první v programu Apollo s lidskou posádkou.
+1011	1984	Jaroslav Seifert získal Nobelovu cenu za literaturu.
+1011	1986	Ronald Reagan a Michail Gorbačov jednali v Reykjavíku o omezení jaderných arzenálů.
+1012	1492	Kryštof Kolumbus přistál na ostrově, který nazval San Salvador. Netušil, že objevil Ameriku.
+1012	1576	Rudolf II. nastoupil na trůn po smrti svého otce Maxmiliána II.
+1012	1810	V Mnichově se konal první Oktoberfest na oslavu svatby Ludvíka Bavorského.
+1012	1931	V Riu de Janeiru byla slavnostně odhalena socha Krista Spasitele.
+1012	1945	Divadlo Spejbla a Hurvínka se trvale přestěhovalo z Plzně do Prahy.
+1012	1964	Odstartoval Voschod 1, první kosmická loď s vícečlennou posádkou. Letěli v něm tři lidé.
+1012	1968	V Ciudad de México začaly letní olympijské hry.
+1013	1307	Francouzský král Filip IV. Sličný nechal uvěznit tisíce členů řádu templářů.
+1013	1552	Ivan IV. Hrozný dobyl Kazaň. Začala expanze moskevské Rusi.
+1013	1754	V Praze se konal první tah nově založené státní loterie.
+1013	1781	Josef II. vydal toleranční patent, který přiznal náboženskou svobodu luteránům, kalvinistům a pravoslavným.
+1013	1792	Ve Washingtonu byl položen základní kámen Bílého domu.
+1013	1870	Desetiletý Gustav Mahler vystoupil v Jihlavě na svém prvním klavírním koncertě.
+1013	1965	Londýnská kapela The Who nahrála svou nejznámější píseň My Generation.
+1014	1066	Normané vedení Vilémem Dobyvatelem zvítězili v bitvě u Hastingsu nad anglickým králem Haroldem II.
+1014	1584	Na Moravě začal platit gregoriánský kalendář, asi o deset měsíců později než v Čechách.
+1014	1888	Byla natočena Scéna ze zahrady v Roundhay, nejstarší dochovaný film.
+1014	1918	Ve Francii vznikla prozatímní československá vláda. Tvořili ji Masaryk, Beneš a Štefánik.
+1014	1926	V Londýně vyšla dětská kniha A. A. Milna Medvídek Pú.
+1014	1947	Chuck Yeager překonal na letounu Bell X-1 rychlost zvuku.
+1014	2012	Felix Baumgartner uskutečnil svůj skok ze stratosféry.
+1015	1401	Jan Hus byl zvolen děkanem artistické fakulty pražské univerzity.
+1015	1817	Italský archeolog Giovanni Battista Belzoni objevil v Údolí králů hrobku Sethiho I.
+1015	1880	Kolínská katedrála byla dokončena, 632 let od položení základního kamene.
+1015	1984	Československá výprava poprvé dosáhla vrcholu Mount Everestu.
+1015	1990	Michail Gorbačov získal Nobelovu cenu míru.
+1015	1997	K Saturnu odstartovala americko-evropská sonda Cassini–Huygens.
+1015	2026	Vysílač Liblice B, s výškou 355 metrů nejvyšší stavba v Česku, byl po padesáti letech zbourán.
+1016	1583	Praha se stala sídelním městem Rudolfa II., který v ní žil až do roku 1612.
+1016	1813	Začala bitva národů u Lipska. Napoleon v ní čelil Rakousku, Rusku, Prusku a Švédsku.
+1016	1846	Americký lékař William Morton poprvé na veřejnosti úspěšně použil při operaci anestezii.
+1016	1934	Mezi Spytihněví a Starým Městem začaly výkopy pro Baťův kanál.
+1016	1964	Premiéru měl filmový muzikál Starci na chmelu režiséra Ladislava Rychmana.
+1016	1978	Krakovský arcibiskup Karol Wojtyła byl zvolen papežem a přijal jméno Jan Pavel II.
+1016	1986	Reinhold Messner vystoupil na Lhoce a jako první člověk pokořil všechny osmitisícovky.
+1017	1604	Johannes Kepler zpozoroval supernovu v souhvězdí Hadonoše.
+1017	1777	Americké vojsko porazilo Brity u Saratogy. Válka za nezávislost se začala obracet.
+1017	1896	V Petrohradě měla premiéru Čechovova hra Racek.
+1017	1925	Frejkovo divadlo poprvé vystoupilo pod názvem Osvobozené divadlo.
+1017	1937	Lata Brandisová vyhrála na klisně Norma jako první žena Velkou pardubickou.
+1017	1956	Královna Alžběta II. otevřela Calder Hall, první komerční jadernou elektrárnu na světě.
+1017	1979	Matka Tereza dostala Nobelovu cenu míru.
+1018	1386	Univerzita v Heidelbergu zahájila svou činnost.
+1018	1867	Spojené státy převzaly Aljašku, kterou koupily od Ruska.
+1018	1896	V hotelu U Černého koně na Příkopech se konalo první filmové představení v Praze.
+1018	1918	V Paříži vyšla Washingtonská deklarace, která prohlásila nezávislost československého národa.
+1018	1933	V Praze byl zprovozněn Jiráskův most.
+1018	1954	Firma Texas Instruments oznámila výrobu prvního přenosného tranzistorového rádia.
+1018	1989	Odstartovala vesmírná sonda Galileo.
+1019	1469	Sňatek Isabely Kastilské a Ferdinanda Aragonského připravil půdu ke sjednocení Španělska.
+1019	1512	Martin Luther se stal doktorem teologie.
+1019	1781	Britské vojsko se vzdalo u Yorktownu. Americká válka za nezávislost tím fakticky skončila.
+1019	1934	V Osvobozeném divadle měla premiéru hra Voskovce a Wericha Kat a blázen.
+1019	1943	Doktorand Albert Schatz objevil antibiotikum streptomycin, účinné proti tuberkulóze.
+1019	1987	Newyorská burza zažila černé pondělí. Dow Jonesův index klesl o 22 %.
+1019	1999	V Mladé Boleslavi začala sériová výroba vozu Škoda Fabia.
+1020	1740	Marie Terezie se stala panovnicí habsburské monarchie.
+1020	1827	Britské, francouzské a ruské lodě zničily v bitvě u Navarina turecko-egyptskou flotu.
+1020	1860	Císař František Josef I. vydal Říjnový diplom.
+1020	1955	Vyšel Návrat krále, poslední díl trilogie J. R. R. Tolkiena Pán prstenů.
+1020	1962	Na pražské Letné se konal první odstřel při likvidaci Stalinova pomníku.
+1020	1973	V Sydney byla otevřena budova Opery.
+1021	1435	Český sněm zvolil Jana Rokycanu společným pražským arcibiskupem katolíků i kališníků.
+1021	1520	Ferdinand Magellan objevil průliv, který dnes nese jeho jméno.
+1021	1600	Iejasu Tokugawa zvítězil v bitvě u Sekigahary a otevřel si cestu k vládě nad Japonskem.
+1021	1805	Britské loďstvo Horatia Nelsona porazilo u Trafalgaru Španěly a Francouze.
+1021	1858	V Paříži měla premiéru Offenbachova opereta Orfeus v podsvětí.
+1021	1879	Thomas Alva Edison úspěšně vyzkoušel žárovku s uhlíkovým vláknem.
+1021	2005	V Praze a části středních Čech začalo řádné digitální televizní vysílání.
+1022	1746	V Americe vznikla College of New Jersey, dnešní Princetonská univerzita.
+1022	1797	Francouz André-Jacques Garnerin seskočil z balonu ve výšce 680 metrů. Byl to první seskok padákem.
+1022	1938	Edvard Beneš odletěl po abdikaci do Londýna, kde později sestavil exilovou vládu.
+1022	1961	Semafor uvedl hudební revue Jiřího Suchého a Jiřího Šlitra Zuzana je zase sama doma.
+1022	1962	Prezident Kennedy oznámil objev sovětských raket na Kubě a nařídil námořní blokádu ostrova.
+1022	1975	Sovětská sonda Veněra 9 přistála na Venuši a pořídila první snímky z povrchu jiné planety.
+1022	1986	Na pražském letišti Ruzyně poprvé přistál nadzvukový letoun Concorde.
+1023	1526	Český sněm zvolil králem Ferdinanda I. Začala téměř čtyřsetletá vláda Habsburků.
+1023	1739	Británie vyhlásila Španělsku válku, která dostala jméno válka o Jenkinsovo ucho.
+1023	1875	Přepracovaná opera Carmen uspěla ve Vídni a vydala se na cestu po světových jevištích.
+1023	1942	Britská armáda generála Montgomeryho zaútočila u El Alameinu na vojska generála Rommela.
+1023	1956	V Budapešti vypuklo povstání proti komunistické vládě a sovětské okupaci.
+1023	2001	Firma Apple představila přehrávač iPod.
+1024	1260	Za přítomnosti krále Ludvíka IX. byla vysvěcena katedrála v Chartres.
+1024	1648	Podpisem vestfálského míru skončila třicetiletá válka.
+1024	1907	Pražské tramvaje začaly dostávat čísla linek. První byla linka 5 přes Klárov.
+1024	1929	Krach na newyorské burze odstartoval velkou hospodářskou krizi.
+1024	1945	V platnost vstoupila Charta OSN a vznikla Organizace spojených národů.
+1024	1946	Americká raketa V-2 pořídila první snímek Země z vesmíru.
+1024	1978	Do vesmíru odstartovala první československá družice Magion.
+1025	1147	Portugalci dobyli po čtyřměsíčním obléhání Lisabon.
+1025	1415	Anglické vojsko Jindřicha V. porazilo Francouze v bitvě u Azincourtu.
+1025	1836	Na pařížském náměstí Place de la Concorde byl odhalen obelisk z egyptského Luxoru.
+1025	1936	Adolf Hitler a Benito Mussolini uzavřeli spojenectví známé jako Osa Berlín–Řím.
+1025	1959	Jaroslav Heyrovský získal jako první Čechoslovák Nobelovu cenu, a to za polarografii.
+1025	1968	Gymnastka Věra Čáslavská získala svou sedmou zlatou olympijskou medaili.
+1025	2001	Microsoft začal prodávat operační systém Windows XP.
+1026	1825	V USA byl otevřen Erijský kanál, který propojil Atlantský oceán s Velkými jezery.
+1026	1861	Německý učitel Johann Philipp Reis předvedl elektrický telefon. Přenášel zatím jen tóny.
+1026	1880	Louis Pasteur představil v Paříži své pokusy s očkováním oslabenými bakteriemi.
+1026	1905	Švédsko uznalo nezávislost Norska a společná unie zanikla.
+1026	1936	Hooverova přehrada začala vyrábět elektřinu.
+1026	1992	V nemocnici Na Homolce proběhla první operace mozku gama nožem, koupeným ze sbírky Konto Míša.
+1026	2024	České aerolinie ukončily po 101 letech činnost letecké společnosti. Poslední let přiletěl z Paříže.
+1027	1682	Angličan William Penn založil v Pensylvánii Filadelfii, město bratrské lásky.
+1027	1806	Napoleonova francouzská vojska obsadila Berlín.
+1027	1904	V New Yorku byla otevřena první linka podzemní dráhy.
+1027	1909	V Českých Budějovicích vyjely první trolejbusy. Jezdily do srpna 1914.
+1027	1918	Rakousko-Uhersko přistoupilo na Wilsonovy podmínky včetně práva národů na sebeurčení.
+1027	1975	Kostel Nanebevzetí Panny Marie v Mostě byl po kolejích přesunut o 841 metrů.
+1027	1986	V Assisi se pod vedením Jana Pavla II. konalo první mezináboženské setkání.
+1028	1453	Českým králem byl korunován třináctiletý Ladislav Pohrobek.
+1028	1636	V americké Cambridgi byla založena Harvardova univerzita.
+1028	1726	Poprvé vyšly Swiftovy Gulliverovy cesty.
+1028	1886	V New Yorku byla slavnostně odhalena socha Svobody, dar Francie Spojeným státům.
+1028	1918	V Praze byl vyhlášen samostatný československý stát.
+1028	1922	Benito Mussolini se chopil moci v Itálii při takzvaném pochodu na Řím.
+1028	1923	Československé státní aerolinie uskutečnily první let, symbolický oblet pražského letiště.
+1029	1787	V pražském Nosticově divadle měla premiéru Mozartova opera Don Giovanni.
+1029	1863	Mezinárodní konference v Ženevě přijala závěry, z nichž vzniklo hnutí Červeného kříže.
+1029	1896	Emil Kolben založil ve Vysočanech elektrotechnickou továrnu, základ pozdější ČKD.
+1029	1923	V Ankaře byla vyhlášena Turecká republika. Prvním prezidentem se stal Mustafa Kemal Atatürk.
+1029	1956	Vpádem Izraele na Sinaj začala suezská krize.
+1029	1966	V Československém rozhlase bylo založeno Divadlo Járy Cimrmana.
+1029	1998	Raketoplán Discovery odstartoval se 77letým astronautem, tehdy nejstarším člověkem ve vesmíru.
+1030	1905	Ruský car Mikuláš II. souhlasil se zřízením volené státní dumy.
+1030	1918	Martinská deklarace vyhlásila připojení Slováků ke vznikajícímu Československu.
+1030	1938	Rozhlasová hra Orsona Wellese podle románu Válka světů vyděsila část amerických posluchačů.
+1030	1959	Divadlo Semafor zahájilo činnost komedií Jiřího Suchého a Jiřího Šlitra Člověk z půdy.
+1030	1961	Sovětský svaz odpálil nad Novou zemí Car-bombu. Byl to největší jaderný výbuch v dějinách.
+1030	1973	V Istanbulu byl otevřen Bosporský most, první pevné spojení obou břehů průlivu.
+1030	1988	Bratři Pospíšilové se podvacáté a naposledy stali mistry světa v kolové.
+1031	1517	Martin Luther zveřejnil 95 tezí proti prodeji odpustků.
+1031	1541	Michelangelo dokončil malbu Posledního soudu v Sixtinské kapli.
+1031	1790	Jean-Pierre Blanchard vzlétl v Královské oboře balonem. Byl to první let s posádkou v Praze.
+1031	1939	Premiéru měla komedie Martina Friče Cesta do hlubin študákovy duše.
+1031	1956	Americká výprava admirála Dufeka poprvé přistála letadlem na jižním pólu.
+1031	2011	Počet obyvatel Země překročil podle odhadu OSN sedm miliard.
+1101	1512	Veřejnosti byla představena výzdoba stropu Sixtinské kaple, kterou namaloval Michelangelo.
+1101	1781	Císař Josef II. vydal patent, kterým zrušil nevolnictví v Čechách, na Moravě a ve Slezsku.
+1101	1946	V Torontu se hrál první zápas v dějinách NBA. New York Knicks v něm porazili Toronto Huskies 68:66.
+1101	1952	Spojené státy uskutečnily na atolu Eniwetok první výbuch vodíkové bomby.
+1101	1973	Premiéru měl česko-německý film Tři oříšky pro Popelku režiséra Václava Vorlíčka.
+1101	1993	Vstoupila v platnost Maastrichtská smlouva.
+1102	1886	Karl Benz získal patent na svůj Motorwagen číslo 1.
+1102	1936	Britská BBC zahájila pravidelné televizní vysílání.
+1102	1938	Ve vídeňském Belvedéru skončilo arbitrážní jednání o maďarsko-československé hranici.
+1102	1985	V Praze se otevřel první úsek metra B ze Smíchovského nádraží na Florenc.
+1102	1988	Internetem se začal šířit první počítačový červ. Vytvořil ho Robert Tappan Morris.
+1102	2000	Na Mezinárodní vesmírnou stanici dorazila první stálá posádka.
+1103	1414	Jan Hus dorazil do Kostnice, kde o dva dny později začal církevní koncil.
+1103	1493	Kryštof Kolumbus přistál na své druhé cestě do Nového světa u ostrova, který nazval Dominika.
+1103	1534	Anglický parlament prohlásil Jindřicha VIII. a jeho nástupce za hlavu anglikánské církve.
+1103	1918	Na Staroměstském náměstí v Praze byl stržen mariánský sloup.
+1103	1957	Sputnik 2 vynesl do vesmíru fenu Lajku.
+1103	1992	Na setkání mluvčích v Praze oficiálně ukončila činnost Charta 77.
+1104	1619	Fridrich Falcký, kterému se přezdívá Zimní král, byl korunován českým králem.
+1104	1863	Richard Wagner navštívil ve Stavovském divadle představení své opery Bludný Holanďan, které se hrálo na jeho počest.
+1104	1922	Britský archeolog Howard Carter objevil v Údolí králů vchod do hrobky faraona Tutanchamona.
+1104	1956	Sovětská vojska vstoupila do Maďarska, aby potlačila tamní povstání.
+1104	1979	Íránští studenti obsadili velvyslanectví Spojených států v Teheránu.
+1104	2008	Barack Obama byl jako první Afroameričan zvolen prezidentem Spojených států.
+1105	1414	V Kostnici začal církevní koncil, který soudil Jana Husa a sesadil papeže Jana XXIII.
+1105	1605	V Anglii bylo odhaleno spiknutí střelného prachu a zatčen Guy Fawkes.
+1105	1757	Pruský král Fridrich II. Veliký porazil v bitvě u Rossbachu francouzsko-rakouská vojska.
+1105	1874	Běžel se první ročník Velké pardubické.
+1105	1882	Na pražském Žofíně poprvé zazněla vcelku Má vlast Bedřicha Smetany.
+1105	1985	Kriminalisté našli pod podlahou zámku v Bečově nad Teplou románský relikviář svatého Maura ze 13. století.
+1106	1528	Dobyvatel Álvar Núñez Cabeza de Vaca ztroskotal u Texasu a jako první Evropan stanul na jeho půdě.
+1106	1611	Smrtí Petra Voka v Třeboni vymřel rod pánů z Rožmberka.
+1106	1913	Gándhí byl v jižní Africe zatčen za to, že vedl protestní pochod indických horníků.
+1106	1943	Rudá armáda osvobodila Kyjev. Významně jí pomohly československé jednotky, kterým velel Ludvík Svoboda.
+1106	1962	Třetí a poslední odstřel definitivně odstranil Stalinův pomník na pražské Letné.
+1106	2011	České tenistky vyhrály v Moskvě Fed Cup.
+1107	1665	Poprvé vyšly noviny London Gazette, které vycházejí dodnes.
+1107	1916	Jeannette Rankinová byla jako první žena zvolena do americké Sněmovny reprezentantů.
+1107	1917	Bolševici svrhli v Rusku prozatímní vládu Alexandra Kerenského a nastolili vládu sovětů.
+1107	1954	Do provozu byla uvedena Slapská přehrada, součást vltavské kaskády.
+1107	1957	Ve východním Německu začala výroba automobilů Trabant.
+1107	1980	Linka C pražského metra se prodloužila z Kačerova na Háje.
+1107	1996	NASA vyslala k Marsu sondu Mars Global Surveyor.
+1108	1519	Hernán Cortés vstoupil do aztéckého města Tenochtitlán.
+1108	1620	Vojsko českých stavů bylo poraženo v bitvě na Bílé hoře. Vlády v českých zemích se ujal Ferdinand II.
+1108	1895	Wilhelm Conrad Röntgen objevil paprsky X, díky nimž lze pořizovat snímky kostí.
+1108	1942	Americké a britské jednotky se v operaci Torch vylodily v severní Africe.
+1108	1967	V Malostranské besedě měla premiéru hra Divadla Járy Cimrmana Vyšetřování ztráty třídní knihy.
+1108	1980	Slavnostně byl zprovozněn úsek dálnice D2 mezi Brnem a Bratislavou.
+1109	1785	Císař Josef II. zrušil cisterciácký klášter v Plasích.
+1109	1938	Během křišťálové noci nacisté zapalovali synagogy a ničili židovské obchody v Německu, Rakousku a Sudetech.
+1109	1967	V rámci programu Apollo odstartovala kosmická loď Apollo 4.
+1109	1967	Vyšlo první číslo časopisu Rolling Stone.
+1109	1993	Za války v Jugoslávii se po ostřelování zřítil středověký most v Mostaru. Později byl obnoven.
+1109	2014	České tenistky vyhrály v Praze Fed Cup, když ve finále porazily Německo.
+1110	1664	Byla založena královéhradecká diecéze.
+1110	1674	Nizozemci oficiálně předali Angličanům Nový Amsterdam, dnešní New York.
+1110	1871	Henry Morton Stanley našel nedaleko jezera Tanganika ztraceného cestovatele Davida Livingstona.
+1110	1903	Američanka Mary Andersonová si dala patentovat stěrače na auto. Žádné automobilce je však neprodala.
+1110	1916	V Praze ukončila provoz lanová dráha na Letnou.
+1110	1970	K Měsíci bylo vypuštěno průzkumné vozidlo Lunochod 1.
+1111	1899	Mladoboleslavská firma Laurin & Klement představila svůj první motocykl.
+1111	1918	Příměří z Compiègne mezi státy Dohody a Německem ukončilo první světovou válku.
+1111	1918	Polsko obnovilo svou samostatnost. Den je dodnes polským státním svátkem.
+1111	1926	Ve Spojených státech byla otevřena silnice Route 66.
+1111	1963	Skupina Olympic, do té doby doprovod sólových zpěváků, odehrála svůj první samostatný koncert.
+1111	1966	Do vesmíru odstartoval Gemini 12, poslední let programu Gemini.
+1112	1880	Poprvé vyšel Wallaceův román Ben Hur: Příběh Kristův.
+1112	1891	Poprvé vystoupilo kvarteto studentů pražské konzervatoře, později známé jako České kvarteto.
+1112	1936	V Sanfranciském zálivu byl otevřen komplex mostů Bay Bridge, který spojil San Francisco s Oaklandem.
+1112	1965	Premiéru měl film Miloše Formana Lásky jedné plavovlásky.
+1112	1980	Kosmická sonda Voyager 1 se nejvíce přiblížila k Saturnu.
+1112	1989	Papež Jan Pavel II. svatořečil Anežku Českou.
+1112	2008	Česká republika se stala osmnáctým členem Evropské kosmické agentury.
+1113	1787	Wolfgang Amadeus Mozart odjel z Prahy po premiéře své opery Don Giovanni.
+1113	1805	Napoleonovo vojsko obsadilo Vídeň.
+1113	1858	Na dnešním Malostranském náměstí v Praze byl za přítomnosti císaře odhalen pomník maršála Radeckého.
+1113	1872	Claude Monet maloval obraz Imprese, východ slunce, podle kterého dostal jméno impresionismus.
+1113	1921	Japonsko spustilo na vodu svou první letadlovou loď Hóšó.
+1113	1956	Nejvyšší soud USA potvrdil, že rasová segregace ve veřejné dopravě je protiústavní.
+1114	1882	V Brně se otevřelo divadlo Na Hradbách, první plně elektricky osvětlené divadlo na evropském kontinentu.
+1114	1883	Knižně poprvé vyšel Ostrov pokladů Roberta Louise Stevensona.
+1114	1891	V Košicích vyjela koněspřežná tramvaj.
+1114	1963	Rybáři nedaleko Islandu se stali svědky vzniku nového ostrova. Později dostal jméno Surtsey.
+1114	1971	Mariner 9 se jako první kosmická sonda dostal na oběžnou dráhu jiné planety než Země. Obíhal Mars.
+1114	1997	V Žižkovském divadle v Praze měla premiéru hra Divadla Járy Cimrmana Švestka.
+1115	1533	Španělský dobyvatel Francisco Pizarro vstoupil do peruánského Cuzca.
+1115	1904	Americký obchodník King Camp Gillette získal patent na holicí strojek s výměnnou čepelkou.
+1115	1906	Jan Janský přednesl v Praze lékařům svůj objev čtyř krevních skupin.
+1115	1940	Premiéru měl film Babička režiséra Františka Čápa s Terezií Brzkovou.
+1115	1976	V Mladé Boleslavi začala sériová výroba automobilů Škoda 105 a 120.
+1115	1988	Sovětský raketoplán Buran uskutečnil svůj první a jediný let.
+1116	1532	Španělský dobyvatel Francisco Pizarro zajal ve městě Cajamarca vládce Inků Atahualpu.
+1116	1776	Marie Terezie rozhodla o zřízení biskupství v Brně.
+1116	1893	Byl založen fotbalový klub Sparta Praha, tehdy pod názvem Athletic Club Královské Vinohrady.
+1116	1898	V londýnském obchodním domě Harrods se rozjely první jezdící schody v Evropě.
+1116	1908	V Metropolitní opeře debutovala Ema Destinnová ve Verdiho Aidě. Zpíval s ní i Enrico Caruso.
+1116	1965	Sovětský svaz vypustil sondu Veněra 3, která jako první zasáhla povrch jiné planety.
+1117	1558	Na anglický trůn nastoupila královna Alžběta I.
+1117	1869	Pro lodní dopravu se otevřel Suezský průplav, který spojil Středozemní moře s Rudým.
+1117	1939	Po studentských demonstracích proti okupaci nacisté uzavřeli české vysoké školy a zatkli množství studentů.
+1117	1941	V Londýně byl 17. listopad vyhlášen Mezinárodním dnem studentstva.
+1117	1970	Douglas Engelbart získal patent na počítačovou myš.
+1117	1989	Zásah policie proti studentské demonstraci v Praze odstartoval sametovou revoluci.
+1118	1626	Papež Urban VIII. vysvětil baziliku svatého Petra.
+1118	1883	Národní divadlo v Praze se po požáru znovu otevřelo Smetanovou operou Libuše.
+1118	1918	Lotyšsko vyhlásilo nezávislost na Rusku.
+1118	1926	George Bernard Shaw odmítl přijmout peníze spojené s Nobelovou cenou.
+1118	1966	Premiéru měl film Jiřího Menzela Ostře sledované vlaky.
+1118	2011	Vyšla plná verze počítačové hry Minecraft.
+1119	1493	Kryštof Kolumbus přistál jako první Evropan na ostrově Portoriko.
+1119	1863	Prezident Abraham Lincoln přednesl svůj slavný Gettysburský projev.
+1119	1942	Rudá armáda zahájila u Stalingradu operaci Uran, která obrátila průběh bitvy v její prospěch.
+1119	1963	Tým Jana Navrátila provedl v Brně první implantaci umělé srdeční chlopně v Československu.
+1119	1969	Apollo 12 přistálo na Měsíci. Na jeho povrch vystoupili Charles Conrad a Alan Bean.
+1119	1989	V pražském Činoherním klubu vzniklo Občanské fórum.
+1120	1945	V Norimberku začal proces s 22 vedoucími představiteli nacistického Německa.
+1120	1951	Zookoutek ve Dvoře Králové nad Labem se stal Východočeskou zoologickou zahradou.
+1120	1960	V pražské Královské oboře se otevřelo planetárium.
+1120	1968	Ve Vrchlabí začala sériová výroba dodávky Škoda 1203.
+1120	1985	Microsoft vydal Windows 1.0.
+1120	1998	Z kosmodromu Bajkonur odstartovala Zarja, první modul Mezinárodní vesmírné stanice.
+1121	1344	Jan Lucemburský položil základní kámen gotické katedrály svatého Víta na Pražském hradě.
+1121	1620	Otcové poutníci podepsali na palubě lodi Mayflower dohodu o správě své osady.
+1121	1783	Jean-François Pilâtre de Rozier a François Laurent d'Arlandes uskutečnili první volný let balonem bratří Montgolfierů.
+1121	1877	Thomas Alva Edison oznámil objev fonografu, přístroje na záznam zvuku.
+1121	1903	Vznikl Svaz lyžařů v království Českém, první národní lyžařský svaz v Evropě mimo Skandinávii.
+1121	1962	V Praze začaly cestující vozit tramvaje Tatra T3.
+1122	1848	V arcibiskupském zámku v Kroměříži zahájil jednání říšský sněm, který z Vídně vyhnala revoluce.
+1122	1897	V Čechách byl natočen první hraný film. Zachytil pašijové hry v Hořicích na Šumavě.
+1122	1956	V Melbourne začaly první letní olympijské hry na jižní polokouli.
+1122	1963	Při atentátu v Dallasu zahynul americký prezident John Fitzgerald Kennedy.
+1122	1977	Nadzvukový Concorde společnosti British Airways začal létat mezi Londýnem a New Yorkem.
+1122	2005	Angela Merkelová se stala první ženou v čele německé vlády.
+1123	1889	V San Franciscu byl nainstalován první jukebox na světě.
+1123	1938	Československá vláda úředně zavedla slovo „dálnice“.
+1123	1963	BBC odvysílala první díl sci-fi seriálu Doctor Who.
+1123	1975	Československá televize odvysílala první díl seriálu Chalupáři.
+1123	1976	Jacques Mayol se jako první potápěč ponořil bez dýchacího přístroje do hloubky 100 metrů.
+1123	2021	Raketa Falcon 9 vynesla sondu DART, která o deset měsíců později záměrně narazila do planetky Dimorphos.
+1124	1642	Abel Tasman objevil jako první Evropan Tasmánii. Pojmenoval ji Van Diemenova země.
+1124	1859	Charles Darwin vydal knihu O původu druhů.
+1124	1907	Hrou Jaroslava Vrchlického Godiva zahájilo činnost Vinohradské divadlo.
+1124	1971	V Malostranské besedě měla premiéru hra Divadla Járy Cimrmana Němý Bobeš.
+1124	1974	V Etiopii byla nalezena kostra samice australopitéka stará asi 3,2 milionu let. Později dostala jméno Lucy.
+1124	1989	Odstoupilo celé předsednictvo ústředního výboru KSČ. Milouše Jakeše nahradil v čele strany Karel Urbánek.
+1125	1177	Jeruzalémský král Balduin IV. porazil u Montgisardu mnohem větší Saladinovo vojsko.
+1125	1888	Vyšel první svazek Ottova slovníku naučného s hesly od A po Alpy.
+1125	1915	Albert Einstein představil v Pruské akademii věd konečnou podobu obecné teorie relativity.
+1125	1975	Surinam získal nezávislost na Nizozemsku.
+1125	1989	Na pražské Letné demonstrovalo 800 000 lidí. Československá televize vysílala přímý přenos.
+1125	1992	Federální shromáždění odhlasovalo rozdělení Československa na dva samostatné státy.
+1126	1346	Karel IV. byl v Bonnu korunován římským králem.
+1126	1789	Američané poprvé slavili Den díkůvzdání jako celostátní svátek. Vyhlásil ho prezident George Washington.
+1126	1917	V Kanadě byla založena hokejová liga NHL.
+1126	1922	Howard Carter a lord Carnarvon vstoupili do Tutanchamonovy hrobky, uzavřené přes 3000 let.
+1126	2000	Oštěpař Jan Železný získal jako první Čech titul nejlepšího světového atleta roku.
+1126	2003	Nadzvukové letadlo Concorde naposledy vzlétlo.
+1127	1095	Papež Urban II. vyzval na koncilu v Clermontu ke křížové výpravě do Jeruzaléma.
+1127	1783	Britský fyzik John Michell popsal Královské společnosti hvězdy tak hmotné, že z nich neunikne světlo.
+1127	1895	Alfred Nobel podepsal závěť, z níž vznikla Nobelova cena.
+1127	1896	Richard Strauss poprvé dirigoval svou symfonickou báseň Tak pravil Zarathustra.
+1127	1989	Sametovou revoluci podpořila dvouhodinová generální stávka.
+1127	2001	Hubbleův teleskop poprvé zaznamenal atmosféru planety mimo Sluneční soustavu.
+1128	1414	Jan Hus byl v Kostnici zatčen.
+1128	1520	Ferdinand Magellan proplul z Atlantiku do Pacifiku průlivem, který dnes nese jeho jméno.
+1128	1660	V Londýně byla založena vědecká společnost Royal Society.
+1128	1912	Albánie vyhlásila nezávislost.
+1128	1931	Miloš Havel začal v Praze stavět Barrandovské ateliéry.
+1128	1943	V Teheránu se poprvé za druhé světové války sešli hlavní představitelé SSSR, USA a Velké Británie.
+1129	1378	Po smrti Karla IV. se vlády nad českými zeměmi ujal Václav IV.
+1129	1814	Londýnské The Times vyšly jako první noviny vytištěné rychlolisem na parní pohon.
+1129	1899	Byl založen fotbalový klub FC Barcelona.
+1129	1929	Americký admirál Richard Evelyn Byrd přeletěl jako první člověk jižní pól.
+1129	1975	Bill Gates použil v dopise Paulu Allenovi název „Micro-soft“.
+1129	1989	Federální shromáždění vypustilo z ústavy vedoucí úlohu KSČ.
+1130	1700	Švédové vedení Karlem XII. porazili v bitvě u Narvy ruskou armádu cara Petra Velikého.
+1130	1815	George Stephenson představil bezpečnostní hornický kahan, který v dolech nezpůsoboval výbuchy plynu.
+1130	1906	Tenorista Karel Burian vystoupil jako první Čech v newyorské Metropolitní opeře.
+1130	1938	Československým prezidentem byl zvolen Emil Hácha.
+1130	1939	Vstupem Rudé armády do Finska začala zimní válka.
+1130	2021	Barbados se stal republikou.
+1201	1640	Portugalsko získalo nezávislost na Španělsku a králem se stal Jan IV.
+1201	1918	Vzniklo Království Srbů, Chorvatů a Slovinců, od roku 1929 zvané Jugoslávie.
+1201	1928	Spojením Moravy a Slezska vznikla v Československu země Moravskoslezská.
+1201	1929	Profesor Pchej Wen-čung nalezl v Čou-kchou-tienu první lebku sinantropa.
+1201	1955	V Montgomery zatkli Rosu Parksovou, protože odmítla uvolnit své místo v autobusu bílému cestujícímu.
+1201	2020	Zřítil se obří radioteleskop observatoře Arecibo.
+1202	1409	Byla otevřena univerzita v Lipsku.
+1202	1804	Napoleon Bonaparte se korunoval císařem Francouzů.
+1202	1805	Napoleon porazil v bitvě u Slavkova rusko-rakouské vojsko.
+1202	1848	V Olomouci abdikoval císař Ferdinand I. Na trůn nastoupil jeho osmnáctiletý synovec František Josef I.
+1202	1938	Na jižní Moravě začal provoz na Baťově kanálu.
+1202	1942	Enrico Fermi uskutečnil první řízenou řetězovou jadernou reakci.
+1203	1310	Nově zvolený král Jan Lucemburský obsadil Prahu a vypudil z Pražského hradu Jindřicha Korutanského.
+1203	1533	Na moskevský trůn usedl tříletý Ivan IV., později zvaný Hrozný.
+1203	1563	Papež Pius IV. ukončil tridentský koncil, který posílil papežskou moc.
+1203	1967	Chirurg Christiaan Barnard provedl v Kapském Městě první úspěšnou transplantaci lidského srdce.
+1203	1989	George Bush a Michail Gorbačov zakončili u Malty schůzku, která bývá označována za konec studené války.
+1203	1992	Programátor Neil Papworth odeslal první textovou zprávu na světě. Stálo v ní Merry Christmas.
+1204	1154	Papežem se stal Hadrián IV., dosud jediný Angličan na papežském stolci.
+1204	1639	Poprvé byl pozorován přechod Venuše přes Slunce.
+1204	1955	Na severovýchodě dnešní České republiky bylo založeno město Havířov.
+1204	1970	V Boubínském pralese padl strom zvaný Král smrků.
+1204	1989	Zrušením výjezdních doložek získali českoslovenští občané možnost cestovat jen s platným pasem.
+1204	1996	NASA vypustila sondu Mars Pathfinder, která dopravila na Mars první vozítko.
+1205	1492	Kryštof Kolumbus objevil karibský ostrov Hispaniola.
+1205	1766	Londýnská aukční síň Christie's uspořádala svou první aukci.
+1205	1777	Na žádost Marie Terezie bylo biskupství v Olomouci povýšeno na arcibiskupství.
+1205	1880	Na podporu českých škol v pohraničí vznikla Ústřední matice školská.
+1205	1933	Ve Spojených státech skončila prohibice.
+1205	1991	Leonid Kravčuk se ujal úřadu prvního prezidenta Ukrajiny.
+1206	1768	V Edinburghu se začal prodávat první díl encyklopedie Britannica. Stál šest pencí.
+1206	1774	Marie Terezie zavedla všeobecnou vzdělávací povinnost.
+1206	1884	Hrou J. J. Kolára Magelona bylo otevřeno české Prozatímní národní divadlo v Brně.
+1206	1903	V Praze byl založen klub HC Sparta Praha.
+1206	1912	Německý egyptolog Ludwig Borchardt objevil v egyptské Amarně bustu královny Nefertiti.
+1206	1917	Finsko vyhlásilo nezávislost na Rusku.
+1207	1732	V Londýně zahájila činnost opera Covent Garden.
+1207	1941	Japonsko napadlo 353 letadly americký přístav Pearl Harbor na Havaji.
+1207	1980	Českoslovenští tenisté získali Davisův pohár, když porazili Itálii 4:1.
+1207	1995	Sonda Galileo dorazila po šestileté cestě k Jupiteru a začala kolem něj obíhat.
+1207	1996	Lednicko-valtický areál byl zapsán na seznam světového dědictví UNESCO.
+1207	2024	Pařížská katedrála Notre-Dame se znovu otevřela pět let po ničivém požáru.
+1208	1869	Začal první vatikánský koncil.
+1208	1941	Spojené státy vyhlásily po útoku na Pearl Harbor válku Japonsku.
+1208	1966	Ve Francii měla premiéru Ouryho komedie Velký flám.
+1208	1976	Skupina Eagles vydala album Hotel California.
+1208	1991	Představitelé Ruska, Ukrajiny a Běloruska se dohodli na vytvoření Společenství nezávislých států.
+1208	1995	Začalo vysílat Radio Proglas.
+1208	2013	Metallica zahrála na Antarktidě a jako první hudební skupina tak vystoupila na všech kontinentech.
+1209	1425	Papež Martin V. založil katolickou univerzitu v Lovani.
+1209	1437	Ve Znojmě zemřel král Zikmund. Vymřel jím rod Lucemburků, který v Čechách panoval 127 let.
+1209	1824	Vojsko vzbouřených španělských kolonií porazilo Španěly v bitvě u Ayacucha v dnešním Peru.
+1209	1828	Olomoucký arcibiskup Rudolf Jan založil ve Vítkovicích železárny.
+1209	1982	Federální vláda uložila mladoboleslavské automobilce vyvinout nový vůz, pozdější Škodu Favorit.
+1209	1990	Lech Wałęsa se stal prvním demokraticky zvoleným polským prezidentem.
+1210	1901	Ve Stockholmu byla předána první Nobelova cena. Za fyziku ji získal Wilhelm Conrad Röntgen.
+1210	1918	Československo zakázalo užívání šlechtických titulů.
+1210	1936	Britský král Eduard VIII. podepsal abdikační listinu a dobrovolně se vzdal trůnu.
+1210	1948	OSN schválila Všeobecnou deklaraci lidských práv.
+1210	1959	Jaroslav Heyrovský získal Nobelovu cenu za chemii.
+1210	1984	Jaroslavu Seifertovi byla udělena Nobelova cena za literaturu.
+1210	1989	Gustáv Husák jmenoval vládu národního porozumění a odstoupil z funkce prezidenta.
+1211	1794	V Paříži se otevřel zvěřinec Botanické zahrady, jedna z nejstarších zoologických zahrad světa.
+1211	1946	Byl založen dětský fond UNICEF.
+1211	1949	V kostele v Číhošti se při kázání několikrát vychýlil krucifix. Událost posloužila StB jako záminka k zásahu.
+1211	1972	Na Měsíci přistálo Apollo 17.
+1211	1973	Československo a Spolková republika Německo podepsaly smlouvu, která označila mnichovskou dohodu za nulitní.
+1211	2016	Ve Švýcarsku začaly vlaky jezdit Gotthardským tunelem, s 57 kilometry nejdelším železničním tunelem světa.
+1212	1408	Zikmund Lucemburský založil se svou manželkou Barborou Celjskou Dračí řád.
+1212	1792	Jednadvacetiletý Ludwig van Beethoven dostal první hodinu kompozice u Josepha Haydna.
+1212	1901	Guglielmo Marconi uskutečnil první bezdrátové spojení přes Atlantik.
+1212	1918	V Brně vznikla Vysoká škola zvěrolékařská, první vysoká škola založená Československou republikou.
+1212	1943	V Moskvě byla za přítomnosti Edvarda Beneše uzavřena československo-sovětská smlouva o přátelství.
+1212	1963	Keňa získala nezávislost na Spojeném království.
+1213	1642	Nizozemec Abel Tasman objevil Nový Zéland.
+1213	1924	Z podnětu spisovatele Rudolfa Těsnohlídka byl v Brně vztyčen první vánoční strom republiky.
+1213	1935	Fyzik Erwin Schrödinger zveřejnil myšlenkový experiment známý jako Schrödingerova kočka.
+1213	1981	V Polsku byl vyhlášen válečný stav a vládu převzalo vojsko.
+1213	1995	V Praze se po požáru a rekonstrukci otevřel Veletržní palác, dnes sídlo sbírek Národní galerie.
+1213	2002	Evropská rada schválila vstup deseti zemí do Evropské unie k 1. květnu 2004.
+1213	2026	Čeští florbalisté se ve finském Tampere stali mistry světa. Ve finále porazili Švédsko 2:1.
+1214	1896	V Glasgow zahájila provoz podzemní dráha.
+1214	1900	Německý fyzik Max Planck zveřejnil svou teorii záření černého tělesa.
+1214	1911	Roald Amundsen dosáhl jižního pólu.
+1214	1935	Prezident Tomáš Garrigue Masaryk abdikoval kvůli nemoci.
+1214	1947	Otevřel se fotbalový stadion Realu Madrid Estadio Santiago Bernabéu.
+1214	1995	V Paříži byla podepsána mírová smlouva, která ukončila boje v Bosně a Hercegovině.
+1215	1791	Součástí ústavy Spojených států se stala Listina práv.
+1215	1938	Národní shromáždění schválilo zmocňovací zákon, který v Československu znamenal konec demokracie.
+1215	1965	Při programu Gemini se ve vesmíru poprvé setkaly dvě kosmické lodi.
+1215	1993	V České republice se dostala do oběhu bankovka dosud nejvyšší hodnoty, 5 000 korun.
+1215	2000	V černobylské jaderné elektrárně byl vypnut poslední reaktor.
+1215	2001	Šikmá věž v Pise se znovu otevřela veřejnosti.
+1216	1689	Anglický parlament přijal Listinu práv, která obyvatelům zaručila občanská a politická práva.
+1216	1773	Na protest proti britskému čajovému zákonu vysypali obyvatelé Bostonu v přístavu do moře náklad čaje.
+1216	1851	Karel Havlíček Borovský byl deportován do Brixenu.
+1216	1893	V newyorské Carnegie Hall měla premiéru Novosvětská symfonie Antonína Dvořáka.
+1216	1947	V Bellových laboratořích byl objeven tranzistor.
+1216	1992	Česká národní rada přijala Ústavu České republiky.
+1217	1770	V Bonnu byl pokřtěn hudební skladatel Ludwig van Beethoven.
+1217	1790	V Ciudad de México byl nalezen Sluneční kámen, známý také jako aztécký kalendář.
+1217	1903	Bratři Wrightové uskutečnili první let letadlem.
+1217	1938	V časopise Mladý hlasatel vyšel první díl kresleného seriálu Jaroslava Foglara Rychlé šípy.
+1217	1989	Americká televize odvysílala první díl seriálu Simpsonovi.
+1217	2016	Otevřel se poslední úsek dálnice D8 mezi Prahou a Drážďany. Stavba trvala 32 let.
+1218	1865	Třináctý dodatek ústavy zrušil ve Spojených státech otroctví.
+1218	1895	Václav Laurin a Václav Klement založili cyklistickou dílnu, předchůdkyni automobilky Škoda.
+1218	1918	Vyšly první československé poštovní známky, zvané Hradčany.
+1218	1935	Druhým československým prezidentem byl zvolen Edvard Beneš.
+1218	1944	Vyšlo první číslo francouzského deníku Le Monde.
+1218	1966	Americká výprava poprvé vystoupila na Mount Vinson, nejvyšší horu Antarktidy.
+1219	1783	William Pitt mladší se ve 24 letech stal nejmladším britským premiérem v dějinách.
+1219	1909	Vznikl německý fotbalový klub Borussia Dortmund.
+1219	1933	Rozhlas odvysílal první vánoční projev prezidenta Tomáše Garrigua Masaryka.
+1219	1945	Vyšlo první číslo dětského časopisu Mateřídouška.
+1219	1980	V Praze se otevřely stanice metra Jiřího z Poděbrad, Flora a Želivského.
+1219	1997	Ve Spojených státech měl premiéru velkofilm Titanic.
+1220	1192	Anglický král Richard Lví srdce byl zajat ve Vídni.
+1220	1409	Papež Alexandr V. zakázal v Čechách kázání v soukromých kaplích. Zákaz mířil na Jana Husa v kapli Betlémské.
+1220	1860	Jižní Karolína se odtrhla od Spojených států, což vedlo k americké občanské válce.
+1220	1918	Prezident Masaryk se vlakem vrátil do osvobozené vlasti.
+1220	1946	V New Yorku měl premiéru film Franka Capry Život je krásný.
+1220	1951	Reaktor EBR-1 v americkém Idahu vyrobil první elektřinu z jaderné energie.
+1221	1834	Poprvé se hrála Fidlovačka Josefa Kajetána Tyla, ve které zazněla píseň Kde domov můj.
+1221	1891	James Naismith vytvořil basketbal a sepsal jeho první pravidla.
+1221	1918	Milion lidí uvítal v pražských ulicích prezidenta Masaryka, který se vrátil z exilu.
+1221	1937	Premiéru měl animovaný film Sněhurka a sedm trpaslíků podle pohádky bratří Grimmů.
+1221	1968	Apollo 8 odstartovalo s posádkou k prvnímu obletu Měsíce.
+1221	2007	Devět zemí včetně Česka vstoupilo do schengenského prostoru.
+1222	1573	Jezuitská kolej v Olomouci získala právo udělovat univerzitní tituly. Dnes je z ní Univerzita Palackého.
+1222	1808	Na koncertu v Divadle na Vídeňce poprvé zazněla Beethovenova Pátá a Šestá symfonie.
+1222	1812	Ředitel Stavovského divadla postavil pro své hosty v libeňském zámečku první vánoční stromek v Praze.
+1222	1989	V Berlíně se po téměř třiceti letech znovu otevřela Braniborská brána.
+1222	2003	Pavel Nedvěd získal jako druhý Čech Zlatý míč pro nejlepšího fotbalistu Evropy.
+1222	2015	První stupeň rakety Falcon 9 po vynesení 11 družic úspěšně přistál zpět na zemi.
+1223	1466	Papež Pavel II. prohlásil Jiřího z Poděbrad za kacíře a sesadil ho z trůnu. Král však vládl dál.
+1223	1806	V Divadle na Vídeňce měl premiéru Beethovenův Houslový koncert.
+1223	1954	Lékaři v Bostonu provedli první úspěšnou transplantaci ledviny od žijícího dárce.
+1223	1986	Letadlo Rutan Voyager jako první obletělo Zemi bez mezipřistání a bez doplnění paliva.
+1223	1989	Ministři Jiří Dienstbier a Hans-Dietrich Genscher přestřihli ostnatý drát na československo-německé hranici.
+1223	2011	V Praze se konal státní pohřeb bývalého prezidenta Václava Havla.
+1224	1726	Byla vydána zakládací listina města Montevideo.
+1224	1796	Ve starorožmitálském kostele poprvé zazněla Česká mše vánoční Jakuba Jana Ryby.
+1224	1906	Reginald Fessenden uskutečnil první rozhlasový přenos lidského hlasu.
+1224	1937	Pražský rozhlas odvysílal poselství Karla Čapka Rabíndranáthu Thákurovi a Františka Křižíka Albertu Einsteinovi.
+1224	1951	Libye vyhlásila nezávislost.
+1224	1968	Posádka Apolla 8 spatřila jako první lidé na vlastní oči odvrácenou stranu Měsíce.
+1225	1066	Vilém Dobyvatel byl korunován anglickým králem a dovršil dobytí Anglie Normany.
+1225	1356	Císař Karel IV. slavnostně vyhlásil závěrečnou část Zlaté buly.
+1225	1914	Britští a němečtí vojáci v zákopech u Yper přerušili boje a společně oslavili Vánoce.
+1225	1930	Premiéru měl český zvukový film Fidlovačka podle hry Josefa Kajetána Tyla.
+1225	1991	Michail Gorbačov odstoupil z funkce prezidenta Sovětského svazu.
+1225	2021	Do vesmíru odstartoval dalekohled Jamese Webba.
+1226	1349	Karel IV. udělil svému bratru Janu Jindřichovi v léno Moravské markrabství.
+1226	1606	Uskutečnilo se první doložené představení Shakespearovy hry Král Lear.
+1226	1825	V Rusku povstali děkabristé proti caru Mikuláši I.
+1226	1898	Marie a Pierre Curieovi oznámili objev nového prvku, později nazvaného radium.
+1226	1906	Premiéru měl australský němý film The Story of the Kelly Gang, první celovečerní film v dějinách.
+1226	1991	Nejvyšší sovět formálně schválil rozpad Sovětského svazu.
+1227	1437	Českým králem byl zvolen Albrecht Rakouský z rodu Habsburků.
+1227	1831	Loď HMS Beagle vyplula na svou druhou expedici. Na palubě byl i Charles Darwin.
+1227	1845	Při porodu byla poprvé použita anestezie éterem.
+1227	1963	Byla vyhlášena chráněná krajinná oblast Šumava.
+1227	1968	Apollo 8 se po šestidenní cestě vrátilo na Zemi z první mise k Měsíci s posádkou.
+1227	1978	Španělský král Juan Carlos ratifikoval novou demokratickou ústavu.
+1228	1612	Galileo Galilei jako první pozoroval Neptun, považoval ho však za hvězdu.
+1228	1623	Patent o takzvané mincovní kaládě znamenal státní bankrot. Peníze ztratily devět desetin své hodnoty.
+1228	1886	Josephine Cochraneová získala patent na první automatickou myčku nádobí.
+1228	1895	Bratři Lumièrové uspořádali první veřejné promítání filmu.
+1228	1918	Constance Markieviczová byla jako první žena zvolena do britského parlamentu.
+1228	1989	Předsedou Federálního shromáždění byl zvolen Alexander Dubček.
+1229	1223	Papež Honorius III. formálně schválil františkánský řád, který založil svatý František z Assisi.
+1229	1845	Texas se stal 28. státem USA.
+1229	1916	Vyšel román Jamese Joyce Portrét umělce v jinošských letech.
+1229	1941	Na území protektorátu byli vysazeni Jozef Gabčík a Jan Kubiš, účastníci operace Anthropoid.
+1229	1981	Vznikla Chráněná krajinná oblast Blaník.
+1229	1989	Československým prezidentem byl zvolen dramatik a disident Václav Havel.
+1230	1877	Ve Vídni měla premiéru Druhá symfonie Johannese Brahmse.
+1230	1916	Karel I. byl korunován uherským králem jako Karel IV.
+1230	1922	Vznikl Svaz sovětských socialistických republik.
+1230	1927	V Tokiu se otevřela první linka metra, nazvaná Ginza.
+1230	1938	V Brně měl světovou premiéru balet Sergeje Prokofjeva Romeo a Julie.
+1230	1977	Kardinál František Tomášek byl jmenován pražským arcibiskupem.
+1231	1600	V Londýně byla založena britská Východoindická společnost.
+1231	1879	Thomas Alva Edison představil svou žárovku.
+1231	1978	O silvestrovské noci klesla teplota v Československu během šesti hodin o dvacet stupňů.
+1231	1991	O půlnoci oficiálně zanikl Sovětský svaz.
+1231	1999	Ruský prezident Boris Jelcin odstoupil a úřadujícím prezidentem jmenoval Vladimira Putina.
+1231	2004	V České republice skončila povinná vojenská služba.

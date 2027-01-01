@@ -1,5 +1,5 @@
 // A curl for the tests: never touches the internet. Answers come from the folder in FAKE_WEB, where a file
-// called forecast, air, places, thingspeak or own holds the answer. No file = no connection.
+// called forecast, details, air, pollen, places, thingspeak, own or warnings holds the answer. No file = no connection.
 // Addresses on this computer go to the real curl.
 import { appendFileSync, copyFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -12,6 +12,7 @@ if (url.startsWith('http://127.0.0.1')) {
 const web = process.env.FAKE_WEB;
 appendFileSync(`${web}/requests`, url + '\n');
 const name = [
+  ['wind_gusts', 'details'], ['birch_pollen', 'pollen'], ['//feeds.meteoalarm', 'warnings'],
   ['//api.open-meteo', 'forecast'], ['//air-quality-api', 'air'], ['//geocoding-api', 'places'],
   ['//api.thingspeak', 'thingspeak'], ['//own.test', 'own'],
 ].find(([part]) => url.includes(part))?.[1];

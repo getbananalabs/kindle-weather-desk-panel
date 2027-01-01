@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { at, forecast, HOUR, rainIn, writeState } from '../tests/lib/sample.mjs';
+import { at, details, forecast, HOUR, rainIn, writeState } from '../tests/lib/sample.mjs';
 import { chrome, dataUrl } from './lib/chrome.mjs';
 import { landscapePng } from './lib/png.mjs';
 import { PANEL, ROOT } from './lib/project.mjs';
@@ -44,11 +44,20 @@ try {
     fs.writeFileSync(screen, landscapePng(fs.readFileSync(image)));
     device(screen, path.join(output, `kindle-${name}.png`));
   }
+  const extra = { 'details.json': details(now), 'pollen.json': { current: { birch_pollen: 42, grass_pollen: 3 } },
+    'warnings.json': [{ kind: 'wind', level: 2, from: now + 7 * HOUR, to: now + 20 * HOUR }] };
+  for (const [name, content] of Object.entries(extra)) fs.writeFileSync(path.join(folder, name), JSON.stringify(content));
+  for (const [name, page, settings] of [['details', 'details', ''], ['history', 'history', ''], ['warning', 'weather', 'WARNINGS=czechia, Praha\n']]) {
+    const image = path.join(folder, 'panel.pgm');
+    fs.writeFileSync(path.join(folder, 'screen'), page);
+    lua(['render', image], `LANGUAGE=en\n${settings}`);
+    fs.writeFileSync(path.join(output, `${name}.png`), landscapePng(fs.readFileSync(image)));
+  }
   lua(['settings', '/dev/null', '1363', '75', RELEASE, '94'], 'LANGUAGE=en\n');
   // The window is saved on its own, so put it over the panel
   const panel = fs.readFileSync(path.join(output, 'english.png')).toString('base64');
   fs.writeFileSync(path.join(folder, 'window.png'), landscapePng(fs.readFileSync(path.join(folder, 'modal.pgm'))));
-  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:116px}</style>
+  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:64px}</style>
     <img src="data:image/png;base64,${panel}"><img src="${dataUrl('image/png', path.join(folder, 'window.png'))}">`,
   [`--screenshot=${path.join(output, 'settings.png')}`, '--window-size=1448,1072']);
   console.log(`Pictures are in ${output}`);

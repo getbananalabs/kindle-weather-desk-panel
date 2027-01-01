@@ -76,11 +76,11 @@
     c.restore();
   }
 
-  function glyphs(name, { size, weight, gray = 0, digits = false }) {
+  function glyphs(name, { size, weight, gray = 0, digits = false, extra = '' }) {
     const width = Math.ceil(size * 1.6), height = Math.ceil(size * 1.7);
     const x = Math.ceil(size * .3), baseline = Math.ceil(size * 1.2);
     index.push(`s ${name} ${size} ${weight}`);
-    for (const char of digits ? DIGITS : LETTERS) {
+    for (const char of digits ? DIGITS : new Set(LETTERS + extra)) {
       clear(width, height);
       c.fillStyle = `rgb(${gray},${gray},${gray})`;
       c.font = `${weight} ${size}px Jost`;

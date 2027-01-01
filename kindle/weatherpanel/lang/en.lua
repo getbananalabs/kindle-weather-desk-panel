@@ -64,6 +64,50 @@ return {
     snowall = "Snow for the next 24 hours",
   },
 
+  warning = { -- an official weather warning
+    kinds = {
+      wind = "Strong wind", snow = "Snow and ice", storm = "Storms", fog = "Dense fog", heat = "Extreme heat",
+      frost = "Severe frost", coast = "High waves", fire = "Wildfires", avalanche = "Avalanches",
+      rain = "Heavy rain", flood = "Flooding", other = "Warning",
+    },
+    levels = { nil, "high risk", "extreme risk" }, -- from yellow to red
+    today = "today",
+    tomorrow = "tomorrow",
+    same_day = "%s %s–%s", -- day, from, to
+    two_days = "%s %s – %s %s",
+    starts = "%s from %s",
+    starts_today = "from %s",
+    until_time = "until %s", -- it has already begun
+    until_day = "until %s %s",
+    more = "%d more",
+  },
+
+  details = {
+    title = "Weather details",
+    subtitle = "Next 36 hours",
+    temperature = "Temperature",
+    rain = "Precipitation: %s",
+    wind = "Wind gusts in %s, black from %d",
+    uv = "UV index today",
+    uv_tomorrow = "UV index tomorrow",
+    uv_levels = { "low", "moderate", "high", "very high", "extreme" },
+    humidity = "Humidity",
+    percent = "%d%%",
+    pressure = "Pressure",
+    trend = { "falling", "steady", "rising" },
+    pollen = "Pollen",
+    no_pollen = "none",
+    pollen_levels = { "low", "medium", "high" },
+    plants = { alder = "alder", birch = "birch", grass = "grass", mugwort = "mugwort", olive = "olive", ragweed = "ragweed" },
+  },
+
+  history = {
+    title = function(date) return date, "in history" end, -- bold part, light part
+    subtitle = "What happened on this day",
+    source = "Based on Wikipedia, CC BY-SA 4.0",
+    file = "en", -- assets/history-en.txt
+  },
+
   settings = {
     title = "Settings",
     light = "Brightness",
@@ -71,6 +115,15 @@ return {
     manual = "Manual",
     every = "Update every",
     times = { "30 min", "1 hour", "3 hours" }, -- 30, 60 and 180 minutes
+    screens = "Screens",
+    choose = "Choose what to show",
+    names = { weather = "Weather", details = "Weather details", history = "This day in history" },
+    warnings = "Weather warnings",
+    in_config = "Area in config.txt",
+    on = "On",
+    off = "Off",
+    back = "Back to settings",
+    swipe = "Swipe sideways to go to another screen",
     language = "Language",
     refresh = "Refresh now",
     exit = "Exit panel",
@@ -79,5 +132,6 @@ return {
 
   -- Messages in the middle of the screen: { heading, text }
   nodata = { "Weather could not be loaded", "Check the Wi-Fi connection. The panel will try again soon." },
+  nodetails = { "No weather details yet", "Tap the screen to download them." },
   noplace = { "Location not found", "Check the location in config.txt." },
 }

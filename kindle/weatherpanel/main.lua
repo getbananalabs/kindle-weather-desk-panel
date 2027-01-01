@@ -3,6 +3,7 @@ local USAGE = [[
 Usage: lua main.lua fetch                          download new data
        lua main.lua render <image> [battery]       draw the panel into a PGM image
        lua main.lua settings <touch device> <x> <y> <version> [battery]
+       lua main.lua turn next|previous             go to another screen, exit code 1 = there is only one
        lua main.lua get <SETTING>                  print one setting]]
 
 local dir = arg[0]:match("^(.*)/") or "."
@@ -18,7 +19,7 @@ local config = require("config").load(
 local commands = {}
 
 function commands.fetch()
-  if not require("weather").fetch(config.conf, state, now, print) then os.exit(1) end
+  if not require("weather").fetch(config, state, now, print, dir .. "/assets") then os.exit(1) end
 end
 
 function commands.render(image, battery)
@@ -26,6 +27,7 @@ function commands.render(image, battery)
   canvas.load(dir .. "/assets")
   local problem = require("screen").render(canvas, {
     config = config, state = state, now = now, image = image, battery = tonumber(battery or ""),
+    assets = dir .. "/assets",
   })
   if problem then
     io.stderr:write(problem, "\n")
@@ -39,6 +41,10 @@ function commands.settings(device, x, y, version, battery)
     device = device, x = tonumber(x), y = tonumber(y),
     version = version, battery = tonumber(battery or ""),
   })
+end
+
+function commands.turn(direction)
+  if not config.turn(state, direction == "previous" and -1 or 1) then os.exit(1) end
 end
 
 function commands.get(key)

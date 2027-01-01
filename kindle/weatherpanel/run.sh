@@ -236,10 +236,18 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
           NEXT=$(by_midnight $((STARTED + REFRESH * 60)))
           end=$NEXT
         fi
+      elif [ "$target" = next ] || [ "$target" = previous ]; then
+        if panel turn "$target"; then
+          show_icon busy
+          BATTERY=$(powerd_get battLevel)
+          draw_panel
+          [ "$end" -lt $(($(now) + 20)) ] && end=$(($(now) + 20)) # time to turn another one before the Kindle sleeps
+        fi
       else
         ACTION=refresh
       fi
     fi
+    [ "$ACTION" = tap ] && continue # somebody touched the screen while it was being drawn
     [ -n "$ACTION" ] && return
     left=$((end - $(now)))
     [ $left -le 0 ] && return

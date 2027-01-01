@@ -100,11 +100,16 @@ class Kindle {
     event.writeInt32LE(value, 12);
     return event;
   }
-  // x and y in landscape. inWindow: the settings window is open and reads the touches
-  touch([x, y], { hold = 0, inWindow = false } = {}) {
-    const [px, py] = this.rotate === 'left' ? [y, 1447 - x] : [1071 - y, x];
+  // x and y in landscape, to = where the finger goes. inWindow: the settings window is open and reads the touches
+  touch([x, y], { hold = 0, inWindow = false, to } = {}) {
+    const portrait = ([x, y]) => this.rotate === 'left' ? [y, 1447 - x] : [1071 - y, x];
+    const [px, py] = portrait([x, y]);
     this.time += 5;
-    const down = [this.event(3, 57, 1), this.event(3, 53, px), this.event(3, 54, py)];
+    const down = [this.event(3, 57, 1), this.event(3, 53, px), this.event(3, 54, py), this.event(0, 0, 0)];
+    if (to) {
+      const [qx, qy] = portrait(to);
+      down.push(this.event(3, 53, qx), this.event(3, 54, qy), this.event(0, 0, 0));
+    }
     this.time += hold;
     const bytes = Buffer.concat([...down, this.event(3, 57, -1)]);
     fs.writeSync(this.pipes.event1, bytes);
@@ -169,11 +174,11 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       assert.equal(kindle.drawn(), 1, 'the edge of the screen must not refresh the panel');
 
       await kindle.openSettings();
-      await kindle.press([1100, 430]); // +
+      await kindle.press([1100, 380]); // +
       assert.equal(kindle.brightness(), '20');
-      await kindle.press([1050, 560]); // every 3 hours
-      await kindle.press([700, 660]); // Čeština
-      kindle.touch([1100, 190], { inWindow: true }); // close
+      await kindle.press([1050, 508]); // every 3 hours
+      await kindle.press([700, 710]); // Čeština
+      kindle.touch([1100, 140], { inWindow: true }); // close
       await until('the settings to be saved', () => kindle.settings().includes('LANGUAGE=cs'));
       assert.equal(kindle.settings(), 'BRIGHTNESS=20\nLANGUAGE=cs\nREFRESH_MINUTES=180\n');
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
@@ -183,9 +188,49 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       await until('a refresh', () => kindle.drawn() === 2);
       await sleep(300);
       await kindle.openSettings();
-      kindle.touch([900, 820], { inWindow: true }); // exit
+      kindle.touch([900, 860], { inWindow: true }); // exit
       await until('the end', () => !kindle.running());
       assert.match(kindle.calls(), /start lab126_gui\n$/);
+      assert.doesNotMatch(kindle.log(), /failed/);
+    });
+  }
+
+  for (const ROTATE of ['right', 'left']) {
+    test(`a finger that moves sideways turns the screens, turned to the ${ROTATE}`, async t => {
+      const kindle = new Kindle(t, { ROTATE, SCREENS: 'weather, history' });
+      const current = () => read(path.join(kindle.run, 'state/screen'));
+      const swipe = async (from, to, expected) => {
+        const before = kindle.shown().length;
+        kindle.touch(from, { to });
+        await until(`the screen ${expected}`, () => current() === expected && kindle.shown().slice(before).some(line => line.includes('/panel.pgm')));
+        await sleep(200);
+      };
+      await kindle.start();
+      await swipe([1000, 500], [500, 540], 'history');
+      await swipe([1000, 500], [500, 460], 'weather');
+      await swipe([500, 500], [1000, 500], 'history');
+      const before = kindle.shown().length; // the second one comes while the first is being drawn
+      kindle.touch([1000, 500], { to: [500, 500] });
+      await until('the first turn', () => kindle.shown().length > before);
+      kindle.touch([1000, 500], { to: [500, 500] });
+      await until('both turns', () => kindle.log().split('tap next').length === 5 && current() === 'history');
+      await sleep(500);
+      assert.equal(kindle.drawn(), 1, 'nothing is downloaded');
+
+      await kindle.openSettings();
+      await kindle.press([844, 610]); // choose the screens
+      await kindle.press([1072, 484]); // history off
+      await kindle.press([1072, 276]); // weather off is refused, it is the last one
+      kindle.touch([1100, 140], { inWindow: true });
+      await until('the choice to be saved', () => kindle.settings().includes('SCREENS='));
+      assert.match(kindle.settings(), /^SCREENS=weather$/m);
+      await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
+      await sleep(500);
+      const shown = kindle.shown().length;
+      kindle.touch([1000, 500], { to: [500, 500] });
+      await until('the log', () => kindle.log().split('tap next').length === 6);
+      await sleep(500);
+      assert.equal(kindle.shown().length, shown, 'there is nowhere to go');
       assert.doesNotMatch(kindle.log(), /failed/);
     });
   }
@@ -235,14 +280,14 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     await kindle.start({ PANEL_LONGEST_NAP: '1' });
     await until('the same light after a restart', () => level() === '13');
     await kindle.openSettings();
-    await kindle.press([1100, 430]); // +
+    await kindle.press([1100, 380]); // +
     assert.equal(kindle.brightness(), 'auto+6');
-    await kindle.press([1050, 325]); // manual
+    await kindle.press([1050, 276]); // manual
     assert.equal(kindle.brightness(), '15');
     fs.rmSync(path.join(kindle.root, 'lux'));
-    await kindle.press([800, 325]); // automatic, on a Kindle without the light sensor
+    await kindle.press([800, 276]); // automatic, on a Kindle without the light sensor
     assert.equal(kindle.brightness(), 'auto');
-    await kindle.press([1100, 430]);
+    await kindle.press([1100, 380]);
     assert.match(kindle.brightness(), /^\d+$/);
   });
 

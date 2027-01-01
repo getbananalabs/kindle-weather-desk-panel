@@ -102,4 +102,4 @@ For all the weather, these are needed too:
 | `hourly` | List of `datetime`, `condition`, `temperature`, `precipitation` and `precipitation_probability`, for at least the next 25 hours |
 | `daily` | List of `datetime`, `condition`, `temperature` and `templow`, at least until tomorrow |
 
-Sunrise and sunset are calculated on the Kindle. The town from `config.txt` is still looked up at Open-Meteo once; fill in `LATITUDE` and `LONGITUDE` if you do not want that. Without `eaqi`, the air quality comes from Open-Meteo as well.
+Sunrise and sunset are calculated on the Kindle. The town from `config.txt` is still looked up at Open-Meteo once; fill in `LATITUDE` and `LONGITUDE` if you do not want that. Without `eaqi`, the air quality comes from Open-Meteo as well. So does the screen **Weather details**, which is off with Home Assistant until you turn it on in the settings.

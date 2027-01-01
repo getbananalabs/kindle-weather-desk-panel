@@ -13,5 +13,5 @@ canvas.load(dir .. "/assets")
 local state = os.getenv("PANEL_STATE")
 require("screen").render(canvas, {
   config = require("config").load(os.getenv("PANEL_CONFIG"), os.getenv("PANEL_SETTINGS")),
-  state = state, now = tonumber(os.getenv("PANEL_NOW")), image = image, battery = battery,
+  state = state, now = tonumber(os.getenv("PANEL_NOW")), image = image, battery = battery, assets = dir .. "/assets",
 })

@@ -1,13 +1,19 @@
 -- Lays out the weather screen. All positions are pixels in landscape, 1448 x 1072.
 local files, json, astro, shapes = require("files"), require("json"), require("astro"), require("shapes")
-local homeassistant = require("homeassistant")
+local homeassistant, format, warnings = require("homeassistant"), require("format"), require("warnings")
+local local_stamp, hour_of, minutes_of = format.local_stamp, format.hour_of, format.minutes_of
+local clock, clock_at, degrees, exact_degrees = format.clock, format.clock_at, format.degrees, format.exact_degrees
 local M = {}
+
+-- The other screens. Each is a file with draw(p), which returns the line for the bottom of the screen
+local PAGES = { details = "details", history = "history" }
 
 local LEFT, RIGHT = 60, 1388
 local ICON_X, ICON_Y = RIGHT - 50, 49 -- the gear, or its dark versions right after a tap
 local DAY = 86400
 local LOW_BATTERY = 20
 local WET = .1 -- mm an hour that count as rain
+local BOX_Y, BOX_HEIGHT, BOX_END = 972, 70, 918 -- the black box of a warning, left of the footer
 
 -- Texts and icons for WMO weather codes: { highest code, text, icon }
 local SKY = {
@@ -28,42 +34,6 @@ local function weather_icon(p, code, is_day, size, x, y)
   local _, name = sky(code)
   if not is_day then name = AT_NIGHT[name] or name end
   p.canvas.image(name .. size, x, y)
-end
-
--- Times. The forecast uses local times such as 2027-01-31T08:00.
-
-local function local_stamp(p, time) return os.date("!%Y-%m-%dT%H:%M", time + p.offset) end
-local function hour_of(stamp) return tonumber(stamp:sub(12, 13)) end
-local function minutes_of(stamp) return hour_of(stamp) * 60 + tonumber(stamp:sub(15, 16)) end
-
--- form: nil = 3:05 PM, "hour" = 3 PM, "bare" = 3:05. The 24-hour clock is always 15:05
-local function clock(p, stamp, form)
-  local hour, minute = hour_of(stamp), tonumber(stamp:sub(15, 16))
-  if p.conf.CLOCK ~= "12" then return string.format("%d:%02d", hour, minute) end
-  local half = hour < 12 and "AM" or "PM"
-  hour = (hour + 11) % 12 + 1
-  if form == "hour" then return string.format("%d %s", hour, half) end
-  if form == "bare" then return string.format("%d:%02d", hour, minute) end
-  return string.format("%d:%02d %s", hour, minute, half)
-end
-local function clock_at(p, time) return time and clock(p, local_stamp(p, time)) or "–" end
-
--- Temperatures
-
-local function in_units(p, celsius)
-  return p.conf.UNITS == "imperial" and celsius * 9 / 5 + 32 or celsius
-end
-local function degrees(p, celsius)
-  local n = math.floor(in_units(p, celsius) + .5)
-  return (n < 0 and "−" or "") .. string.format("%d°", math.abs(n))
-end
--- To a tenth of a degree, without a needless zero
-local function exact_degrees(p, celsius)
-  local value = in_units(p, celsius)
-  local tenths = math.floor(math.abs(value) * 10 + .5)
-  local text = string.format("%d", math.floor(tenths / 10))
-  if tenths % 10 ~= 0 then text = text .. p.texts.point .. string.format("%d", tenths % 10) end
-  return (value < 0 and tenths > 0 and "−" or "") .. text .. "°"
 end
 
 -- Highest or lowest (better = math.max or math.min) temperature in some hours of a day
@@ -117,7 +87,7 @@ end
 local function draw_header(p)
   local canvas, texts = p.canvas, p.texts
   local width = canvas.text("title", LEFT, 87, texts.days[p.weekday])
-  canvas.text("titlel", LEFT + width + 14, 87, texts.date(tonumber(p.stamp:sub(9, 10)), tonumber(p.stamp:sub(6, 7))))
+  canvas.text("titlel", LEFT + width + 14, 87, format.date(p, p.stamp))
   if texts.names then -- name days, in languages that have them
     local function name(time)
       local date = os.date("!*t", time + p.offset)
@@ -126,16 +96,11 @@ local function draw_header(p)
     canvas.text("label", LEFT, 127, texts.nameday:format(name(p.now), name(p.now + DAY)))
   end
 
-  -- The date changes at midnight, so run.sh draws the panel again then
-  local midnight = p.now - (p.now + p.offset) % DAY + DAY
-  files.write(p.state .. "/midnight", string.format("%d", midnight + 10))
-  files.write(p.state .. "/offset", string.format("%d", p.offset))
-
   local refresh, status = p.refresh * 60, nil
   if p.now - p.fetched > refresh * 1.5 + 600 then
     status = texts.stale:format(clock_at(p, p.fetched))
   else
-    local next_update = math.min(p.fetched + refresh, math.max(midnight, p.fetched))
+    local next_update = math.min(p.fetched + refresh, math.max(p.midnight, p.fetched))
     status = texts.updated:format(clock_at(p, p.fetched), clock_at(p, next_update))
   end
   canvas.text("label", ICON_X - 16, 87, status, "right")
@@ -272,10 +237,68 @@ local function precipitation(p)
   return texts.dry
 end
 
-local function draw_bottom_line(p)
-  local line = precipitation(p)
-  if p.battery and p.battery <= LOW_BATTERY then line = line .. ". " .. p.texts.battery:format(p.battery) end
-  p.canvas.text("label", LEFT, 1042, line)
+-- The official warning in a black box, in the longest wording that fits. False when there is none.
+local function draw_warning(p, low_battery)
+  local warning, count = warnings.current(p.conf, p.state, p.now)
+  if not warning then return false end
+  local canvas, texts = p.canvas, p.texts.warning
+  local function day(time)
+    local stamp = local_stamp(p, time)
+    if stamp:sub(1, 10) == p.stamp:sub(1, 10) then return texts.today end
+    if stamp:sub(1, 10) == local_stamp(p, p.now + DAY):sub(1, 10) then return texts.tomorrow end
+    return format.date(p, stamp)
+  end
+  local function hour(time) -- mostly a full hour, which is shorter with AM and PM
+    return clock(p, local_stamp(p, time), time % 3600 == 0 and "hour" or nil)
+  end
+  -- Services end a warning at 12:59:59
+  local from, to = warning.from, math.floor((warning.to + 59) / 60) * 60
+  local ending = day(to) == texts.today and texts.until_time:format(hour(to)) or texts.until_day:format(day(to), hour(to))
+  local time, short = ending, ending
+  if from > p.now then
+    short = day(from) == texts.today and texts.starts_today:format(hour(from)) or texts.starts:format(day(from), hour(from))
+    time = day(from) == day(to) and texts.same_day:format(day(from), hour(from), hour(to))
+      or texts.two_days:format(day(from), hour(from), day(to), hour(to))
+  end
+  local level = texts.levels[warning.level]
+  local more = count > 1 and texts.more:format(count - 1) or nil
+  local function tail(...)
+    local parts = {}
+    for i = 1, select("#", ...) do parts[#parts + 1] = select(i, ...) end
+    return table.concat(parts, ", ")
+  end
+  local name = texts.kinds[warning.kind] or texts.kinds.other
+  local space = (p.conf.FOOTER == "off" and RIGHT or BOX_END) - LEFT - 84 - 26
+  local rest, style
+  for _, candidate in ipairs({ -- the level and the start are never left out
+    { "body", tail(time, level, more, low_battery) }, { "label", tail(time, level, more, low_battery) },
+    { "label", tail(time, level, low_battery) }, { "label", tail(short, level, low_battery) },
+    { "label", tail(time, level) }, { "label", tail(short, level) },
+  }) do
+    style, rest = candidate[1], candidate[2]
+    if canvas.width("value2", name) + 14 + canvas.width(style, rest) <= space then break end
+  end
+  canvas.image("warning", LEFT + 20, BOX_Y + 11)
+  local x = LEFT + 84 + canvas.text("value2", LEFT + 84, BOX_Y + 50, name) + 14
+  local width = x + canvas.text(style, x, BOX_Y + 50, rest) + 26 - LEFT
+  canvas.invert(LEFT, BOX_Y, math.ceil(width), BOX_HEIGHT, 16)
+  return true
+end
+
+local function draw_bottom_line(p, line)
+  local low = p.battery and p.battery <= LOW_BATTERY and p.texts.battery:format(p.battery) or nil
+  if draw_warning(p, low) then return end
+  if low then line = line and line .. ". " .. low or low end
+  if line then p.canvas.text("label", LEFT, 1042, line) end
+end
+
+-- A row of dots says which of the screens this is
+local function draw_dots(p)
+  local count = #p.screens
+  if count < 2 then return end
+  for i = 1, count do
+    p.canvas.image(i == p.position and "dot1" or "dot0", 724 - (count * 26 - 12) / 2 + (i - 1) * 26, 1053)
+  end
 end
 
 -- Finds today and the next full hour in the forecast. False when it is missing or too old.
@@ -301,28 +324,53 @@ local function locate(p)
   return p.next_hour and p.today and p.hourly.time[p.next_hour + 15] and p.daily.time[p.today + 1] and true or false
 end
 
--- options: config, state (folder), now (Unix time), image (where to save), battery (percent or nil)
+-- Everything that does not need a forecast: the offset of the local time and the midnight when the date changes.
+-- run.sh draws the panel again then, or when a warning ends
+local function set_time(p)
+  p.offset = p.offset or tonumber(files.read(p.state .. "/offset") or "")
+  if not p.offset then return false end
+  p.stamp = local_stamp(p, p.now)
+  p.midnight = p.now - (p.now + p.offset) % DAY + DAY
+  local warning = warnings.current(p.conf, p.state, p.now)
+  files.write(p.state .. "/midnight", string.format("%d", math.min(p.midnight, warning and warning.to or p.midnight) + 10))
+  files.write(p.state .. "/offset", string.format("%d", p.offset))
+  return true
+end
+
+local function draw_weather(p)
+  draw_header(p)
+  draw_now(p)
+  draw_hours(p)
+  draw_air(p)
+  draw_sun(p)
+  draw_moon(p)
+  draw_days(p)
+  return precipitation(p)
+end
+
+-- options: config, state (folder), now (Unix time), image (where to save), battery (percent or nil), assets (folder)
 -- Returns nil, or what went wrong when it could only draw a message
 function M.render(canvas, options)
   local config = options.config
   local p = {
     canvas = canvas, conf = config.conf, texts = config.texts(), refresh = config.refresh_minutes(),
     flip = config.conf.ROTATE == "left", state = options.state, now = options.now, battery = options.battery,
+    assets = options.assets, screens = config.screens(),
   }
+  p.screen, p.position = config.current_screen(options.state)
   local function frame()
     draw_footer(p)
     draw_settings_icon(p)
+    draw_dots(p)
   end
-  local function weather()
-    if not locate(p) then return draw_message(p, p.texts.nodata) end
-    draw_header(p)
-    draw_now(p)
-    draw_hours(p)
-    draw_air(p)
-    draw_sun(p)
-    draw_moon(p)
-    draw_days(p)
-    draw_bottom_line(p)
+  local function page()
+    local usable = locate(p)
+    local time_known = set_time(p)
+    if not time_known or not usable and p.screen ~= "history" then return draw_message(p, p.texts.nodata) end
+    local draw = PAGES[p.screen] and require(PAGES[p.screen]).draw or draw_weather
+    local line, message = draw(p)
+    if message then return draw_message(p, message) end
+    draw_bottom_line(p, line)
   end
 
   frame()
@@ -330,7 +378,7 @@ function M.render(canvas, options)
   if files.read(p.state .. "/noplace") then
     draw_message(p, p.texts.noplace)
   else
-    ok, problem = pcall(weather)
+    ok, problem = pcall(page)
     if not ok then -- something is missing in the forecast
       canvas.erase()
       frame()

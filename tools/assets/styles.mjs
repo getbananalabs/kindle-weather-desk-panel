@@ -6,7 +6,7 @@ export const STYLES = {
   title: { size: 48, weight: 700 },
   titlel: { size: 48, weight: 500 },
   cond: { size: 52, weight: 700 },
-  body: { size: 38, weight: 500 },
+  body: { size: 38, weight: 500, extra: '„“”ãäöüÄÖÜßôľĺŕłńśćążęàâçèêëîïñòõøåæœÉÀÈØÅŁŚ×½' }, // extra: letters of names in history
   label: { size: 32, weight: 500, gray: 68 },
   hour: { size: 36, weight: 700 },
   num: { size: 44, weight: 500, digits: true },

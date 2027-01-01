@@ -83,3 +83,21 @@ export function writeState(folder, { now, weather = forecast(now), extra = { lat
   fs.writeFileSync(path.join(folder, 'extra.json'), JSON.stringify(extra));
   fs.writeFileSync(path.join(folder, 'fetched'), String(fetched));
 }
+
+// The answer for the screen with details: rain 3.5 mm, gusts of 72 km/h in the afternoon, falling pressure
+export function details(now, { offset = 2 * HOUR, low = 8, swing = 11 } = {}) {
+  const midnight = now - (now + offset) % DAY;
+  const hourly = { time: [], temperature_2m: [], precipitation: [], wind_gusts_10m: [], uv_index: [], relative_humidity_2m: [], pressure_msl: [] };
+  const first = Math.floor((now - midnight) / HOUR);
+  for (let hour = 0; hour < 4 * 24; hour++) {
+    const ahead = hour - first;
+    hourly.time.push(new Date((midnight + hour * HOUR + offset) * 1000).toISOString().slice(0, 16));
+    hourly.temperature_2m.push(+(low + swing * (1 + Math.cos((hour % 24 - 15) / 12 * Math.PI)) / 2).toFixed(1));
+    hourly.precipitation.push({ 4: .5, 5: 3 }[ahead] ?? 0);
+    hourly.wind_gusts_10m.push(ahead === 6 ? 72 : 20);
+    hourly.uv_index.push(hour % 24 === 13 ? 5.2 : 0);
+    hourly.relative_humidity_2m.push(60);
+    hourly.pressure_msl.push(1010 - ahead);
+  }
+  return { hourly };
+}

@@ -39,8 +39,12 @@ for f in "$PACKAGE"/*.sh; do sh -n "$f" || fail "${f##*/}"; done
 for f in "$PACKAGE"/*.lua; do lua -e "assert(loadfile('$f'))" 2>/dev/null || fail "${f##*/}"; done
 cp "$RUN"/state/* "$NEW/state/" 2>/dev/null
 [ -f "$PACKAGE/config.txt" ] || cp "$SRC/config.txt" "$PACKAGE/" # a package may also bring new settings
-PANEL_STATE=$NEW/state PANEL_CONFIG=$PACKAGE/config.txt PANEL_SETTINGS=$NEW/state/settings.txt \
-  lua "$PACKAGE/main.lua" render "$NEW/test.pgm" >/dev/null 2>&1 && [ -s "$NEW/test.pgm" ] || fail test
+for screen in weather details history; do
+  echo $screen > "$NEW/state/screen"
+  rm -f "$NEW/test.pgm"
+  PANEL_STATE=$NEW/state PANEL_CONFIG=$PACKAGE/config.txt PANEL_SETTINGS=$NEW/state/settings.txt \
+    lua "$PACKAGE/main.lua" render "$NEW/test.pgm" >/dev/null 2>&1 && [ -s "$NEW/test.pgm" ] || fail test
+done
 
 # Swap the folders
 rm -rf "$SRC.old" "$SRC.new"
