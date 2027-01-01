@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { main, temporary, texts } from './lib/panel.mjs';
-import { at, DAY, forecast, HOUR, rainIn, writeState } from './lib/sample.mjs';
+import { at, DAY, forecast, homeAssistant, HOUR, rainIn, writeState } from './lib/sample.mjs';
 
 const SUMMER = 2 * HOUR;
 const MORNING = at('2027-05-14T10:12', SUMMER);
@@ -84,6 +84,70 @@ test('warns about a low battery, and only then', t => {
 
 test('says when the data is old', t => {
   assert.ok(screen(t, { fetched: MORNING - 3 * HOUR }).says('Offline, last updated 7:12'));
+});
+
+test('draws weather from Home Assistant the same way', t => {
+  const show = changes => screen(t, {
+    weather: homeAssistant(MORNING, changes), extra: { lat: 50.08, lon: 14.44, air: 2, temperature: 16.4, feels: 15.2 },
+  });
+  const { all, says } = show();
+  assertFits(all);
+  for (const text of ['Friday', '16.4°', 'Partly cloudy', 'Feels like 15°', 'Today 19°, tonight 10°', '5:18–20:39', '11:00', 'Thursday',
+    'No rain in the next 24 hours']) assert.ok(says(text), text);
+  const fromOpenMeteo = screen(t).all.filter(item => item.y === 906).map(item => item.text);
+  const days = all.filter(item => item.y === 906).map(item => item.text);
+  assert.equal(days.length, 12, 'six days with day and night, though there are hours for two days only');
+  assert.deepEqual(days.slice(0, 2), fromOpenMeteo.slice(0, 2));
+  assert.deepEqual(days.slice(2, 4), ['17°', '8°'], 'the night before a day with a low of 8');
+});
+
+test('rain from Home Assistant starts at the time of the hour', t => {
+  const weather = homeAssistant(MORNING);
+  weather.hourly[3].precipitation = 1; // 13:00
+  assert.equal(screen(t, { weather }).last, 'Rain expected around 13:00');
+  Object.assign(weather.hourly[3], { condition: 'snowy' });
+  assert.equal(screen(t, { weather }).last, 'Snow expected around 13:00');
+  assert.equal(screen(t, { weather: homeAssistant(MORNING, { condition: 'rainy' }) }).last, 'Rain should stop soon');
+});
+
+test('variants of the forecast from Home Assistant', t => {
+  const extra = { lat: 50.08, lon: 14.44, air: 2, temperature: 16.4 };
+  const days = weather => screen(t, { weather, extra }).all.filter(item => item.y === 906).map(item => item.text);
+  const usual = days(homeAssistant(MORNING));
+
+  const dates = homeAssistant(MORNING);
+  for (const entry of dates.daily) entry.datetime = entry.datetime.slice(0, 10);
+  assert.deepEqual(days(dates), usual, 'dates without a time');
+  for (const hours of [-12, -14, -6]) { // local midnight, an hour off after a clock change, midnight UTC in America
+    const shifted = homeAssistant(MORNING);
+    for (const entry of shifted.daily) entry.datetime = new Date(Date.parse(entry.datetime) + hours * HOUR * 1000).toISOString();
+    assert.deepEqual(days(shifted), usual, `${hours} hours from noon`);
+  }
+
+  const raining = homeAssistant(MORNING, { condition: 'rainy' });
+  raining.hourly.shift(); // begins at the next hour
+  for (const entry of raining.hourly) Object.assign(entry, { condition: 'rainy', precipitation: null });
+  raining.hourly.push({ ...raining.hourly.at(-1), datetime: new Date((MORNING + 49 * HOUR) * 1000).toISOString() });
+  assert.equal(screen(t, { weather: raining, extra }).last, 'Rain for the next 24 hours');
+
+  const offline = screen(t, { now: MORNING + 30 * HOUR, fetched: MORNING, weather: homeAssistant(MORNING), extra });
+  assert.ok(offline.says('Saturday'), 'saved data lasts while the Wi-Fi is off');
+
+  const arctic = screen(t, { weather: homeAssistant(MORNING), extra: { ...extra, lat: 78.2, lon: 15.6 } });
+  assertFits(arctic.all);
+});
+
+test('Home Assistant without a feels-like temperature or in Fahrenheit', t => {
+  const bare = homeAssistant(MORNING, { feels_like: null });
+  const { all } = screen(t, { weather: bare });
+  assertFits(all);
+  assert.ok(!all.some(item => item.text.startsWith('Feels')));
+  const imperial = homeAssistant(MORNING, { temperature_unit: '°F', temperature: 61.5, feels_like: 59 });
+  for (const entry of [...imperial.hourly, ...imperial.daily]) {
+    entry.temperature = entry.temperature * 9 / 5 + 32;
+    if (entry.templow !== undefined) entry.templow = entry.templow * 9 / 5 + 32;
+  }
+  assert.ok(screen(t, { weather: imperial }).says('Today 19°, tonight 10°'));
 });
 
 test('explains missing data and an unknown place', t => {

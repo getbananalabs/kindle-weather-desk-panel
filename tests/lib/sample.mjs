@@ -47,6 +47,26 @@ export function forecast(now, { offset = 2 * HOUR, sun = ['05:13', '20:41'], cha
   return result;
 }
 
+// The same weather as the file from Home Assistant in docs/home-assistant.md. hours = how many the forecast has
+export function homeAssistant(now, { hours = 48, offset = 2 * HOUR, ...changes } = {}) {
+  const { hourly, daily } = forecast(now, { offset });
+  const conditions = { 0: 'sunny', 1: 'sunny', 2: 'partlycloudy', 3: 'cloudy', 61: 'rainy', 80: 'pouring', 95: 'lightning-rainy' };
+  const utc = local => new Date((at(local, offset)) * 1000).toISOString().replace('.000Z', '+00:00');
+  const first = hourly.time.findIndex(time => at(time, offset) > now) - 1;
+  return {
+    time: now, utc_offset: offset, temperature_unit: '°C', precipitation_unit: 'mm',
+    condition: 'partlycloudy', temperature: 16.4, feels_like: 15.2,
+    hourly: hourly.time.slice(first, first + hours).map((time, i) => ({
+      datetime: utc(time), condition: conditions[hourly.weather_code[first + i]],
+      temperature: hourly.temperature_2m[first + i], precipitation: 0, precipitation_probability: null,
+    })),
+    daily: daily.time.map((day, i) => ({
+      datetime: utc(`${day}T12:00`), condition: conditions[daily.weather_code[i]], temperature: DAYS[i][2], templow: DAYS[i][1],
+    })),
+    ...changes,
+  };
+}
+
 // Rain (mm an hour) in the given hours, counted from the next full hour
 export const rainIn = (hours, { chance = 80, snow = false } = {}) => (weather, next) => {
   for (const hour of hours) {

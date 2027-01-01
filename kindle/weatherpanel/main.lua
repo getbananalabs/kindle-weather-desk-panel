@@ -18,7 +18,7 @@ local config = require("config").load(
 local commands = {}
 
 function commands.fetch()
-  if not require("weather").fetch(config.conf, state, now) then os.exit(1) end
+  if not require("weather").fetch(config.conf, state, now, print) then os.exit(1) end
 end
 
 function commands.render(image, battery)
@@ -42,7 +42,13 @@ function commands.settings(device, x, y, version, battery)
 end
 
 function commands.get(key)
-  if key == "REFRESH_MINUTES" then print(config.refresh_minutes()) else print(config.conf[key] or "") end
+  local value = config.conf[key] or ""
+  if key == "REFRESH_MINUTES" then value = config.refresh_minutes() end
+  if key == "LIGHT_OFF_HOURS" then
+    local from, to = config.light_off_minutes()
+    value = from and string.format("%d %d", from, to) or ""
+  end
+  print(value)
 end
 
 local command = commands[arg[1]]

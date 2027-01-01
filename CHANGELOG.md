@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- All the weather can come from Home Assistant. Set `WEATHER_SOURCE=home-assistant` and see [docs/home-assistant.md](docs/home-assistant.md)
+- Automatic brightness now follows the light in the room. Before, it hardly moved
+- It also remembers your taste. Make the light brighter or dimmer once and it keeps the difference as the room changes. Tap **Automatic** in the settings to go back to the default, or **Manual** for a fixed level. A brightness chosen in version 1.0.0 stays fixed, so tap **Automatic** first
+- The front light can go off at night. Set for example `LIGHT_OFF_HOURS=23:00-06:00`; a touch lights the screen for a minute
+- `log.txt` notes each change of the automatic brightness, the light it measured and why Home Assistant was not used
+
+To update, copy the files from the new folder `weatherpanel` into the old one and keep your `config.txt`, `settings.txt` and `update.pem`, or run `npm run send`. Do not let the Finder replace the whole folder, because that deletes them. Version 1.1.0 was only a test and was not published.
+
 ## 1.0.0
 
 - First public version: weather, air quality, sun and moon on a Kindle Voyage

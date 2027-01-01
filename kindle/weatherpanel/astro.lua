@@ -1,4 +1,4 @@
--- Moon phase, moonrise and moonset. Simplified formulas, accurate to a few minutes.
+-- Sunrise, sunset, moon phase, moonrise and moonset. Simplified formulas, accurate to a few minutes.
 local sin, cos, tan, asin, atan, pi = math.sin, math.cos, math.tan, math.asin, math.atan2 or math.atan, math.pi
 local rad = pi / 180
 local e = rad * 23.4397
@@ -37,6 +37,20 @@ function M.moontimes(t, lat, lon)
     if rise and set then break end
   end
   return rise, set
+end
+-- Sunrise and sunset of the day whose noon is t. In polar day or night both are at the ends of the day or at noon.
+function M.suntimes(t, lat, lon)
+  local west, phi = -lon / 360, rad * lat
+  local n = math.floor(days(t) - west + .5)
+  local transit = west + n
+  local m = rad * (357.5291 + .98560028 * transit)
+  local l = m + rad * (1.9148 * sin(m) + .02 * sin(2 * m) + .0003 * sin(3 * m)) + rad * 102.9372 + pi
+  local dec = asin(sin(e) * sin(l))
+  local noon = transit + .0053 * sin(m) - .0069 * sin(2 * l)
+  local h = (sin(-.833 * rad) - sin(phi) * sin(dec)) / (cos(phi) * cos(dec))
+  local half = math.acos(math.max(-1, math.min(1, h))) / (2 * pi)
+  local function unix(day) return math.floor((day + 10957.5) * 86400 + .5) end
+  return unix(noon - half), unix(noon + half)
 end
 -- Index 1 to 8 into the list of phase names
 function M.name(p)

@@ -41,8 +41,12 @@ class Kindle {
       places: { results: [{ latitude: 50.08, longitude: 14.44, country_code: 'CZ' }] },
     });
     const bin = path.join(this.root, 'bin');
-    program(bin, 'lipc-get-prop', 'case "$2" in cmState) echo CONNECTED;; battLevel) echo 87;; flIntensity) echo 7;; *) echo 0;; esac');
-    for (const name of ['lipc-set-prop', 'start', 'stop']) program(bin, name, `echo "${name} $*" >> '${this.root}/calls'`);
+    program(bin, 'lipc-get-prop', `case "$2" in cmState) echo CONNECTED;; battLevel) echo 87;; flIntensity) cat '${this.root}/level';; alsLux) cat '${this.root}/lux';; *) echo 0;; esac`);
+    fs.writeFileSync(path.join(this.root, 'level'), '7');
+    fs.writeFileSync(path.join(this.root, 'lux'), '13');
+    program(bin, 'lipc-set-prop', `echo "lipc-set-prop $*" >> '${this.root}/calls'
+[ "$2" != flIntensity ] || echo "$3" > '${this.root}/level'`);
+    for (const name of ['start', 'stop']) program(bin, name, `echo "${name} $*" >> '${this.root}/calls'`);
     program(bin, 'lipc-probe', 'exit 0');
     program(path.join(this.root, 'fbink'), 'fbink', `echo "$*" >> '${this.root}/shown'`);
     fs.symlinkSync(SHELL, path.join(bin, 'sh'));
@@ -196,9 +200,82 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     await until('the end', () => !kindle.running());
   });
 
+  test('automatic brightness follows the light in the room', async t => {
+    const kindle = new Kindle(t, { BRIGHTNESS: 'auto' });
+    const level = () => read(path.join(kindle.root, 'level')).trim();
+    const room = async (lux, expected) => {
+      fs.writeFileSync(path.join(kindle.root, 'lux'), String(lux));
+      await until(`level ${expected} at ${lux} lux`, () => level() === String(expected));
+    };
+    await kindle.start({ PANEL_LONGEST_NAP: '1' });
+    assert.equal(level(), '9');
+    await room(600, 18);
+    await room(0, 2);
+    for (const lux of [1, 2, 1, 0, 3, 2, 3]) { // no flicker in a dark room
+      fs.writeFileSync(path.join(kindle.root, 'lux'), String(lux));
+      await sleep(1100);
+    }
+    assert.ok(kindle.log().split('light ').length - 1 <= 6, kindle.log());
+    await room(9, 9);
+    fs.writeFileSync(path.join(kindle.root, 'lux'), '7'); // just below the limit
+    await sleep(2500);
+    assert.equal(level(), '9', 'no flicker around a limit');
+
+    await kindle.sensor(LOWER, 'auto+1'); // 9 > 10
+    await kindle.sensor(LOWER, 'auto+6'); // 10 > 15
+    await until('the brighter light', () => level() === '15');
+    await room(600, 24);
+    await room(0, 8);
+    await kindle.sensor(UPPER, 'auto+4'); // 8 > 6
+    await room(9, 13);
+    await kindle.stop();
+    assert.equal(level(), '7', 'the light from before the panel');
+    assert.equal(kindle.settings(), 'BRIGHTNESS=auto+4\n');
+
+    await kindle.start({ PANEL_LONGEST_NAP: '1' });
+    await until('the same light after a restart', () => level() === '13');
+    await kindle.openSettings();
+    await kindle.press([1100, 430]); // +
+    assert.equal(kindle.brightness(), 'auto+6');
+    await kindle.press([1050, 325]); // manual
+    assert.equal(kindle.brightness(), '15');
+    fs.rmSync(path.join(kindle.root, 'lux'));
+    await kindle.press([800, 325]); // automatic, on a Kindle without the light sensor
+    assert.equal(kindle.brightness(), 'auto');
+    await kindle.press([1100, 430]);
+    assert.match(kindle.brightness(), /^\d+$/);
+  });
+
+  test('the light goes off at night and a touch brings it back for a while', async t => {
+    // Local time in the made-up weather is an hour ahead of UTC
+    const clock = hours => new Date(Date.now() + (1 + hours) * HOUR * 1000).toISOString().slice(11, 16);
+    const quick = { PANEL_LONGEST_NAP: '1', PANEL_LIT_SECONDS: '3' };
+    for (const [BRIGHTNESS, lit] of [['10', '10'], ['auto', '9']]) {
+      const kindle = new Kindle(t, { BRIGHTNESS, LIGHT_OFF_HOURS: `${clock(-1)}-${clock(1)}` });
+      const level = () => read(path.join(kindle.root, 'level')).trim();
+      await kindle.start(quick);
+      await until('the light to go off', () => level() === '0');
+      kindle.touch(MIDDLE);
+      await until('the light to come back', () => level() === lit);
+      await until('the light to go off again', () => level() === '0');
+      await sleep(50);
+      await kindle.sensor(LOWER, BRIGHTNESS === '10' ? 15 : 'auto+1');
+      await until('the light to go off after the page sensors', () => level() === '0');
+      assert.equal(kindle.brightness(), BRIGHTNESS === '10' ? '15' : 'auto+1', 'the chosen brightness stays');
+      await kindle.stop();
+      assert.equal(level(), '7', 'the light from before the panel');
+    }
+
+    const day = new Kindle(t, { LIGHT_OFF_HOURS: `${clock(1)}-${clock(-1)}` });
+    await day.start({ ...quick, PANEL_LIT_SECONDS: '0' });
+    await sleep(2500);
+    assert.equal(read(path.join(day.root, 'level')).trim(), '10');
+  });
+
   test('brightness from the page sensors survives a restart', async t => {
-    const kindle = new Kindle(t);
+    const kindle = new Kindle(t, { WEATHER_SOURCE: 'home-assistant' });
     await kindle.start();
+    assert.match(kindle.log(), /instead of Home Assistant: LOCAL_DATA_URL is empty\n/);
     await kindle.sensor(UPPER, 6);
     await kindle.stop();
     assert.equal(kindle.settings(), 'BRIGHTNESS=6\n');

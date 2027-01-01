@@ -8,6 +8,10 @@ LONGITUDE=
 # en or cs
 LANGUAGE=en
 
+# Where the forecast comes from: open-meteo or home-assistant.
+# Home Assistant also needs LOCAL_DATA_URL below, see docs/home-assistant.md
+WEATHER_SOURCE=open-meteo
+
 # metric or imperial
 UNITS=metric
 
@@ -24,8 +28,12 @@ POWER=awake
 
 # Front light: auto (follows the light in the room) or 0 (off) to 24.
 # The page sensors on the frame change it too: right = brighter, left = dimmer.
+# auto remembers the change: auto+3 is always 3 levels brighter, auto-3 dimmer.
 # Brightness, update interval and language can also be changed on the screen. Those choices win over this file.
 BRIGHTNESS=auto
+
+# Hours with the front light off, for example 01:00-06:00. A touch lights the screen for a minute. Empty = never
+LIGHT_OFF_HOURS=
 
 # Which way the panel is turned: right or left
 ROTATE=right
@@ -38,10 +46,9 @@ FOOTER=on
 THINGSPEAK_CHANNEL=
 THINGSPEAK_EAQI_FIELD=3
 
-# Optional: your own readings, for example from Home Assistant.
-# A web address that returns {"temperature": 3.0, "feels_like": 1.0, "eaqi": 1, "time": 1798750000}
-# Temperatures in degrees Celsius, time in Unix seconds (readings older than 3 hours are ignored).
-# Leave out what you do not have. Do not put any password or token here.
+# Optional: your own readings or all the weather from Home Assistant.
+# A web address that returns for example {"temperature": 2.9, "eaqi": 1, "time": 1798750000}
+# docs/home-assistant.md describes everything it can hold. Do not put any password or token here.
 LOCAL_DATA_URL=
 
 # Optional: address of a computer that sends new versions of the panel over Wi-Fi.

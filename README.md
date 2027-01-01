@@ -7,7 +7,7 @@ Give an old Kindle a second life as a calm weather panel for your desk. It shows
 - **Runs on the Kindle itself.** No server, no account, no API key. The Kindle downloads the forecast and draws the screen on its own.
 - **Nothing private on display.** No calendar, no messages, not even the name of your town, so it can stand where anybody sees it.
 - **Works by touch.** Tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
-- **Your own readings if you have them.** The large temperature and the air quality can come from your own sensors, for example through Home Assistant.
+- **Your own readings if you have them.** The temperature, the air quality or all the weather can come from your Home Assistant.
 - **Updates over Wi-Fi.** Change the panel on your computer and the Kindle picks up the signed version by itself.
 
 The pictures on this page show sample data.
@@ -62,18 +62,28 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LOCATION` | `Prague, CZ` | Town and an optional two-letter country code |
 | `LATITUDE`, `LONGITUDE` | `50.08`, `14.44` | Exact place, used instead of the town |
 | `LANGUAGE` | `en`, `cs` | English or Czech. [Add your own](docs/languages.md) |
+| `WEATHER_SOURCE` | `open-meteo`, `home-assistant` | Where the forecast comes from. [Set up Home Assistant](docs/home-assistant.md) |
 | `UNITS` | `metric`, `imperial` | Celsius or Fahrenheit |
 | `CLOCK` | `24`, `12` | 24-hour or 12-hour clock |
 | `REFRESH_MINUTES` | `10` or more | How often to download new data |
 | `POWER` | `awake`, `battery`, `auto` | See [Battery](#battery) |
-| `BRIGHTNESS` | `auto`, `0` to `24` | Front light: follows the room, or a fixed level |
+| `BRIGHTNESS` | `auto`, `0` to `24` | Front light: follows the light in the room, or a fixed level. `auto+3` is always 3 levels brighter |
+| `LIGHT_OFF_HOURS` | such as `23:00-06:00` | Front light off at night. A touch lights the screen for a minute |
 | `ROTATE` | `right`, `left` | Which way the Kindle is turned |
 | `FOOTER` | `on`, `off` | The line with the author at the bottom right |
 | `THINGSPEAK_CHANNEL`, `THINGSPEAK_EAQI_FIELD` | `123456`, `3` | Air quality from a public ThingSpeak channel |
-| `LOCAL_DATA_URL` | `http://…` | [Your own readings](docs/own-readings.md) |
+| `LOCAL_DATA_URL` | `http://…` | [Home Assistant and your own readings](docs/home-assistant.md) |
 | `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |
 
 Brightness, update interval and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
+
+## Front light
+
+The automatic light follows the room, but not everybody likes it equally bright. Make it brighter or dimmer once, with the page sensors or in the settings, and the panel remembers how much. It keeps that difference as the room gets lighter or darker, so you do not have to adjust it every morning and evening.
+
+- To go back to the default, tap **Automatic** in the settings.
+- For a light that never changes, choose **Manual**.
+- To rest at night, set for example `LIGHT_OFF_HOURS=23:00-06:00`. The light is off during these hours, which also saves the battery, and a touch lights the screen for a minute. With `POWER=battery`, the Kindle sleeps between updates, so the light follows the room and these hours only when it is awake.
 
 ## Battery
 
@@ -85,7 +95,7 @@ At 20% or less, the panel shows the battery level at the bottom.
 
 ## Where the data comes from
 
-The forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
+Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
 
 The Kindle asks over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. No passwords or tokens are ever sent, so do not put any into the settings.
 
@@ -94,7 +104,7 @@ The Kindle asks over plain HTTP, because the certificates in old firmware are ou
 | Part | Role |
 |---|---|
 | `kindle/weatherpanel/run.sh` | Stops the Kindle interface, runs the main loop and puts everything back at the end |
-| `weather.lua` | Downloads the forecast, air quality and your own readings |
+| `weather.lua`, `homeassistant.lua` | Download the forecast, air quality and your own readings |
 | `screen.lua`, `shapes.lua` | Lay out the weather, the sun and the moon |
 | `draw.lua` | Draws text and icons into an image in memory. `fbink` from the jailbreak shows it |
 | `input.lua`, `touch.lua`, `settings.lua` | Read the touch screen and the page sensors, show the settings |

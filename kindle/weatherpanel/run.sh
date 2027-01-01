@@ -12,6 +12,8 @@ TOUCH_SCREEN=$INPUT/event1
 PAGE_SENSORS=$INPUT/event2
 WINDOW_TOUCHES=${PANEL_WINDOW_TOUCHES:-$TOUCH_SCREEN}
 WINDOW_TIMEOUT=${PANEL_WINDOW_TIMEOUT:-60}
+LONGEST_NAP=${PANEL_LONGEST_NAP:-10}
+LIT_SECONDS=${PANEL_LIT_SECONDS:-60} # how long a touch lights the screen during LIGHT_OFF_HOURS
 LOG=$SRC/log.txt
 
 log() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG" 2>/dev/null; }
@@ -54,6 +56,7 @@ BUILD=$(cat "$SRC"/version 2>/dev/null || echo 0) # counts packages sent over Wi
 REFRESH=$(setting REFRESH_MINUTES)
 POWER=$(setting POWER)
 ROTATE=$(setting ROTATE)
+LIGHT_OFF=$(setting LIGHT_OFF_HOURS) # two times in minutes since midnight, or nothing
 UPDATE_URL=$(setting UPDATE_URL)
 
 # --- Take over the Kindle
@@ -115,6 +118,42 @@ nap() { # sleeps, but wakes up at once on a touch
   sleep "$1" & NAP_PID=$!
   wait $NAP_PID
   kill $NAP_PID 2>/dev/null
+}
+
+is_light_off_time() {
+  offset=$(cat state/offset 2>/dev/null) # local time, known after the first picture
+  [ -n "$LIGHT_OFF" ] && [ -n "$offset" ] || return 1
+  minute=$((($(now) + offset) % 86400 / 60))
+  from=${LIGHT_OFF% *}
+  to=${LIGHT_OFF#* }
+  if [ "$from" -lt "$to" ]; then [ $minute -ge "$from" ] && [ $minute -lt "$to" ]
+  else [ $minute -ge "$from" ] || [ $minute -lt "$to" ]; fi
+}
+
+light_for_a_minute() { LIT_UNTIL=$(($(now) + LIT_SECONDS)); }
+
+follow_light() { # keeps the light as chosen, or off during LIGHT_OFF_HOURS
+  chosen=$(cat brightness)
+  if [ "$chosen" != "$SEEN" ]; then # the page sensors have just changed it
+    SEEN=$chosen
+    light_for_a_minute
+  fi
+  if is_light_off_time && [ "$(now)" -ge "$LIT_UNTIL" ]; then
+    [ -n "$DARK" ] && return
+    DARK=yes
+    sh light.sh 0
+    log "light off for the night"
+    return
+  fi
+  case "$chosen" in
+    auto*) changed=$(sh light.sh "$chosen") ;;
+    *)
+      changed=
+      [ -n "$DARK" ] && sh light.sh "$chosen"
+      ;;
+  esac
+  DARK=
+  [ -n "$changed" ] && log "$changed"
 }
 
 connect() { # waits up to 30 seconds for Wi-Fi
@@ -187,9 +226,12 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
       ACTION=
       read -r target tap_x tap_y < tap
       log "tap $target $tap_x $tap_y"
+      light_for_a_minute
+      follow_light
       if [ "$target" = settings ]; then
         old_refresh=$REFRESH
         open_settings "$tap_x" "$tap_y"
+        light_for_a_minute
         if [ "$old_refresh" != "$REFRESH" ] && [ $RESULT = ok ] && [ "$end" = "$NEXT" ]; then
           NEXT=$(by_midnight $((STARTED + REFRESH * 60)))
           end=$NEXT
@@ -201,8 +243,10 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
     [ -n "$ACTION" ] && return
     left=$((end - $(now)))
     [ $left -le 0 ] && return
-    [ $left -gt 30 ] && left=30 # a touch just before the sleep would otherwise wait for the next one
-    nap $left
+    # Short sleeps, so the automatic light follows the room and a touch right before one is not lost
+    [ $left -gt "$LONGEST_NAP" ] && left=$LONGEST_NAP
+    follow_light
+    [ -n "$ACTION" ] || nap "$left"
   done
 }
 
@@ -223,6 +267,9 @@ sleep_until_next() { # saves the battery. The power button wakes the Kindle earl
 # --- Main loop
 
 NEXT=0
+DARK= # yes when the light is off for the night
+SEEN=$(cat brightness)
+light_for_a_minute
 while [ "$ACTION" != exit ]; do
   [ "$ACTION" = refresh ] && show_icon busy
   ACTION=
@@ -233,6 +280,7 @@ while [ "$ACTION" != exit ]; do
   save_settings
 
   STARTED=$(now)
+  follow_light
   RESULT=ok
   connect || RESULT=nowifi
   if [ $RESULT = ok ] && [ -n "$UPDATE_URL" ] && sh update.sh "$UPDATE_URL" "$SRC" "$RUN"; then
@@ -243,14 +291,16 @@ while [ "$ACTION" != exit ]; do
     trap - USR1 TERM
     exec sh "$SRC"/run.sh # start the new version
   fi
-  if [ $RESULT = ok ]; then panel fetch || RESULT=nodata; fi
+  if [ $RESULT = ok ]; then panel fetch > note 2>&1 || RESULT=nodata; fi
+  [ -s note ] && log "$(head -c 300 note)"
+  : > note
   FETCHED=$(now)
 
   BATTERY=$(powerd_get battLevel)
   CHARGING=$(powerd_get isCharging)
   draw_panel
   DRAWN=$(now)
-  log "update=$RESULT light=$(cat brightness)/$(powerd_get flIntensity) battery=$BATTERY charging=$CHARGING" \
+  log "update=$RESULT light=$(cat brightness)/$(powerd_get flIntensity) lux=$(powerd_get alsLux) battery=$BATTERY charging=$CHARGING" \
     "fetch=$((FETCHED - STARTED))s draw=$((DRAWN - FETCHED))s"
 
   WAIT=300 # try again soon after a failure

@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fakeWeb } from './lib/bin.mjs';
 import { main, temporary } from './lib/panel.mjs';
-import { at, forecast, HOUR } from './lib/sample.mjs';
+import { at, forecast, homeAssistant, HOUR } from './lib/sample.mjs';
 
 const NOW = at('2027-05-14T10:12', 2 * HOUR);
 const PLACES = {
@@ -18,10 +18,10 @@ const WEB = { forecast: forecast(NOW), air: { current: { european_aqi: 45 } }, p
 
 function fetchData(t, answers = WEB, config = {}, folder = temporary(t)) {
   const web = fakeWeb(folder, answers);
-  const { status, stderr } = main(['fetch'], { folder, now: NOW, config, env: web.env });
+  const { status, stderr, stdout } = main(['fetch'], { folder, now: NOW, config, env: web.env });
   const extra = path.join(folder, 'extra.json');
   return {
-    folder, status, stderr, requests: web.requests(),
+    folder, status, stderr, stdout, requests: web.requests(),
     extra: fs.existsSync(extra) ? JSON.parse(fs.readFileSync(extra, 'utf8')) : null,
     exists: name => fs.existsSync(path.join(folder, name)),
   };
@@ -92,4 +92,58 @@ test('own temperature is used only while it is fresh', t => {
   assert.equal(own({ temperature: 2.9, feels_like: '1.5' }).feels, 1.5);
   assert.equal(own({ temperature: 2.9, time: NOW - 4 * HOUR }).temperature, undefined);
   assert.equal(own(2.9).temperature, undefined, 'a bare number is not an answer');
+});
+
+test('the whole forecast can come from Home Assistant', t => {
+  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant', LATITUDE: '50.08', LONGITUDE: '14.44' };
+  const asked = own => {
+    const result = fetchData(t, { ...WEB, own }, config);
+    assert.equal(result.status, 0, result.stderr);
+    return { ...result, openMeteo: result.requests.some(url => url.includes('//api.open-meteo')) };
+  };
+  const good = asked({ ...homeAssistant(NOW), eaqi: 1 });
+  assert.ok(!good.openMeteo);
+  assert.equal(good.stdout, '');
+  assert.deepEqual(good.extra, { lat: 50.08, lon: 14.44, air: 1, temperature: 16.4, feels: 15.2 });
+  assert.equal(good.requests.length, 1, 'nothing goes to the internet');
+
+  for (const [own, reason] of [
+    [homeAssistant(NOW, { time: NOW - 4 * HOUR }), 'the data is old'],
+    [homeAssistant(NOW, { hours: 12 }), 'the hourly forecast has no'],
+    [homeAssistant(NOW, { condition: 'unavailable' }), 'no current condition'],
+    [{ temperature: 2.9 }, 'no hourly or daily forecast'],
+    [undefined, 'nothing came'],
+  ]) {
+    const result = asked(own);
+    assert.ok(result.openMeteo, 'Open-Meteo steps in');
+    assert.match(result.stdout, new RegExp(`instead of Home Assistant: ${reason}`));
+  }
+});
+
+test('reads times with a zone', t => {
+  const folder = temporary(t);
+  const own = homeAssistant(NOW);
+  for (const entry of own.hourly) entry.datetime = new Date(Date.parse(entry.datetime) + 2 * HOUR * 1000).toISOString().replace('.000Z', '.123456+02:00');
+  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant' };
+  assert.equal(fetchData(t, { ...WEB, own }, config, folder).stdout, '');
+});
+
+test('reads the hours without light', t => {
+  const hours = value => main(['get', 'LIGHT_OFF_HOURS'], { folder: temporary(t), config: { LIGHT_OFF_HOURS: value } }).stdout.trim();
+  assert.equal(hours('01:00-06:00'), '60 360');
+  assert.equal(hours('23:30 - 6:05'), '1410 365');
+  for (const wrong of ['', '1-6', '06:00-06:00', '25:00-06:00', '01:75-06:00', 'night']) assert.equal(hours(wrong), '', wrong);
+});
+
+test('strange data from Home Assistant leads to Open-Meteo, never to an error', t => {
+  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant' };
+  for (const strange of [
+    { hourly: [1] }, { daily: [true] }, { daily: [] }, { utc_offset: 1e300 }, { utc_offset: 0.5 }, { hourly: 'x' },
+    { condition: {} }, { daily: [{ datetime: {}, condition: [], temperature: {} }] },
+  ]) {
+    const { status, stdout, requests } = fetchData(t, { ...WEB, own: homeAssistant(NOW, strange) }, config);
+    assert.equal(status, 0, JSON.stringify(strange));
+    assert.match(stdout, /instead of Home Assistant: /);
+    assert.ok(requests.some(url => url.includes('//api.open-meteo')));
+  }
 });

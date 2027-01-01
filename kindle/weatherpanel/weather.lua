@@ -1,6 +1,7 @@
 -- Downloads the weather and air quality into the state folder.
 -- Plain http on purpose: the certificates in old Kindle firmware are out of date.
-local files, json = require("files"), require("json")
+local files, json, unix_time = require("files"), require("json"), require("dates")
+local homeassistant = require("homeassistant")
 local M = {}
 
 local GEOCODING = "http://geocoding-api.open-meteo.com/v1/search?count=10&name="
@@ -50,22 +51,12 @@ local function coordinates(conf, state)
   return nil, "unknown"
 end
 
--- Unix time of a stamp in UTC such as 2027-01-31T08:00:00Z
-local function utc(stamp)
-  local y, m, d, hour, minute, second = tostring(stamp):match("^(%d+)-(%d+)-(%d+)T(%d+):(%d+):(%d+)Z")
-  if not y then return 0 end
-  if tonumber(m) <= 2 then y, m = y - 1, m + 12 end
-  local days = 365 * y + math.floor(y / 4) - math.floor(y / 100) + math.floor(y / 400)
-    + math.floor((153 * (m - 3) + 2) / 5) + d - 719469
-  return days * 86400 + hour * 3600 + minute * 60 + second
-end
-
 -- Level from 1 to 6: own reading first, then ThingSpeak, then the Open-Meteo model
 local function air_quality(conf, state, own, position, now)
   local level = tonumber(own.eaqi)
   if not level and conf.THINGSPEAK_CHANNEL then
     local feed = download(THINGSPEAK:format(encode(conf.THINGSPEAK_CHANNEL)), state)
-    level = feed and now - utc(feed.created_at) <= OLDEST_READING and tonumber(feed["field" .. conf.THINGSPEAK_EAQI_FIELD])
+    level = feed and now - (unix_time(feed.created_at) or 0) <= OLDEST_READING and tonumber(feed["field" .. conf.THINGSPEAK_EAQI_FIELD])
   end
   if not level then
     local answer = download(AIR_QUALITY .. position, state)
@@ -75,8 +66,17 @@ local function air_quality(conf, state, own, position, now)
   return level and math.max(1, math.min(6, math.floor(level + .5)))
 end
 
--- Returns true when there is a new forecast
-function M.fetch(conf, state, now)
+-- Own readings, unless they are too old
+local function own_readings(conf, state, now)
+  if not conf.LOCAL_DATA_URL then return {}, nil, "LOCAL_DATA_URL is empty" end
+  local own, text = download(conf.LOCAL_DATA_URL, state)
+  if not own then return {}, nil, "nothing came from LOCAL_DATA_URL" end
+  if tonumber(own.time) and now - own.time > OLDEST_READING then return {}, nil, "the data is old" end
+  return own, text
+end
+
+-- Returns true when there is a new forecast. note = a function that takes a message for the log
+function M.fetch(conf, state, now, note)
   local lat, lon = coordinates(conf, state)
   os.remove(state .. "/noplace")
   if not lat then
@@ -85,21 +85,34 @@ function M.fetch(conf, state, now)
   end
 
   local position = string.format("latitude=%.5f&longitude=%.5f&timezone=auto", lat, lon)
-  local forecast, text = download(FORECAST .. position, state)
-  if not (forecast and forecast.current and forecast.hourly and forecast.daily) then return false end
-  files.write(state .. "/weather.json", text)
+  local own, forecast_text, problem = own_readings(conf, state, now)
+  if conf.WEATHER_SOURCE ~= "home-assistant" then
+    forecast_text = nil
+  elseif forecast_text then
+    local ok, usable, reason = pcall(homeassistant.convert, own, lat, lon, now, homeassistant.HOURS_TO_START)
+    if not (ok and usable) then forecast_text, problem = nil, ok and reason or usable end
+  end
+  if not forecast_text then
+    if conf.WEATHER_SOURCE == "home-assistant" then note("Open-Meteo instead of Home Assistant: " .. tostring(problem)) end
+    local forecast, text = download(FORECAST .. position, state)
+    if not (forecast and forecast.current and forecast.hourly and forecast.daily) then return false end
+    forecast_text = text
+  end
+  files.write(state .. "/weather.json", forecast_text)
   files.write(state .. "/fetched", string.format("%d", now))
 
-  local own = conf.LOCAL_DATA_URL and download(conf.LOCAL_DATA_URL, state) or {}
-  if tonumber(own.time) and now - own.time > OLDEST_READING then own = {} end
+  local function celsius(value)
+    value = tonumber(value)
+    return value and own.temperature_unit == "°F" and (value - 32) * 5 / 9 or value
+  end
 
   local fields = { string.format('"lat":%.5f,"lon":%.5f', lat, lon) }
   local function add(name, format, value)
     if value then fields[#fields + 1] = string.format('"%s":' .. format, name, value) end
   end
   add("air", "%d", air_quality(conf, state, own, position, now))
-  add("temperature", "%.2f", tonumber(own.temperature))
-  add("feels", "%.2f", tonumber(own.feels_like))
+  add("temperature", "%.2f", celsius(own.temperature))
+  add("feels", "%.2f", celsius(own.feels_like))
   files.write(state .. "/extra.json", "{" .. table.concat(fields, ",") .. "}")
   return true
 end

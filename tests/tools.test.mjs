@@ -17,7 +17,7 @@ const LOG = `version=3
 2027-05-14 08:00:00 start release=1.0.0 version=3 power=awake refresh=60 battery=94
 2027-05-14 08:00:09 update=ok light=6/6 battery=94 charging=0 fetch=3s draw=2s
 2027-05-14 08:10:00 tap refresh 500 500
-2027-05-14 08:10:08 update=nowifi light=auto/12 battery=93 charging=1 fetch=30s draw=2s
+2027-05-14 08:10:08 update=nowifi light=auto/12 lux=40 battery=93 charging=1 fetch=30s draw=2s
 `;
 
 test('collects battery readings from the log, each of them once', () => {

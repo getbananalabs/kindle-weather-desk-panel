@@ -1,5 +1,6 @@
 -- Lays out the weather screen. All positions are pixels in landscape, 1448 x 1072.
 local files, json, astro, shapes = require("files"), require("json"), require("astro"), require("shapes")
+local homeassistant = require("homeassistant")
 local M = {}
 
 local LEFT, RIGHT = 60, 1388
@@ -71,15 +72,24 @@ local function extreme(p, day, from, count, better)
   for i, time in ipairs(hourly.time) do
     if time == p.daily.time[day] .. from then first = i; break end
   end
-  local result
+  local result, found = nil, 0
   for i = first or 1, first and first + count - 1 or 0 do
     local value = hourly.temperature_2m[i]
-    if value then result = result and better(result, value) or value end
+    if value then result, found = result and better(result, value) or value, found + 1 end
   end
-  return result
+  return result, found == count
 end
-local function day_high(p, day) return extreme(p, day, "T08:00", 12, math.max) end
-local function night_low(p, day) return extreme(p, day, "T20:00", 13, math.min) end
+-- Home Assistant often has hours for two days only. The daily forecast then gives the temperature, for a night
+-- the low of the day after it, because nights are coldest in the morning.
+local function day_high(p, day)
+  local result, complete = extreme(p, day, "T08:00", 12, math.max)
+  return not complete and p.daily.high and p.daily.high[day] or result
+end
+local function night_low(p, day)
+  local result, complete = extreme(p, day, "T20:00", 13, math.min)
+  local low = p.daily.low
+  return not complete and low and (low[day + 1] or low[day]) or result
+end
 
 -- Parts of the screen
 
@@ -119,6 +129,7 @@ local function draw_header(p)
   -- The date changes at midnight, so run.sh draws the panel again then
   local midnight = p.now - (p.now + p.offset) % DAY + DAY
   files.write(p.state .. "/midnight", string.format("%d", midnight + 10))
+  files.write(p.state .. "/offset", string.format("%d", p.offset))
 
   local refresh, status = p.refresh * 60, nil
   if p.now - p.fetched > refresh * 1.5 + 600 then
@@ -152,8 +163,8 @@ local function draw_now(p)
 
   -- With an own thermometer, the forecast of "feels like" moves by the same difference
   local difference = own.temperature and own.temperature - current.temperature_2m or 0
-  local feels = own.feels or current.apparent_temperature + difference
-  canvas.text("body", LEFT, 562 + down[3], texts.feels:format(degrees(p, feels)))
+  local feels = own.feels or current.apparent_temperature and current.apparent_temperature + difference
+  if feels then canvas.text("body", LEFT, 562 + down[3], texts.feels:format(degrees(p, feels))) end
 
   local ahead
   if hour_of(p.stamp) >= 18 then
@@ -161,7 +172,7 @@ local function draw_now(p)
   else
     ahead = texts.daytime:format(degrees(p, day_high(p, p.today)), degrees(p, night_low(p, p.today)))
   end
-  canvas.text(canvas.fit(450, ahead, "body", "label"), LEFT, 610 + down[4], ahead)
+  canvas.text(canvas.fit(450, ahead, "body", "label"), LEFT, feels and 610 + down[4] or 586 + down[3], ahead)
 end
 
 local function draw_hours(p)
@@ -216,7 +227,7 @@ local function draw_days(p)
   end
   for k = 1, 6 do
     local i, center = p.today + k, 155 + (k - 1) * 227.6
-    if daily.time[i] then
+    if daily.time[i] and daily.weather_code[i] then
       canvas.text(name_style, center, 732, texts.days[(p.weekday - 1 + k) % 7 + 1], "center")
       weather_icon(p, daily.weather_code[i], true, 110, center - 55, 746)
       local high, low = day_high(p, i), night_low(p, i)
@@ -273,6 +284,10 @@ local function locate(p)
   p.extra = json(files.read(p.state .. "/extra.json")) or {}
   p.fetched = tonumber(files.read(p.state .. "/fetched") or "")
   if not (p.weather and p.fetched) then return false end
+  if p.weather.temperature then -- the file from Home Assistant
+    p.weather = homeassistant.convert(p.weather, p.extra.lat, p.extra.lon, p.now, homeassistant.HOURS_TO_DRAW)
+    if not p.weather then return false end
+  end
   p.offset = p.weather.utc_offset_seconds or 0
   p.current, p.hourly, p.daily = p.weather.current, p.weather.hourly, p.weather.daily
   p.stamp = local_stamp(p, p.now)
