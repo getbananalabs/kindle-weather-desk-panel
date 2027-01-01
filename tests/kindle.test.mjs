@@ -221,10 +221,12 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       await kindle.press([844, 610]); // choose the screens
       await kindle.press([1072, 570]); // history off
       await kindle.press([1072, 250]); // weather off is refused, it is the last one
+      const closing = kindle.shown().length;
       kindle.touch([1100, 140], { inWindow: true });
       await until('the choice to be saved', () => kindle.settings().includes('SCREENS='));
       assert.match(kindle.settings(), /^SCREENS=weather$/m);
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
+      await until('the panel after the window', () => kindle.shown().slice(closing).some(line => line.includes('/panel.pgm')));
       await sleep(500);
       const shown = kindle.shown().length;
       kindle.touch([1000, 500], { to: [500, 500] });
