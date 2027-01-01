@@ -5,7 +5,6 @@
   const canvas = document.createElement('canvas');
   const c = canvas.getContext('2d', { willReadFrequently: true });
   const index = [], parts = [];
-  let offset = 0;
 
   function clear(width, height) { // also resets the canvas
     canvas.width = width;
@@ -30,14 +29,30 @@
     };
   }
 
+  // Most pixels are black, white or the gray of small text. Runs of them become the pixel and a count.
+  const IN_RUNS = new Set([0, 68, 255]); // the same as in draw.lua
+  function pack(bytes) {
+    const packed = [];
+    for (let i = 0; i < bytes.length;) {
+      const pixel = bytes[i];
+      let count = 1;
+      if (IN_RUNS.has(pixel)) {
+        while (count < 255 && bytes[i + count] === pixel) count++;
+        packed.push(pixel, count);
+      } else packed.push(pixel);
+      i += count;
+    }
+    return Uint8Array.from(packed);
+  }
+
   // Stores a sprite column by column, from the bottom up, which is how the Kindle draws it
   function store(name, pixel, x0, y0, width, height, extra = []) {
     const bytes = new Uint8Array(width * height);
     let k = 0;
     for (let x = 0; x < width; x++) for (let y = height - 1; y >= 0; y--) bytes[k++] = pixel(x0 + x, y0 + y);
-    parts.push(bytes);
-    index.push([name, width, height, offset, ...extra].join(' '));
-    offset += bytes.length;
+    const packed = pack(bytes);
+    parts.push(packed);
+    index.push([name, width, height, packed.length, ...extra].join(' '));
   }
 
   // Box around everything that is not white: [x, y, width, height]
@@ -64,6 +79,7 @@
   function glyphs(name, { size, weight, gray = 0, digits = false }) {
     const width = Math.ceil(size * 1.6), height = Math.ceil(size * 1.7);
     const x = Math.ceil(size * .3), baseline = Math.ceil(size * 1.2);
+    index.push(`s ${name} ${size} ${weight}`);
     for (const char of digits ? DIGITS : LETTERS) {
       clear(width, height);
       c.fillStyle = `rgb(${gray},${gray},${gray})`;
@@ -71,7 +87,7 @@
       drawGlyph(char, x, baseline, digits);
       const advance = c.measureText(char).width.toFixed(2);
       const pixel = grab(width, height), box = inkBox(pixel, width, height);
-      const id = `g ${name} ${char.codePointAt(0)}`;
+      const id = `g ${char.codePointAt(0)}`;
       if (box) store(id, pixel, ...box, [box[0] - x, box[1] - baseline, advance]);
       else index.push(`${id} 0 0 0 0 0 ${advance}`);
     }
@@ -79,13 +95,17 @@
 
   // Kerning in thousandths of the font size
   const LARGE_NUMBERS = 600; // the weight used only for the large temperature
-  const addKerning = (weight, a, b, value) =>
-    index.push(`k ${weight} ${a.codePointAt(0)} ${b.codePointAt(0)} ${value}`);
+  const kerning = new Map(); // weight and character: what comes after it
+  function addKerning(weight, a, b, value) {
+    const key = `k ${weight} ${a.codePointAt(0)}`;
+    kerning.set(key, `${kerning.get(key) ?? key} ${b.codePointAt(0)} ${value}`);
+  }
 
   function kerningOfFont(weight) {
     c.font = `${weight} 1000px Jost`;
-    const width = Object.fromEntries([...LETTERS].map(char => [char, c.measureText(char).width]));
-    for (const a of LETTERS) for (const b of LETTERS) {
+    const chars = weight === LARGE_NUMBERS ? DIGITS : LETTERS;
+    const width = Object.fromEntries([...chars].map(char => [char, c.measureText(char).width]));
+    for (const a of chars) for (const b of chars) {
       if (weight === LARGE_NUMBERS && /[,.]/.test(a + b)) continue;
       const value = Math.round(c.measureText(a + b).width - width[a] - width[b]);
       if (Math.abs(value) >= 8) addKerning(weight, a, b, value);
@@ -174,8 +194,9 @@
   kerningOfDecimalMark();
   for (const [name, data] of Object.entries(ICONS)) await icon(name, data);
   await footer();
+  index.push(...kerning.values());
 
-  const pixels = new Uint8Array(offset);
+  const pixels = new Uint8Array(parts.reduce((sum, bytes) => sum + bytes.length, 0));
   let position = 0;
   for (const bytes of parts) {
     pixels.set(bytes, position);

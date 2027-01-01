@@ -5,7 +5,7 @@ import { RECEIVED } from './project.mjs';
 
 const HEADER = 'time_utc,battery,charging,light,version';
 const START = / start (?:release=\S* )?version=(\d+)/;
-const READING = /^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) update=\S+ (?:light=([\w/]+) )?(?:lux=\d* )?battery=(\d+) charging=(\d)/;
+const READING = /^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) update=\S+ (?:light=([\w/+-]+) )?(?:lux=\d* )?battery=(\d+) charging=(\d)/;
 
 export function parseBattery(log) {
   const rows = [];

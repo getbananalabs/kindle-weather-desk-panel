@@ -14,25 +14,48 @@ local pixels, styles, glyphs, images, kerning
 
 local function round(n) return floor(n + .5) end
 
--- sprites.idx lists styles (s), glyphs (g), kerning pairs (k) and images (i); sprites.bin holds their pixels
+-- sprites.idx describes what is in sprites.bin, in the same order. Lines:
+--   s name size weight                       a text style, its glyphs follow
+--   g character w h length x y advance       a glyph, length = bytes in sprites.bin
+--   i name w h length                        an image
+--   k weight character next value ...        kerning after a character, in thousandths of the size
 function M.load(folder)
   pixels = assert(files.read(folder .. "/sprites.bin"), "sprites.bin is missing")
   styles, glyphs, images, kerning = {}, {}, {}, {}
+  local offset, style = 0, nil
   for line in io.lines(folder .. "/sprites.idx") do
-    local f = {}
-    for word in line:gmatch("%S+") do f[#f + 1] = tonumber(word) or word end
-    if f[1] == "s" then
-      styles[f[2]] = { size = f[3], weight = f[4] }
-      glyphs[f[2]] = {}
-    elseif f[1] == "g" then
-      glyphs[f[2]][f[3]] = { w = f[4], h = f[5], offset = f[6], x = f[7], y = f[8], advance = f[9] }
-    elseif f[1] == "k" then
-      kerning[f[2] .. ":" .. f[3] .. ":" .. f[4]] = f[5]
-    elseif f[1] == "i" then
-      images[f[2]] = { w = f[3], h = f[4], offset = f[5] }
+    local kind, name, rest = line:match("^(%a) (%S+) (.*)$")
+    if kind == "k" then
+      local character, pairs_after = rest:match("^(%d+)(.*)$")
+      kerning[name .. ":" .. character] = pairs_after -- read when it is needed
+    else
+      local a, b, length, x, y, advance = rest:match("^(%S+) (%S+) ?(%S*) ?(%S*) ?(%S*) ?(%S*)$")
+      if kind == "s" then
+        style = {}
+        styles[name], glyphs[name] = { size = tonumber(a), weight = b }, style
+      else
+        local sprite = { w = tonumber(a), h = tonumber(b), from = offset + 1, to = offset + tonumber(length) }
+        offset = sprite.to
+        if kind == "i" then images[name] = sprite
+        else
+          sprite.x, sprite.y, sprite.advance = tonumber(x), tonumber(y), tonumber(advance)
+          style[tonumber(name)] = sprite
+        end
+      end
     end
   end
   M.erase()
+end
+
+local function kern(weight, character, next_one)
+  local key = weight .. ":" .. character
+  local after = kerning[key]
+  if type(after) ~= "table" then
+    local values = {}
+    for code, value in (after or ""):gmatch("(%d+) (%S+)") do values[tonumber(code)] = tonumber(value) end
+    kerning[key], after = values, values
+  end
+  return after[next_one] or 0
 end
 
 function M.erase()
@@ -57,8 +80,18 @@ local function put(x, y, w, h, column)
   end
 end
 
+-- Runs of black, white and the gray of small text are stored as the pixel and a count, other pixels as they are.
+-- A sprite is unpacked when it is drawn for the first time.
+local RUNS = setmetatable({}, { __index = function(runs, packed)
+  local pixel, count = packed:byte(1, 2)
+  runs[packed] = string.rep(string.char(pixel), count)
+  return runs[packed]
+end })
 local function sprite_column(sprite, i)
-  return pixels:sub(sprite.offset + i * sprite.h + 1, sprite.offset + (i + 1) * sprite.h)
+  if not sprite.pixels then
+    sprite.pixels = pixels:sub(sprite.from, sprite.to):gsub("[%z\68\255].", RUNS)
+  end
+  return sprite.pixels:sub(i * sprite.h + 1, (i + 1) * sprite.h)
 end
 local function put_sprite(sprite, x, y)
   put(x, y, sprite.w, sprite.h, function(i) return sprite_column(sprite, i) end)
@@ -86,7 +119,7 @@ local function layout(style, text, visit)
     local glyph = glyphs[style][code] or glyphs[style][63] -- a question mark for unknown characters
     if glyph then
       if previous then
-        x = x + (kerning[font.weight .. ":" .. previous .. ":" .. code] or 0) * font.size / 1000
+        x = x + kern(font.weight, previous, code) * font.size / 1000
       end
       if visit and glyph.w > 0 then visit(glyph, x) end
       x, previous = x + glyph.advance, code

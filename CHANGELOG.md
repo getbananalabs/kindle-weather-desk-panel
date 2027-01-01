@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The panel takes up 0.5 MB instead of 1.9 MB and looks exactly the same. Letters and icons are packed without any loss and unpacked only when they are drawn
+- `npm run send` and `npm run log` also keep the battery level when the automatic brightness is shifted
+
 ## 1.2.0
 
 - All the weather can come from Home Assistant. Set `WEATHER_SOURCE=home-assistant` and see [docs/home-assistant.md](docs/home-assistant.md)

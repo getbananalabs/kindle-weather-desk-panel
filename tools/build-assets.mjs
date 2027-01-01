@@ -29,8 +29,7 @@ const dom = chrome(page, ['--virtual-time-budget=20000', '--dump-dom']);
 const result = JSON.parse(dom.match(/<pre id="result">(\{.*?\})<\/pre>/s)?.[1] ?? '{"error":"Chrome returned no result"}');
 if (result.error) throw new Error(result.error);
 
-const styles = Object.entries(STYLES).map(([name, { size, weight }]) => `s ${name} ${size} ${weight}`);
 const pixels = Buffer.from(result.pixels, 'base64');
-fs.writeFileSync(path.join(output, 'sprites.idx'), [...styles, ...result.index].join('\n') + '\n');
+fs.writeFileSync(path.join(output, 'sprites.idx'), result.index.join('\n') + '\n');
 fs.writeFileSync(path.join(output, 'sprites.bin'), pixels);
-console.log(`${result.index.length} entries, ${(pixels.length / 1e6).toFixed(1)} MB of pixels`);
+console.log(`${result.index.length} entries, ${Math.round(pixels.length / 1000)} kB of pixels`);

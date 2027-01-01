@@ -112,7 +112,7 @@ The Kindle asks over plain HTTP, because the certificates in old firmware are ou
 | `lang/` | Texts |
 | `tools/` | Runs on a computer: prepares the graphics, sends updates, draws previews |
 
-An old Kindle has no comfortable way to draw a typeface, so all letters and icons are drawn once on a computer and stored in `assets/sprites.bin`. The Kindle only puts them together, which takes about three seconds with the Lua that is already in its firmware.
+An old Kindle has no comfortable way to draw a typeface, so all letters and icons are drawn once on a computer and stored in `assets/sprites.bin`, packed so that they take up little space. The Kindle only puts them together, which takes about three seconds with the Lua that is already in its firmware.
 
 ## Change it
 
