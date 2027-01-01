@@ -14,10 +14,11 @@ local DEFAULTS = {
   ROTATE = "right",
   FOOTER = "on",
   SHOW_WARNINGS = "on",
+  SHOW_MORNING = "on",
   THINGSPEAK_EAQI_FIELD = "3",
 }
 local SHORTEST_REFRESH = 10
-M.SCREENS = { "weather", "details", "history" } -- all there are, in the order of the settings window
+M.SCREENS = { "weather", "details", "sky", "picture", "history" } -- all there are, in the order of the settings window
 
 local function complete(texts, english)
   for key, text in pairs(english) do
@@ -39,8 +40,8 @@ function M.load(config_path, settings_path)
     conf[key] = value
   end
 
-  -- Details come from Open-Meteo, so with Home Assistant they have to be chosen
-  conf.SCREENS = conf.SCREENS or (conf.WEATHER_SOURCE == "home-assistant" and "weather, history" or "weather, details, history")
+  -- Details and pictures come from the internet, so with Home Assistant they have to be chosen
+  conf.SCREENS = conf.SCREENS or (conf.WEATHER_SOURCE == "home-assistant" and "weather, sky, history" or "weather, details, sky, picture, history")
 
   local self = { conf = conf }
 

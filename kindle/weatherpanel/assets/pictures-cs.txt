@@ -1,0 +1,366 @@
+0101	Útes kormoránů, Jamestown, Rhode Island	William Trost Richards	1877	Akvarel s kvašem. Richards studoval skály přímo v přírodě, a tak na útesu rozeznáte každou puklinu. Na obzoru jsou drobné plachty lodí.
+0102	Zimní bruslení	Winslow Homer	1868	Rytina do dřeva podle Homerovy kresby, určená pro tisk. Jak rychle dívky bruslí, prozrazují vlající stuhy, copy a sukně.
+0103	Štěňata	Kamisaka Sekka	1909	Přípravná kresba tuší a barvami k sérii tisků Květy sta světů. Jedno štěně zkoumá hlemýždě, druhé vykukuje zpoza kmenů bambusu.
+0104	Alpská krajina, Handegg ve Švýcarsku	Jean-Léon Gérôme	50. léta 19. století	Olejomalba. Jedle sahají skoro k hornímu okraji plátna. Tak romantický pohled na hory je u Gérôma, představitele přesného akademického realismu, nečekaný.
+0105	Velká brána Lincoln's Inn	Joseph Pennell	1905	Lept z Londýna. Lincoln's Inn je jedno ze čtyř starobylých sdružení anglických advokátů. Průjezdem v cihlové bráně je vidět na další chodce.
+0106	Zimní krajina	William B. Post	asi 1900	Platinotypie, fotografie tištěná platinou místo stříbra. Dva svahy v popředí rámují otevřená pole a linie plotů vede oko až k horám v dálce.
+0107	Pohled na Florencii	Ellen Thesleff	1925	Barevný dřevořez. Kupoli dómu a věž Palazzo Vecchio tvoří jen několik hrubých řezů. Obraz se tiskem z desky obrátil, město je tu zrcadlově.
+0108	Na cestě do Santa Fe	Peter Moran	1884	Lept z amerického Jihozápadu. Osli naložení bednami a ranci se zastavili u louže, jeden pije a vpravo čeká oslátko bez nákladu.
+0109	Venkovští sousedé	Félix Buhot	1879–80	Lept se suchou jehlou a akvatintou, podle přípisku na okraji vzpomínka na Dolní Normandii. Dvojice pod jedním deštníkem míří v lijáku k domu.
+0110	Sníh u svatyně Gion v Kjótu	Utagawa Hirošige	polovina 30. let 19. st.	Barevný dřevořez ze série o slavných místech Kjóta. Ženy s deštníky procházejí pod torii, bránou svatyně, a nechávají ve sněhu stopy.
+0111	Na řece Test	Francis Seymour Haden	1859	Lept se suchou jehlou, která dává stromům sametově černé stíny. Nad řekou v jižní Anglii se trhají mraky a vpravo odpočívá stádo ovcí.
+0112	Bostonský přístav s městem v dálce	Fitz Henry Lane	asi 1846–47	Olejomalba od syna stavitele lodí, což je znát na přesném lanoví. Mezi plachetnicemi najdete úplně vlevo i malý parník s kouřícím komínem.
+0113	Jižní štít nádraží v Boulogne	Édouard Baldus	asi 1855	Fotografie z papírového negativu. Nádraží s velkým obloukovým oknem stojí u prázdné ulice, na obzoru ční kupole baziliky Notre-Dame.
+0114	Večerní sníh v Kambaře	Utagawa Hirošige	1833	Barevný dřevořez ze série o zastávkách na cestě Tókaidó. Vločky se do desky vyřezaly, takže na jejich místě zůstal papír nepotištěný.
+0115	Paříž z Montmartru	Henri Rivière	1900	Barevná litografie, tisk z kamene. Zatímco se nad střechami kouří z komínů, po schodech vycházejí dvě jeptišky a na chodníku se očichávají psi.
+0116	Stavba mola v Doveru	Joseph Pennell	1910	Lept. Pennell rád kreslil velké stavby své doby. Parní jeřáby na lešení tu rámují bílé doverské útesy a hrad na kopci.
+0117	Pondělní ráno v Holandsku	Robert Frederick Blum	19. století	Lept ze dne velkého prádla. Tmu v místnosti tvoří husté křížení čar, okno je téměř čistý papír a světlo z něj obrysy žen skoro rozpouští.
+0118	Večerní sníh na pahorku Asuka	Utagawa Hirošige	asi 1837–38	Barevný dřevořez ze série o okolí Eda, dnešního Tokia. Báseň vlevo nahoře říká, že hustý sníh na pahorku láme i větve třešní.
+0119	Pod portikem chrámu v Edfú	David Roberts, Louis Haghe	1838	Barevná litografie podle Robertsovy kresby z cesty po Egyptě. Chrám byl tehdy zasypaný pískem, takže lidé sedí na vrcholu zdí mezi sloupy.
+0120	Skalní chrám bohyně Hathor, Abú Simbel	Maxime Du Camp	1850	Raná fotografie z papírového negativu. Du Camp cestoval po Egyptě se spisovatelem Flaubertem. Jak jsou sochy velké, ukazuje muž u nohou té pravé.
+0121	Měšťanský večírek	Jean Veber	1907	Barevná litografie s karikaturou společenského večera. U klavíru se zpívá naplno, zato hosté se tváří unaveně, přísně nebo nepřítomně.
+0122	Les v zimě	Henri Rivière	1898	Velká barevná litografie určená k zavěšení v bytech a školách. Mezi mohutnými kmeny odcházejí vpravo dvě postavy s otepmi klestí.
+0123	Scheveningen	Robert Swain Gifford	80. léta 19. století	Lept z nizozemského pobřeží u Haagu. Rybářská loď s plochým dnem leží přímo na pláži a dva muži se ve vlnách sklánějí nad lanem.
+0124	Stará vrba	Harold G. Griffith	1927	Lept, na němž strom zabírá celou levou půlku. Jeden kmen se naklání nad vodu a dlouhá větev rámuje protější břeh jako oblouk.
+0125	Řeka Tenrjú u Micuke	Utagawa Hirošige	1833	Barevný dřevořez ze série o cestě Tókaidó. Vpředu čekají na lodi dva převozníci, za písčinou se cestující už plaví na druhý břeh.
+0126	Farma na stráni	William H. W. Bicknell	1916	Lept, ve kterém sníh vytváří hlavně nepotištěný papír. Pár čar stačí na stíny a závěje, tmavé jsou jen holé stromy a stodola v dálce.
+0127	Amiens	Édouard Baldus	1855	Fotografie ze skleněného negativu, pořízená z vyvýšeného místa. Katedrála je v lešení, protože se právě opravovala. Dole lze přečíst nápisy na obchodech.
+0128	Tádž Mahal, Ágra	Charles William Bartlett	1916	Barevný dřevořez. Mauzoleum dal postavit Šáhdžahán pro svou ženu Mumtáz Mahal. Cesta k němu vede mezi cypřiši podél vodního kanálu.
+0129	Vodárna Notre-Dame v Paříži	Charles Meryon	1852	Lept na tenkém papíře. Věž na dřevěných pilotách patřila čerpací stanici na Seině. Nad střechami vpravo vyčnívají věže katedrály Notre-Dame.
+0130	Zimní ráno, odklízení sněhu	Winslow Homer	1871	Rytina do dřeva podle Homerovy kresby. Muži prohazují cestu v závějích vyšších než oni sami, žena mezitím sype ptákům.
+0131	Pohled na Benátky	Jacopo de' Barbari	1500	Dřevořez, jeden ze šesti listů obřího pohledu na město z výšky. Hlavy v oblacích jsou větry, dole leží ostrov Giudecca se zahradami.
+0201	Průkop u Paraísa v Panamě	Joseph Pennell	1912	Litografie ze stavby Panamského průplavu, dva roky před otevřením. Dnem výkopu vedou koleje a parní vlaky projíždějí pod dřevěným mostem.
+0202	Francouzský kovář	Théodore Géricault	1822	Litografie od malíře, který koně miloval a kreslil celý život. Kovář zvedá kopyto tažnému koni, vpravo ve tmě se ková u kovadliny.
+0203	Na Temži	David Cox	asi 1827–29	Akvarel, v němž část světlých míst vznikla škrábáním do papíru. Drobné tahy štětce v korunách stromů prozrazují, odkud fouká vítr.
+0204	Člunový most v Sanu, provincie Kózuke	Kacušika Hokusai	počátek 30. let 19. století	Barevný dřevořez ze série neobvyklých pohledů na slavné mosty Japonska. Most leží na řadě spoutaných lodí a proud ho prohýbá do oblouku.
+0205	Koloseum a Konstantinův oblouk	Lievin Cruyl	1666	Lept s pohledem ze stinné lodžie, kde odpočívá pes. Koloseum stojí vlevo, Konstantinův oblouk vpravo a v ulicích mezi nimi chodí drobné postavy.
+0206	Přístaviště Black Lion Wharf v Londýně	James McNeill Whistler	1859	Lept z londýnských doků. Domy na druhém břehu jsou prokreslené do posledního prkna a nápisu, muž a lana vpředu jen pár volnými čarami.
+0207	Kobylka na granátovém jablku	Neznámý autor, Čína	1700–50	Dřevořez tištěný černou a šesti barvami, zřejmě dárek pro mladou ženu. V čínštině znějí „semena“ stejně jako „synové“ a těch jí tisk přeje mnoho.
+0208	Kočár s plachtou, jakým se jezdí na Měsíci	Filippo Morghen	asi 1769	Lept ze série vymyšlených výjevů ze života na Měsíci. Kočár táhnou plachty, do kterých fouká tvář v oblacích, a pod palmami stojí sloni.
+0209	Večer	James Knight	1855	Fotografie ze skleněného negativu. Větve vpředu jsou ostré a tmavé, další stromy postupně blednou v oparu nad klidnou vodou.
+0210	Nosorožec	Albrecht Dürer	1515	Dřevořez. Dürer nosorožce nikdy neviděl, vyšel z popisu a zaslaného náčrtu. Proto má zvíře pláty jako brnění a na hřbetě malý roh navíc.
+0211	Šťastný nový rok	Neznámý autor, Čína	1662–1722	Barevný dřevořez z doby, kdy se takové listy věšely na zeď. Kolem věže srší ohňostroj, vlevo nahoře se vine drak a z balkonů přihlížejí hosté.
+0212	Katedrála svatého Pavla v Londýně	Percy Robertson	1883–1920	Lept s pohledem přes Temži. Kupole katedrály je nad střechami jen lehce naznačená, zatímco nákladní čluny a jeřáb vpředu mají silné tmavé čáry.
+0213	Klidné napajedlo	Alvan Fisher	1816	Olejomalba na dřevě od jednoho z prvních amerických malířů, kteří se věnovali krajině. Za stádem u vody veze přívoz dvě dámy i s koněm.
+0214	Ovoce a květiny	Henry Lee McFee	1927	Olejomalba. Všimněte si, jak se tvary opakují: kulaté plody, bříško nádoby s víkem i džbánku s květinami a nad nimi oblouky závěsu.
+0215	Třídění ryb	Arthur Briscoe	1926	Lept z noční práce na palubě. Jediná lampa vrhá paprsky z hustých čar do všech stran a muž, který stojí před ní, je jen tmavý obrys.
+0216	Chrám na mysu Sunion, Řecko	Dimitri Constantin	60. léta 19. století	Fotografie ze skleněného negativu. Mramorový chrám boha moře Poseidona stojí na mysu jihovýchodně od Athén, v křoví leží kusy zřícených zdí.
+0217	Velký chrám v Abú Simbelu, Núbie	David Roberts, Louis Haghe	1846	Barevná litografie podle kresby Davida Robertse. Sochy faraona Ramesse II. ještě zčásti zakrývá písek, postavy u jejich nohou ukazují měřítko.
+0218	Panamský průplav, průkop k vrchu Ancón	Joseph Pennell	1912	Litografie ze stavby Panamského průplavu. Koleje se sbíhají k vrchu Ancón v dálce a mezi temnými svahy stoupají oblaka páry z lokomotiv.
+0219	Večerní sníh v Učikawě	Utagawa Hirošige	1835–36	Barevný dřevořez z cyklu osmi pohledů na Kanazawu v dnešní Jokohamě. K zálivu scházejí tři chodci, jeden s koši na tyči, a nechávají za sebou stopy.
+0220	Dojička	Lucas van Leyden	1510	Mědirytina věnovaná obyčejnému dni na statku. Kráva zabírá střed obrazu, pasák ji drží na provaze a dojička přichází bosá s vědrem.
+0221	Mark Twain	Samuel Johnson Woolf	asi 1919–20	Litografický portrét amerického spisovatele, autora Toma Sawyera. Woolf ho zachytil opřeného o polštáře v posteli, kde Twain s oblibou i psal.
+0222	Tančící ranní světlo	Carl William Broemel	asi 1925	Akvarel, podle nápisu u podpisu namalovaný na Bermudách. Odlesky slunce na vlnách jsou většinou místa, kde malíř nechal papír prázdný.
+0223	Piazza Colonna v Římě	Lievin Cruyl	1666	Lept. Antický sloup uprostřed oslavuje císaře Marka Aurelia, i když ho autor v popisku připsal Antoninu Piovi. Na vrcholu stojí svatý Pavel.
+0224	Ostrovy v zátoce Limón	John Moran	1871	Fotografie ze skleněného negativu. Stromy rostou přímo ze skal, listí je při dlouhé expozici rozmazané větrem a v průhledu kotví trojstěžník.
+0225	Nábřeží Seiny v noci	Armand Point	asi 1890	Pastel. Silueta ženy patří Hélène Linderové, malířově družce a modelce. Stojí proti řece, ve které se ještě odráží zapadající slunce.
+0226	Lámající se led, vzpomínka na Norsko	Gustave Doré	konec 19. století	Litografie. Žena na lyžích nese na zádech otep dřeva a v šátku na prsou malé dítě, zatímco se pod ní láme led na jezeře.
+0227	Arabský kůň	Carle Vernet	19. století	Litografie, tehdy ještě mladá tisková technika. Kůň vykračuje se zdviženou nohou, za ním stojí palmy a pyramidy a mezi nimi drobní jezdci.
+0228	Bratři Biglinové při obrátce	Thomas Eakins	1873	Olejomalba podle skutečného závodu ve Filadelfii. Bratři právě objíždějí kůl v půlce trati, soupeři vzadu zaostávají. Biglinové vyhráli.
+0229	Zátiší s masem, rybou, zeleninou a ovocem	Jacob van Hulsdonck	asi 1615–20	Olejomalba na dřevě. Hosté jako by právě odešli: jídlo je načaté a sklenice vlevo převržená. Na kosti vpravo sedí motýl.
+0301	Vyšívačky	Henri Fantin-Latour	1895	Litografie kreslená mastnou křídou. Dvě ženy se sklánějí nad prací u okna a nejvíc světla dopadá na látku mezi nimi.
+0302	Kašna u École Polytechnique v Paříži	Eugène Atget	1902	Fotografie od kronikáře staré Paříže. Náměstí je prázdné, jen na obrubníku vpravo sedí dítě, které se při dlouhé expozici pohnulo.
+0303	Plavební komora Dolo	Canaletto	1735–46	Lept ze série o venkově za Benátkami. Loď čeká v komoře před zavřenými vraty, kolem se procházejí dámy, prodává se ovoce a postávají psi.
+0304	Na břehu Seiny	Auguste Lepère	1888	Rytina do dřeva. Umělec vyryl své jméno na bok člunu a tiskem se obrátilo, takže se dnes čte pozpátku jako v zrcadle.
+0305	Kočičí koncert	Rudolph Ackermann	1817	Litografie z Ackermannovy dílny podle obrazu, který popisek připisuje Brueghelovi. V notách běhají myši a jeden z kočičích zpěváků má brýle.
+0306	Moulin de la Galette v Paříži	Eugène Delâtre	asi 1910–20	Lept z Montmartru. U větrného mlýna se scházeli Pařížané k tanci a Renoir tu namaloval slavný obraz. Delâtre zachytil prázdnou ulici.
+0307	Bystřina a vodopád v Alpách	Louis Bélanger	1792	Kvaš, malba krycími vodovými barvami. Pocestní s vozem a zvířaty jsou proti skalám a vodopádu tak malí, že je oko najde až na druhý pohled.
+0308	Květinový člun	Kamisaka Sekka	1909	Přípravná kresba tuší a barvami k sérii tisků Květy sta světů. Loďku naznačuje pár širokých tahů štětce, náklad tvoří pivoňky a lilie.
+0309	Zvonění v novoanglické továrně	Winslow Homer	1868	Rytina do dřeva podle Homerovy kresby. V davu lidí z továrny jdou vedle dospělých i děti a skoro každý nese plechovou nádobu s jídlem.
+0310	St. Goar a hrad Rheinfels	Samuel Prout	1824	Litografie z údolí Rýna. Městečko St. Goar leží vlevo u vody a nad ním zřícenina hradu. Vpředu stojí loď s koši, z věže visí vědro.
+0311	Vrch Davoncastle, Sierra Nevada	Carleton E. Watkins	asi 1866–70	Fotografie z mimořádně velkého skleněného negativu, jakými se Watkins proslavil. Díky němu rozeznáte jednotlivé stromy i na protějším svahu.
+0312	Limehouse	James McNeill Whistler	1859	Lept z londýnské přístavní čtvrti na Temži. Whistler se podepsal na příď člunu vpravo dole, vlevo se v dálce tyčí les stožárů.
+0313	Mudrc rozpoutává bouři	John La Farge	1897	Akvarel s kvašem od amerického malíře okouzleného Japonskem. Vlny za taoistickým mudrcem se stáčejí stejně jako záhyby jeho roucha.
+0314	Borovice a most	James Duffield Harding	1841	Litografie s tónovou deskou, která papíru dala jednotný tón a nechala zazářit zasněžený štít. Dole odpočívají kozy, po mostě jde dobytek.
+0315	Ležící jelen	Rosa Bonheur	asi 1875–85	Akvarel s kvašem od malířky proslulé věrnými obrazy zvířat. Jelena má vykresleného do posledního chlupu, les kolem jen v rychlých skvrnách.
+0316	Jarní pole	Kamisaka Sekka	1909	Přípravná kresba tuší a barvami k sérii tisků Květy sta světů. Pole i cesty tvoří jen několik silných tahů, mezi nimi jde žena s košíkem.
+0317	Italský statek	Jacques Callot	1635–46	Lept s každodenním životem na dvoře. Pod stromem sedí muž se psem, další pracuje u vozu a o stěnu se opírají žebříky.
+0318	Memnonovy kolosy v Thébách	Antonio Beato	60. léta 19. století	Fotografie ze skleněného negativu. Obě sochy představují faraona Amenhotepa III. Na podstavci té levé jsou tři muži, hledejte je u jejích nohou.
+0319	Molo a Santa Maria della Salute v Benátkách	Michele Marieschi	1741	Lept s pohledem od vody. Velká budova s arkádami je Dóžecí palác, kostel Santa Maria della Salute hledejte vlevo v dálce za loďmi.
+0320	Vicke	Anders Zorn	1918	Lept se suchou jehlou. Zorn stavěl obraz z rychlých šikmých čar. Vystupuje z nich tvář zpívajícího muže a ruce na strunném nástroji.
+0321	Jezero Dal v Kašmíru	Charles W. Bartlett	1916	Barevný dřevořez. Dlouhá loď s plátěnou stříškou veze muže, ženy i velké nádoby. Za tmavými hřebeny svítí vzdálený zasněžený štít.
+0322	Mlýn v Pembury, Kent	J. M. W. Turner	počátek 19. století	Lept s mezzotintou z Turnerova souboru krajin Liber Studiorum. Písmeno P nahoře znamená pastorální. Mlynář ve dveřích plní pytel, pes spí.
+0323	Kozy a zajíc	Nicolaes de Bruyn	1594	Mědirytina. Světlá zvířata vystupují z tmavého pozadí, které rytec vyplnil hustým šrafováním. Hmyz ve vzduchu je proti kozám nápadně velký.
+0324	Závěr katedrály Notre-Dame v Paříži	Charles Meryon	1854	Lept s katedrálou od řeky. Na střeše chybí štíhlá střední věž: postavili ji až o pár let později, v roce 2019 shořela a dnes už stojí znovu.
+0325	Jedlovcový les u dráhy Lehigh Valley	William H. Rau	asi 1895	Fotografie ze skleněného negativu, kterou si objednala železnice jako reklamu na novou trať. Koleje vedou mírně mimo střed přímo do hlubokého lesa.
+0326	Lodě na kotvě	Eugène Boudin	konec 19. století	Lept od malíře moře a oblohy, který učil mladého Moneta. Stožáry, plachty i odrazy na hladině jsou jen rychlé, skoro skicovité čáry.
+0327	Jižní vítr, jasné nebe (Červená Fudži)	Kacušika Hokusai	počátek 30. let 19. století	Barevný dřevořez ze série Třicet šest pohledů na horu Fudži, nejvyšší v Japonsku. Zachycuje přelom léta a podzimu, kdy svahy dostávají načervenalý odstín.
+0328	Ulice v Tréboulu, Bretaň	Henri Rivière	1898	Barevná litografie z rybářské obce. Dva muži prohlížejí síť s korkovými plováky, další nese náklad na rameni a cestou se procházejí prasata.
+0329	Rybáři	Adriaen van Ostade	asi 1647	Lept z nizozemského venkova. Dva rybáři se opírají o zábradlí dřevěné lávky a vlasec spouštějí k vodě, kde plavou kachny.
+0330	Květiny s motýlem	Neznámý autor, Čína	19. století	Malba na tenkém plátku rostlinné dřeně, kterému se nepřesně říká rýžový papír. Všimněte si jemného stínování na lístcích velké pivoňky.
+0331	Nosiči břemen	Paul Gavarni	polovina 19. století	Litografie z tržiště. Zatímco se tři muži baví u košů, nosič vedle nich se ohýbá pod obřím pytlem a chlapec vpravo jí.
+0401	Canterbury	Robert Henry Cheney	asi 1853	Raná fotografie z papírového negativu, proto jsou obrysy měkké. Ve velkém románském oblouku jsou vestavěné dva menší průchody, tím větším je vidět ven.
+0402	Stavba lodi v přístavu Gloucester	Winslow Homer	1873	Dřevoryt pro časopis. Dělníci na lešení pracují na trupu velké lodi, zatímco si chlapci vpředu hrají s vlastními modely plachetnic.
+0403	Ovce se dvěma jehňaty	Adriaen van de Velde	1670	Jedno jehně pije u matky, druhé odpočívá za ní ve stínu. Hustou vlnu vystihují v leptu jen krátké zvlněné čárky.
+0404	Pláž při západu slunce	James Hamilton	asi 1865–70	Akvarel s kvašem. Nebe zabírá většinu obrazu, lidé na břehu jsou drobní. Dvojice uprostřed se odráží v mělké vodě a na obzoru jsou vidět lodě.
+0405	Skupina stromů s průhledem	Rembrandt van Rijn	1652	Lept doplněný suchou jehlou. Stromy jsou propracované do hlubokých stínů, průhled do dálky vpravo naznačuje jen několik tenkých čar.
+0406	Pohled na Mestre u Benátek	Canaletto	1735–46	Canaletto proslul malbami Benátek, tento lept ale ukazuje přístaviště na pevnině. Kolem kanálu stojí kočár, sudy, balíky zboží a hloučky lidí.
+0407	Stařec u mostku z klád	Johann Christoph Erhard	1819	Lept ze série salcburských krajin. Mostek z klád před starcem lze chápat jako hranici života a smrti. Kolem roste spletitá, do detailu vykreslená zeleň.
+0408	Vesnice na jaře	Kamisaka Sekka	1909	Přípravná kresba tuší a barvami pro sérii Květy sta světů. Střechy, potok i kvetoucí stromy jsou namalované volněji než na hotovém tisku.
+0409	Hrad Falaise v Normandii	John Sell Cotman	1821	Lept hradu ve městě, kde se narodil Vilém Dobyvatel. Hladké zdi a válcová věž vyrůstají přímo z rozeklané skály.
+0410	Venkovský most v Bristolu	John Dillwyn Llewelyn	asi 1854–57	Raná fotografie na albuminovém papíře. O zábradlí porostlé břečťanem se opírá muž v cylindru, oblouky mostu se zrcadlí v klidné řece.
+0411	Návrat	Charles-Émile Jacque	1864	Lept ze života na venkově. Ovce se tlačí do tmavých dveří chléva, vyplašená slepice jim letí nad hlavami a vzadu stádo hlídá pes.
+0412	Plachetnice v driftu	Arthur Briscoe	1929	Lept lodi v bouři. Skoro všechny plachty jsou svinuté, aby loď přečkala vítr téměř na místě. Tmavé vlny v popředí zakrývají část trupu.
+0413	Kohout, slepice a kuřata	Šibata Zešin	80. léta 19. století	Barevný dřevořez, který vypadá jako rychlá malba štětcem. Kohoutí ocas tvoří pár širokých tahů, tři kuřata se krčí u sebe na prázdném papíře.
+0414	Vodárna	Václav Hollar	1665	Lept z okraje Londýna. Zatímco vpředu sedí rybář s prutem, na obzoru stojí stará katedrála svatého Pavla, rok před velkým požárem města.
+0415	Svlačec a lišaj svlačcový	Maria Sibylla Merian	asi 1670–90	Malba vodovými barvami na pergamenu. Merianová housenky sama chovala, a tak mohla na jednom listu ukázat housenku, kuklu i dospělého motýla.
+0416	Velký portikus chrámu na ostrově Fílé	David Roberts, Louis Haghe	1847	Barevná litografie egyptského chrámu. Postavy ukazují výšku sloupů a mezi starými reliéfy je vpravo vytesaný i křesťanský kříž.
+0417	Park Buttes-Chaumont v Paříži	Charles Soulier	60. léta 19. století	Fotografie ze skleněného negativu. Dlouhá expozice vyhladila hladinu jezera, na visutém mostě přesto zůstala vidět drobná postava.
+0418	Jarní noc	Russell T. Limbach	asi 1928	Noční ulice na litografii. Světlo dopadá jen na plot, na štíty domků v dálce a na osamělého chodce, za kterým jde po prknech jeho stín.
+0419	Galiota Jeana de Vyla z Rotterdamu	Charles Meryon	1850	Meryon, známý lepty Paříže, tu podle nizozemského malíře Zeemana vyleptal plachetnici na neklidném moři. Zeemana uvádí i nápis dole.
+0420	Dva grošáci na projížďce	Théodore Géricault	1822	Litografie od malíře Prámu Medúzy. Jezdec vede druhého koně vedle sebe a oba cválají, kůň vpředu má na dece ozdobný monogram.
+0421	Písečné nábřeží v Chartèves	Léon Augustin Lhermitte	1904	Pastel s řekou Marnou, nakreslený v ateliéru zpaměti. Lhermitte křídový prach na hrubém papíře roztíral také štětci a houbami.
+0422	Císař Čchien-lung	Giuseppe Castiglione	1736	Začátek dlouhého svitku malovaného na hedvábí. Šestadvacetiletého císaře portrétoval italský jezuita, dál na svitku následují císařovna a konkubíny.
+0423	Sběr mušlí za odlivu v Susaki	Utagawa Hirošige	polovina 30. let 19. st.	Barevný dřevořez z pobřeží dnešního Tokia. Stěžeň vlevo budí dojem, že scénu pozorujeme z lodi, lidé se brodí mělčinou a plní košíky.
+0424	Velký stálezelený dub	Ernest Haskell	před 1925	Suchá jehla, tedy kresba rytá hrotem přímo do kovu. Sametově tmavými korunami prostupují světlé větve, oblaka jsou sotva naznačená.
+0425	Podél starého průplavu	Clarence H. White	1896	Platinotypie, fotografie s jemnými přechody šedi. Komín továrny a nakloněný sloup se zrcadlí v průplavu, vpravo na stezce postávají tři lidé.
+0426	Přístavní můstek v Hamburku	Emil Nolde	1910	Lept s akvatintou ze tří týdnů, kdy Nolde pracoval přímo v docích. Skvrny na nebi vznikly, když kyselina místy prorazila krycí vrstvu.
+0427	Husy na břehu řeky	Alfred Sisley	1897	Litografie od jednoho z hlavních impresionistů. Dívka s holí hlídá husy, dvě postavy na loďce míří kolem domů na protějším břehu.
+0428	Třešňové květy	Ikeda Terukata	1903	Barevný dřevořez. Žena v kimonu se vedle zdobených nosítek dívá na rozkvetlé třešně a na slunečník i nosítka padají okvětní lístky.
+0429	Andělský hrad v Římě	Lievin Cruyl	1666	Lept s rušným životem na Tibeře. Hrad vznikl jako hrobka císaře Hadriana, za mostem vyrůstá kopule baziliky svatého Petra.
+0430	Pohled na hrad na Ischii	Florian Grospietsch	1824	Lept hradu na skalnatém ostrůvku u břehů Ischie v Neapolském zálivu. Vpředu odpočívá pastýř se stádem koz, po cestě jedou jezdci.
+0501	Neronův akvadukt v Římě	Giovanni Battista Piranesi	1775	Lept doplněný rytinou. Nápis dole říká, že zchátralé oblouky měly být zbořeny, ale na příkaz papeže Klementa XIV. zůstaly stát.
+0502	Hory u Mahábaléšvaru	Colin Murray	počátek 70. let 19. století	Fotografie na albuminovém papíře ze západní Indie. Temný sráz vpředu zvýrazňuje vrstvy protější stěny a hřebeny mizející v oparu.
+0503	Ernest Renan	Anders Zorn	1892	Lept francouzského historika a filozofa v pracovně. Tvář je propracovaná jemně, papíry na stole a krbovou římsu Zorn jen rychle načrtl.
+0504	Dvě kozy	Stefano della Bella	asi 1642	Lept dvou koz ležících zády k sobě, každá hledí na jinou stranu a pravá právě mečí. Srst tvoří husté vlnité čáry, pozadí je jen naznačené.
+0505	Holandské hráze	John Henry Twachtman	asi 1885–88	Lept amerického impresionisty. Většinu plochy nechal prázdnou, vodu a nebe naznačuje pár čar mezi loděmi, rákosím a větrnými mlýny.
+0506	Stroje zvedající kameny na štít Louvru	Sébastien Leclerc	1677	Lept s rytinou ze stavby průčelí Louvru. Stroj vlevo vpředu sloužil k tažení obřího kamene, nahoře na stavbě stojí jeřáby a dole se hemží dělníci.
+0507	Most Solférino v noci	Eugène Delâtre	asi 1898	Barevná akvatinta s leptem, technika vhodná pro plynulé tóny noci. Lampy pařížského nábřeží svítí pod oblouky mostu a lesknou se v Seině.
+0508	Východ měsíce	Arthur Wesley Dow	asi 1915	Barevný dřevořez složený z několika jednoduchých ploch. Měsíc je nepotištěný papír a jeho odraz na vodě tvoří jen pár světlých skvrn.
+0509	Rybáři z Boulogne	Paul Martin	asi 1897	Fotografie rybářů na francouzském nábřeží, většinou zezadu a bez pózování. Muž uprostřed pohnul hlavou, proto je jeho tvář rozmazaná.
+0510	Měsíc nad San Gimignanem	John Lorin Black	1929	Akvarel z toskánského města známého středověkými věžemi. Žena a dítě jdou bosky po cestě a úplněk za nimi osvětluje krajinu.
+0511	Hiracuka, zastávka na cestě Tókaidó	Utagawa Hirošige	asi 1840	Barevný dřevořez ze série o zastávkách na cestě mezi Edem a Kjótem. Převozníci vezou pocestné přes řeku, v pozadí stojí hora Fudži.
+0512	Velký parník u nábřeží v Paříži	Auguste Lepère	před 1918	Dřevoryt s rušným nábřežím Seiny. Dělníci a povozy se hemží u parníku, za řekou stojí kopule Francouzského institutu a v dálce věže Notre-Dame.
+0513	Studie orchidejí	Neznámý autor, Francie	70. léta 19. století	Fotografie ze skleněného negativu. Tři stonky orchidejí na hladkém pozadí působí jako botanická kresba a každý má jiný tvar květů.
+0514	Můra, tři motýli a dva brouci	Václav Hollar	1646	Lept pražského rodáka proslulého přesností drobných detailů. Všimněte si očních skvrn na křídlech a dvou malých brouků po stranách.
+0515	Průčelí Parthenonu při západu slunce	Joseph Pennell	1913	Litografie athénského chrámu kreslená mastnou křídou. Poslední světlo zasahuje jen štít a hlavice sloupů, dole už leží stín.
+0516	Stráň	Charles Burchfield	1917	Akvarel z okolí malířova rodného Salemu v Ohiu. Tráva se skládá z opakovaných obloučků a stromy na hřebeni obklopuje světlý obrys.
+0517	Pohled na Amsterdam od severozápadu	Rembrandt van Rijn	asi 1640	Lept s nízkým obzorem, nad kterým Rembrandt nechal nebe úplně prázdné. Město tvoří úzký pás věží, stožárů a větrných mlýnů.
+0518	Rodina u jídla	Rodina Le Nainů	asi 1645–55	Olejomalba z okruhu bratří Le Nainů, francouzských malířů všedního života. Muž se sklenkou vína hledí přímo na nás, pod židlí sedí pes.
+0519	Komíny továrny v Le Creusot	Auguste Brouet	počátek 20. století	Lept s akvatintou z francouzského hutního města. Kouř z komínů se mísí s mraky a továrna pod ním splývá do jednoho tmavého pásu.
+0520	Ostrov	Henri Rivière	1898	Barevná litografie od obdivovatele japonských dřevořezů. Prozrazují to zřetelné obrysy, ploché tóny i borovice oříznuté okrajem obrazu.
+0521	Interiér divadla Nakamura	Okumura Masanobu	1740	Ručně kolorovaný dřevořez z divadla kabuki. Linie sbíhající se k jevišti dodávají sálu hloubku, vlevo vede mezi diváky lávka pro herce.
+0522	Fíkovník pryžodárný, Ásám, Indie	Charles T. Scowen	80. léta 19. století	Fotografie na albuminovém papíře. Ploché kořeny vystupují ze země jako nízké zídky a vinou se od kmene až k okrajům snímku.
+0523	Ovce	Charles-Émile Jacque	1868	Lept od malíře, který proslul obrazy ovcí. Jedna se pase, druhá odpočívá a třetí vykukuje zpoza ní přímo na nás.
+0524	Potok Wu-ling	Ča Š'-piao	1684	List z alba malovaný tuší a lehkými barvami. Název odkazuje k bájnému Prameni broskvových květů, malíř však ukázal jen dva muže v hovoru na loďkách.
+0525	Zřícenina hradu Dürnstein, Dolní Rakousy	Jakob Alt	19. století	Litografie hradu nad Dunajem, kde byl vězněn anglický král Richard Lví srdce. Dva chodci vpředu ukazují, jak vysoko zřícenina stojí.
+0526	Parní rypadlo v průkopu Bas Obispo	Joseph Pennell	1912	Litografie ze stavby Panamského průplavu. Rypadlo nakládá skálu na vagony a nahoře na svahu projíždí další vlak s oblakem kouře.
+0527	Most a tržiště Rialto v Benátkách	Michele Marieschi	1741	Lept rušného Canalu Grande. Za gondolami se klene slavný most s řadou krámků a vlevo na schodech si povídá elegantní společnost.
+0528	Dordrecht	Václav Hollar	17. století	Lept pražského rodáka Hollara podle předlohy vlámského malíře Peeterse. Nad hradbami a stromy vyčnívá mohutná kostelní věž, v přístavu stojí lodě.
+0529	Báseň, kterou napsal Kakinomoto no Hitomaro	Kacušika Hokusai	1835–36	Barevný dřevořez ze série, v níž staré básně svérázně vykládá chůva. Místo dlouhé osamělé noci z veršů tu rybáři táhnou síť proti proudu.
+0530	Zátiší s ovocem	Emilie Preyer	1873	Olejomalba, ve které vyniká sklo, kov i slupky ovoce. V karafě se zrcadlí okno, na broskvi vpravo sedí vosa a nůž přečnívá přes okraj stolu.
+0531	Rolandseck, Nonnenwerth a Drachenfels	Jules de Joly	19. století	Litografie údolí Rýna se zříceninami na skalách a klášterním ostrovem. Po řece pluje obrovský vor, na kterém jsou desítky veslařů i domky.
+0601	Kachny	Karl Bodmer	asi 1860	Litografie tichého lesního zákoutí. Bílá kachna s roztaženými křídly je nejsvětlejším místem obrazu, další kachny splývají se stínem pod keři.
+0602	Pohled na Parthenón	Adolphe Braun & Co.	80. léta 19. století	Velká fotografie Akropole, takzvaný uhlotisk, který téměř nebledne. Před chrámem leží stovky úlomků, vlevo stojí Erechtheion.
+0603	Palác s nádvořím u laguny	Canaletto	asi 1750–55	Kresba perem a štětcem, takzvané capriccio neboli smyšlený pohled. Portál si Canaletto vypůjčil ze skutečného benátského paláce, zbytek si vymyslel.
+0604	Paříž	Adolphe Rouargue	asi 1830–55	Tisk s pohledem z výšky na Louvre a Seinu s jejími mosty. V dálce poznáte věže Notre-Dame a vpravo na obzoru kopuli Pantheonu.
+0605	Plavební znamení	Arthur Briscoe	1925	Lept klidného dne na vodě. Tmavý kůl vpředu dělí obraz na dvě části a plachty nákladních lodí se dlouze odrážejí na hladině.
+0606	Szarlej v Horním Slezsku	Carl Julius Rieden	asi 1850	Ručně kolorovaná litografie povrchového dolu. Muži i ženy odvážejí kameny na kolečkách, nad jámou kouří komíny a stojí venkovské domky.
+0607	Vzory u Erijského jezera	Clarence Holbrook Carter	1930	Olejomalba s výhledem na jedno z amerických Velkých jezer. Kmeny, větve a skvrny světla na trávě skládají vzor, za kterým leží širá voda.
+0608	Suhara, zastávka na cestě Kisokaidó	Utagawa Hirošige	1835–36	Barevný dřevořez ze série o horské cestě mezi Edem a Kjótem. Pocestní utíkají před lijákem pod střechu, jezdec v dálce je jen tmavou siluetou.
+0609	Poštovní cesta	Carle Vernet	1817	Barevný tisk podle kresby malíře známého obrazy koní. Muž v cylindru práská bičem, druhý se drží sedla a v dálce je vidět kočár.
+0610	Monumentální klenutý sál se schodištěm	Giuseppe Galli Bibiena	1725–50	Kresba perem a štětcem od člena slavné rodiny divadelních architektů. Sál je zobrazený z rohu, takže oblouky ubíhají na obě strany.
+0611	Most Tournepiche v Périgueux	Édouard Baldus	1860	Fotografie z papírového negativu. Dlouhá expozice vyhladila řeku, na domech za mostem se ale dají přečíst i nápisy obchodů.
+0612	Oblouk mostu Notre-Dame v Paříži	Charles Meryon	1853	Lept s pohledem zpod mostu. Oblouk rámuje věže Conciergerie, vpravo visí na laně muž a pod ním jsou lidé v loďkách.
+0613	Puťa, puťa!	Charles-Émile Jacque	1864	Lept ze dvora venkovského stavení. Bosý chlapec sype slepicím z dlaně, děvčátko se opírá o sud a pozoruje hejno u svých nohou.
+0614	Kybelin chrám v Římě	Giovanni Battista Piranesi	1758	Lept s rytinou kruhového chrámu, dnes připisovaného Herkulovi. V Piranesiho době byl kostelem: mezi sloupy jsou zdi a na střeše zvonička.
+0615	Dvě galéry za ozbrojeným trojstěžníkem	Pieter Bruegel starší	1561–65	Rytina podle Bruegelovy kresby. Nad loděmi se odehrává řecký mýtus: Faethón padá z vozu Slunce a Zeus na něj z oblaku míří bleskem.
+0616	Koloseum	Giovanni Battista Piranesi	1776	Rytina římského amfiteátru z ptačí perspektivy. Uprostřed arény stojí kříž a po obvodu kapličky, lidé jsou proti stavbě nepatrní.
+0617	Brokátový most v provincii Suó	Kacušika Hokusai	počátek 30. let 19. st.	Barevný dřevořez ze série o slavných japonských mostech. Chodci s klobouky a deštníkem přecházejí v dešti přes strmé dřevěné oblouky.
+0618	Roztroušené borovice u řeky Tone	Utagawa Hirošige	vydáno 1919	Barevný dřevořez. Tento list vyšel až dlouho po Hirošigově smrti. Plachty nákladních lodí jsou na něm vyšší než borovice z názvu.
+0619	Trajánův sloup v Římě	Lievin Cruyl	1666	Lept živého římského náměstí. Reliéf ovinutý kolem sloupu líčí činy císaře Trajána, na vrcholu ale stojí socha svatého Petra.
+0620	Kráva a osel	Charles Meryon	1849	Meryon špatně rozlišoval barvy a proslavil se černobílými lepty. Srst obou zvířat v mělké vodě skládá z krátkých hustých čárek.
+0621	Říční krajina s velkým stromem	Augustin Hirschvogel	1546	Lept, který zřejmě vznikl po umělcově cestě po Dunaji. Mohutný kmen vpředu je oříznutý okrajem, za ním leží řeka a hrad s dřevěným mostem.
+0622	Rybáři na Zuiderzee	Charles Meryon	1850	Meryon býval námořním důstojníkem. Tento lept vytvořil podle nizozemského malíře Zeemana, na velké lodi vpravo visí vedle plachty rybářská síť.
+0623	Závod dračích lodí	A Chan	asi 1870	Fotografie z jihočínského Kantonu. Dlouhá loď plná pádlujících mužů míjí zakotvené čluny, za nimi se zvedají plachty džunky.
+0624	Pohled na Ósaku	Oda Kazuma	1917	Litografie japonského města protkaného vodními cestami. Lodníci pracují na nákladních člunech, za kamennou zdí stojí řada vysokých stromů.
+0625	Omnibus	Frank Wilcox	asi 1919	Lept pařížského koňského omnibusu z doby, kdy ho už nahrazovaly tramvaje a autobusy. Po točitých schodech se stoupalo na otevřené horní patro.
+0626	Bazilika svatého Petra v Římě	Lievin Cruyl	1666	Lept náměstí v době, kdy se ještě stavěla Berniniho kolonáda. Vlevo stojí lešení, kolem leží opracované kameny a voli odpočívají u naloženého vozu.
+0627	Strašidelný příběh	Walter MacEwen	1887	Olejomalba amerického malíře, který pracoval v Nizozemsku. Žena u kolovratu vypráví, ostatní napjatě poslouchají a děvčátko k sobě tiskne panenku.
+0628	Kříž na rozcestí	Frederick Landseer Griggs	1933	Lept anglické krajiny v šikmém světle. Vysoký kříž se rýsuje proti jasnému nebi, vpravo pod stromy se zastavila laň.
+0629	Ols Maria	Anders Zorn	1919	Lept mladé ženy, která hraje na kytaru a zřejmě i zpívá. Tvář a ruce vystupují ze tmy, kterou Zorn složil z rychlých rovnoběžných čar.
+0630	Palác jeptišek v Uxmalu	Désiré Charnay	asi 1860	Fotografie mayské stavby v Mexiku, které klášterní jméno dali až Španělé. Fasádu zdobí kamenné masky a tělo opeřeného hada.
+0701	Hrad Warwick od jihovýchodu	Paul Sandby	1776	Lept s akvatintou, která napodobuje plynulé tóny akvarelu. Hrad stojí nad řekou Avon, vlevo ve stínu stromů odpočívá skupina lidí.
+0702	Hora Fudži ze Surugadai v Edu	Kacušika Hokusai	19. století	Barevný dřevořez ze série Třicet šest pohledů na horu Fudži. Nejvyšší hora Japonska je tu jen malá, v popředí jdou pocestní a nosiči.
+0703	Vily v Trouville	Gustave Caillebotte	1884	Olejomalba z útesu na normandském pobřeží. Cihlové vily se krčí v rohu pod svahem a většinu plátna zabírá moře s několika drobnými plachetnicemi.
+0704	Ferdinandův most ve Vídni	Jakob Alt	19. století	Litografie s živým nábřežím Dunajského kanálu. Koně s jezdci táhnou dlouhé lano, které vede přes vodu mimo obraz, vzadu stojí most o dvou obloucích.
+0705	Via Appia	Edward Bruce	asi 1929	Olejomalba jedné z nejstarších římských silnic, která vedla z Říma na jih. Dnes ji mezi cihlovými zříceninami lemují cypřiše a košaté pinie.
+0706	Violette Heymann	Odilon Redon	1910	Pastelový portrét neteře pařížského sběratele. Redon, dříve známý hlavně černobílými pracemi, ji obklopil květy, které se vznášejí bez vázy i záhonu.
+0707	Most s městem v dálce	Neznámý autor	19. století	Fotografie z doby skleněných negativů. Podle dvou štíhlých věží kostela svatého Leodegara jde o Lucern, kde řeka Reuss vytéká z jezera.
+0708	Přístav Gloucester	Winslow Homer	1873	Homer kreslil pro časopisy a rytci převáděli jeho kresby do dřeva. Sedm chlapců tu lenoší ve člunech, jeden sedí na samé přídi a vzadu plují škunery.
+0709	Opatství Rievaulx, Yorkshire	J. M. W. Turner	19. století	List z Turnerova souboru krajin Liber Studiorum. Linie vyleptal sám Turner, stíny doplnil rytec mezzotintou. Měřítko zříceniny udává sedící postava.
+0710	Úplněk nad Takanawou	Utagawa Hirošige	asi 1831	Barevný dřevořez ze série slavných míst Eda, dnešního Tokia. Hejno hus letí přes měsíc nad zálivem, který lemuje řada střech.
+0711	Brána Arsenalu v Benátkách	Michele Marieschi	1741	Lept slavné benátské loděnice. Měla dvě brány: zdobeným portálem vlevo vcházeli řemeslníci, mezi věžemi vzadu proplouvaly lodě.
+0712	Kreslíř	Claude Lorrain	asi 1630–60	Kreslíře z názvu je třeba chvíli hledat: sedí vlevo dole s deskou na kolenou. Zbytek leptu patří stromům, hradbám a plachetnicím v přístavu.
+0713	Léto na venkově	Winslow Homer	1869	Dřevoryt pro časopis. Čtyři ženy v nabíraných sukních hrají na louce kroket, po trávě jsou rozmístěné branky a koule.
+0714	Peřeje Yuen Fu	John Thomson	1873	Fotografie z knihy o čínské řece Min, tištěná uhlotiskem. Dlouhá expozice proměnila proud v jemné šmouhy, muž na balvanu zůstal ostrý.
+0715	Hagar Silsilis v Egyptě	David Roberts, Louis Haghe	1847	Barevná litografie podle Robertsovy kresby z cesty po Egyptě. Nad Nilem stojí nízko slunce a dva muži na břehu čerpají vodu dlouhými vahadly.
+0716	Ovce a mouchy	Karel Dujardin	1655	Lept ovce, která leží na pastvině s pootevřenou tlamou. Vlnu tvoří stovky drobných kudrlinek, každou mouchu jen několik krátkých čárek.
+0717	Zámek Chenonceau	Charles Meryon	1856	Lept zámku stojícího přímo v řece Cher. Na mostě vpravo chybí dlouhá galerie, kterou je Chenonceau dnes známé.
+0718	Na pláži v Long Branch	Winslow Homer	1870	Dřevoryt z přímořského letoviska v New Jersey. Tři ženy sedí v kočáře na břehu moře, z kočího se do obrazu vešla jen část těla.
+0719	Podpis Deklarace nezávislosti	Asher B. Durand	1823	Grafika podle obrazu Johna Trumbulla. Navzdory názvu se tu nepodepisuje: pětičlenný výbor u stolu teprve předkládá Kongresu návrh textu.
+0720	Noční déšť v Karasaki	Utagawa Hirošige	asi 1835	Barevný dřevořez ze série Osm pohledů na Ómi. Proslulá borovice u jezera Biwa mizí v lijáku a její větve podpírají bambusové tyče.
+0721	Pohled na Benátky	Carlo Ponti	asi 1860	Fotografie tichého benátského kanálu. Nehybná voda zrcadlí oblouk mostu, na kterém stojí hlouček lidí, nábřeží pod ním je úplně prázdné.
+0722	Přepřahání koní	Samuel Williams Fores	19. století	Rytina ze série vzpomínek na cestování dostavníkem. Podkoní u silnice vyměňují spřežení, nahoře na voze zatím čekají muži v cylindrech.
+0723	Říční krajina se třemi loděmi	Albertus van Beest	19. století	Kresba štětcem a tuší, celá v odstínech šedi. Rybáři se zastavili v mělké vodě, na břehu vpravo leží vrše a síť.
+0724	Městečko Perros-Guirec	Henri Rivière	1896	Barevná litografie z Bretaně. Ploché tvary, silné obrysy i monogram ve tvaru pečeti prozrazují, že Rivière obdivoval japonské dřevořezy.
+0725	Dóžecí palác v Benátkách	David Young Cameron	1902	Lept a suchá jehla. Umělec nechal spodní část listu skoro prázdnou pro lagunu. Dvě okna vpravo sedí níž než ostatní a mají bohatší kružby.
+0726	Kuchyňské náčiní s pórkem, rybou a vejci	Jean-Siméon Chardin	asi 1734	Olejomalba z doby, kdy Chardin maloval tytéž kuchyňské předměty znovu a znovu, jen jinak rozestavené. Pórek tu přečnívá přes okraj stolu.
+0727	Drobný déšť na nábřeží řeky Sumidy	Utagawa Hirošige	asi 1840	Barevný dřevořez ze série pohledů na Edo, dnešní Tokio. Déšť tvoří tenké svislé linky a chodci se před ním u brány torii kryjí deštníky.
+0728	Benátky v měsíčním světle	Carlo Naya	70. léta 19. století	Fotografie mostu Rialto přes Canal Grande. Měsíční noc je nejspíš iluze: ostré stíny na průčelích prozrazují denní světlo, tmu dodal až tisk.
+0729	Polední odpočinek	Winslow Homer	1873	Dřevoryt z časopisu: tři chlapci odpočívají v trávě a pes hlídá talíř. Vzadu žena krmí slepice a na šňůře schne prádlo.
+0730	Přírodní most v Sorrentu	William Stanley Haseltine	1856	Olejomalba na papíře, který je nalepený na plátně. Skalním obloukem proniká z moře do tmavé tůně úzký pruh světla, na útesech stojí zbytky zdí.
+0731	Erupce Vesuvu v roce 1769	Thomas Sutherland	1808	Akvatinta umí jemné přechody tónů, a hodí se tak k dýmu i noční obloze. Erupci i měsíc nad úbočím sleduje z kopce v popředí hrstka diváků.
+0801	Edinburgh od kaple svatého Antonína	Richard Parkes Bonington	1826	Litografie s výhledem na hrad zahalený oparem, vpravo leží palác Holyrood. V popředí se několik lidí hřeje u ohně a opodál stojí krávy.
+0802	Zátiší s ptáky a ovocem	Giovanna Garzoni	asi 1650	Akvarel na pergamenu. Mezi ovocem sedí vlha s dlouhým zahnutým zobákem a tři stehlíci. Malířka nevynechala ani skvrny na listech.
+0803	Železniční most v Mohuči	Friedrich Foltz	19. století	Rytina mostu přes Rýn s kovovými oblouky a věžemi jako z hradu. Parní vlak právě přejíždí řeku a pod ním proplouvá kolesový parník.
+0804	Pasáček volů	Kamisaka Sekka	1909	Přípravná kresba tuší a barvami na průsvitném papíře pro tištěnou sérii Květy sta světů. Chlapec hraje na flétnu, volova hlava zabírá půl listu.
+0805	Akrokorint z Korintu, Řecko	Joseph Pennell	1913	Litografie kreslená volně jako uhlem. Mohutné dórské sloupy Apollónova chrámu rámují skalnatou horu, na které stávala pevnost starého Korintu.
+0806	Moře pod širým nebem	Eugène Boudin	1860	Pastel, jaké Boudin kreslil přímo u moře, aby stihl proměny oblohy. Moři nechal jen úzký pruh dole, zbytek patří mrakům.
+0807	V přístavu	Frank Meadow Sutcliffe	asi 1880	Fotografie přístavu s kolesovými parníky, z jednoho stoupá hustý dým. Na zádi lodi vpravo se dá přečíst její jméno: Cleveland.
+0808	Canal Grande v Benátkách	Michele Marieschi	1741	Lept s výhledem od mostu Rialto. Ve velké budově vpravo měli sídlo a sklady němečtí kupci. Všimněte si řady trychtýřovitých komínů.
+0809	Nosiči vody	Jean-Henri Marlet	20. léta 19. století	Litografie ze série výjevů z Paříže. Nosiči čekají u kašny a sedí na vlastních vědrech, muž vlevo nese plná vědra a obruč mu je drží dál od nohou.
+0810	Velká ovčí ohrada	Charles François Daubigny	1862	Kresba vyrytá do začerněné skleněné desky a otištěná světlem na fotografický papír. Podpis vlevo dole vyšel zrcadlově obrácený.
+0811	Hora Fudži z průsmyku Mišima	Kacušika Hokusai	19. století	Barevný dřevořez ze série Třicet šest pohledů na horu Fudži. Pocestní se snaží obejmout kmen obrovského stromu, který horu zčásti zakrývá.
+0812	Pantheon v Římě	Giovanni Battista Piranesi	1761	Lept dokončený rytinou ukazuje starověký chrám, ze kterého se stal kostel. Dvě zvonice nad průčelím byly později odstraněny.
+0813	Maják v Clevelandu u Erijského jezera	Pierre Eugène Aubert	asi 1839–41	Rytina podle předlohy malíře Karla Bodmera. Vlny se tříští o maják, v dálce pluje kolesový parník, který si pomáhá i plachtami.
+0814	Vítězný oblouk v Paříži	Édouard Baldus	60. léta 19. století	Fotografie z doby, kdy baron Haussmann přestavoval Paříž. V popředí leží hromada dlažebních kostek a dlouhá expozice vymazala z ulice téměř všechny lidi.
+0815	Deštivá Malá Itálie	Alpo S. Tuura	1927	Kresba křídou Conté. Mokrá vozovka zrcadlí světla i auta a na domech vlevo se dají přečíst nápisy HOTEL a EAT.
+0816	Čas sklizně	George Inness	1864	Olejomalba, ve které sklizeň zabírá jen malý kout. Vlevo nakládají drobné postavy seno a jedna stojí až nahoře na fůře, nad nimi se tyčí stromy a mraky.
+0817	Větrný mlýn	Rembrandt van Rijn	1641	Lept od umělce, který byl sám synem mlynáře. Jemný šedý tón oblohy vznikl působením síry na kovovou desku.
+0818	Stanice Nagakubo na cestě Kisokaidó	Utagawa Hirošige	1835–36	Barevný dřevořez ze série o zastávkách na horské cestě mezi Edem a Kjótem. Po mostě jdou v měsíčním světle siluety, v popředí se dítě veze na psovi.
+0819	Zajíc	Félix Bracquemond	1865	Lept do měkkého krytu, který napodobuje zrnitou stopu kresby. Zajíc sedí nehnutě se vztyčenýma ušima, za ním pádí zvířata a v dálce stojí lidé.
+0820	Lodě ve svěžím větru	J. M. W. Turner	1808	List z Turnerova souboru krajin Liber Studiorum. Linie vyleptal on sám, tóny moře a mraků dodal v mezzotintě jeho jmenovec, rytec Charles Turner.
+0821	Venkovanky při praní prádla	Neznámý autor, Francie	konec 70. let 19. století	Fotografie prádelního dne na francouzském venkově. Jedna žena pere v dřevěné kádi, druhá ždímá a světlé prádlo vystupuje z tmavého křoví.
+0822	Dáma a havrani	Edward Calvert	1829	Drobný dřevoryt umělce z okruhu ctitelů Williama Blakea. Dáma jde bosa mezi stromy, zatímco havrani krouží nad korunami vpravo.
+0823	Tiberský ostrov v Římě	Giovanni Battista Piranesi	1775	Lept dokončený rytinou. Zarostlé zdivo v popředí má tvar lodního boku, tak totiž starověcí stavitelé upravili konec ostrova.
+0824	Knihovna v Benátkách	Canaletto	1735–46	Lept malíře známého hlavně obrazy Benátek. Za řadou oblouků sídlí knihovna svatého Marka, vpravo je vidět pata zvonice.
+0825	Osmidílný most v provincii Mikawa	Kacušika Hokusai	počátek 30. let 19. st.	Barevný dřevořez ze série o pozoruhodných mostech Japonska. Lávka z prken se klikatí nad mokřadem a chodci se na ní zastavují a rozhlížejí.
+0826	Zřícenina hradu Visegrád, Maďarsko	Jakob Alt	19. století	Litografie z ohybu Dunaje. Zbytky hradu leží na vrcholu kopce, další věž stojí dole u kostela a po cestě projíždí jezdec v plášti.
+0827	San Giorgio v Benátkách	James McNeill Whistler	1886	Lept, ve kterém Whistler nechal velkou část desky prázdnou. Stačí řada lodí a vzdálený obrys kostela a z holého papíru je laguna.
+0828	Chrám v Abú Simbelu	Robert Murray	1856	Fotografie z papírového negativu zachycuje menší ze dvou chrámů. Královna Nefertari stojí mezi dvěma sochami Ramesse II. a je stejně velká jako on.
+0829	Hektor, Alexandr a Julius Caesar	Lucas van Leyden	1515–17	Dřevořez z cyklu o devíti vzorných hrdinech, kam středověk řadil i tyto tři pohany. Alexandr jede na slonovi, který má tlapy spíš jako lev.
+0830	Castelnaudary	George Barnard	1835	Litografie města na Canal du Midi v jižní Francii. Na nábřeží se překládá zboží mezi vozem a loděmi, nad vodou stojí větrný mlýn a kostel.
+0831	Zámecká terasa v Heidelbergu	Ernst Fries	1820	Litografie tištěná ze tří kamenů, dva z nich dodaly podkladové tóny. Mezi zdmi hradu, pobořeného ve válkách 17. století, se procházejí návštěvníci.
+0901	Kůzle	Joan Jordan	1928	Linoryt pracuje jen s plnou barvou a prázdným papírem. Kůzle je skoro celé tmavé, trávu kolem něj tvoří jednotlivé dlouhé tahy.
+0902	Ponocný	Samuel Palmer	1879	Lept k Miltonově básni Il Penseroso. Ponocný se zvoncem prochází vesnicí, dobytek už leží a za svahem svítí měsíc.
+0903	V trupu vlakového trajektu, řeka Clyde	Muirhead Bone	1917–18	Litografie ze skotské loděnice za první světové války. Uvnitř rozestavěné lodi se hemží desítky dělníků a nad nimi visí obrovský kotel.
+0904	Lodě na moři	Abraham Zeeman	asi 1732	Lept s nizozemskými loděmi, které zdobí velké vlajky. Vpravo pluje jachta s boční ploutví na trupu, vpředu vesluje člun plný lidí.
+0905	Most Jahagi v Okazaki	Utagawa Hirošige	1833	Barevný dřevořez ze série o cestě Tókaidó mezi Edem a Kjótem. Po dlouhém mostě kráčí průvod s prapory a zavazadly k hradu na druhém břehu.
+0906	Zeleninový trh	Richard Earlom	1779	Mezzotinta podle obrazu vlámského malíře Franse Snyderse. Zelenina se vrší na zemi i v koších a kůň vlevo natahuje krk ke květáku.
+0907	Yosemitské údolí ze stezky Mariposa	Charles Leander Weed	asi 1865	Fotografie z negativu velkého asi 43 krát 56 centimetrů. Osamělý strom dělí záběr a muž opřený o kmen ukazuje, jak rozlehlá je krajina za ním.
+0908	Santa Maria della Salute v Benátkách	Michele Marieschi	1741	Lept chrámu, který Benátky postavily jako dík za konec moru. Umělec ho zachytil přes Canal Grande, z břehu plného gondol a lodníků.
+0909	Kaňon Wildcat	Ernest Haskell	1919	Lept doplněný rytinou. Kopce jsou skoro jen prázdný papír s několika obrysy, tmavé keře sledují rokle, které se sbíhají dolů k farmě.
+0910	Sibyllin chrám v Tivoli	Giovanni Battista Piranesi	asi 1761	Lept dokončený rytinou. Kruhový chrám se dnes obvykle nazývá Vestin. Vedle drobných postav mezi kameny vypadají jeho sloupy ještě vyšší.
+0911	Bordeaux z nábřeží Quai des Chartrons	Eugène Boudin	1874	Olejomalba z roku, kdy Boudin vystavoval s budoucími impresionisty. Stěžně velkých lodí protínají oblohu, které patří většina plátna.
+0912	První šití	Seymour Joseph Guy	1884	Lept s výjevem z domácnosti. Starší dívka natahuje nit a malá ji s pootevřenými ústy sleduje, v ruce drží svůj kousek látky.
+0913	Kapři mezi vodními rostlinami	Kacušika Hokusai	1831	Barevný dřevořez určený na vějíř, proto ty oblé rohy a výřez pro držadlo. Dva kapři se kříží, jeden míří vzhůru a druhý ke dnu.
+0914	Skalní dómy v Yosemitech ze Sentinel Dome	Carleton E. Watkins	asi 1865–66	Fotografie z mimořádně velkého negativu, vpravo vystupuje skála Half Dome. Watkinsovy snímky pomohly prosadit zákon na ochranu Yosemit.
+0915	Provins ve Francii	Auguste Lepère	1910	Lept města proslulého středověkými trhy. Přes široké náměstí jde žena s dětmi, za ní stojí hrázděné domy a kamenná budova s vysokým štítem.
+0916	Nakaguni	Kamisaka Sekka	1909	Kresba tuší a barvami. Dvořan Nakaguni z Příběhu rodu Taira sedí v trávě u branky: císařovu milou našel podle zvuku její citery.
+0917	Železárny Rešice	Andreas Groll	asi 1860	Fotografie železáren na území dnešního Rumunska. Mezi kopci se kouří z vysokých komínů a hned za zdí závodu stojí řada domků s ploty.
+0918	Východní brána ve Winchelsea, Sussex	J. M. W. Turner	19. století	List z Turnerova souboru krajin Liber Studiorum, lept s tóny v mezzotintě. Kolem zbytků městské brány ženou pastýři ovce a krávu.
+0919	Krajina s potokem a balvanem	William Allen Wall	80. léta 19. století	Akvarel doplněný krycím kvašem, kterým malíř vytáhl světlé větvičky přes tmavé listí. Balvan se zrcadlí v tiché zátočině potoka.
+0920	Útes	Henri Rivière	1897	Barevná litografie ze série Podoby přírody, pohled od autorova letního domu v Bretani. Na skále vpravo sedí dvě děti a hlídají stádo.
+0921	Nábřeží Praya v Hongkongu	William Pryor Floyd	1866–73	Fotografie nábřeží z koloniální doby. Řada světlých obchodních domů s arkádami odděluje vodu od tmavého svahu, pod nimi kotví čluny.
+0922	Pont Neuf a Samaritaine zpod mostního oblouku	Charles Meryon	1855	Lept starší Paříže, jakou Meryon už nezažil. Věž s hodinami za mostem je vodárna Samaritaine, zbořená dřív, než se narodil.
+0923	Stanice Kanó na cestě Kisokaidó	Utagawa Hirošige	asi 1835–37	Barevný dřevořez ze série o horské cestě mezi Edem a Kjótem. Průvod feudálního pána míjí hrad a dva muži s odloženými klobouky uctivě čekají u cesty.
+0924	Cirkusoví koně	Clarence Holbrook Carter	1933	Olejomalba ze zákulisí cirkusu. Místo představení vidíme dva bílé koně přivázané ve stanu, jak stojí s hlavami těsně u sebe.
+0925	Hrad Borthwick od východu	John Clerk of Eldin	asi 1770	Lept skotského hradu s mohutnou obytnou věží. Autor se zapsal do dějin hlavně knihou o námořní taktice.
+0926	Weissenkirchen, Dolní Rakousy	Jakob Alt	19. století	Litografie z údolí Wachau na Dunaji. U cesty dozrávají velké dýně a muž si sedl, aby si odpočinul od plné putny.
+0927	Útes na mořském břehu	Hendrick Goltzius	asi 1600	Dřevořez tištěný ze tří desek: jedna nese linie, dvě tóny. Loď vpravo zápasí s vlnami a na kameni vpředu je umělcův monogram HG.
+0928	Hrad Chillon	Adolphe Braun	asi 1870	Uhlotisk, fotografická technika s velmi stálými tóny. Hrad na břehu Ženevského jezera proslavil Byron básní Vězeň chillonský.
+0929	Ráno	Adrien Lavieille podle Milleta	1860	Dřevoryt podle Milletovy kresby z cyklu o čtyřech denních dobách. Stejný výjev podle něj později namaloval Vincent van Gogh.
+0930	Pohled na Rouen	Camille Pissarro	1884	Lept jednoho z předních impresionistů. Katedrála je jen tmavá silueta, která se zrcadlí v Seině, a oblohu tvoří rychlé čáry.
+1001	Egyptská klisna	Théodore Géricault	1822	Litografie malíře, který koně kreslil celý život. Klisna a její vodič jsou propracovaní do detailu, muži pod palmou zůstali jen v náznaku.
+1002	Palác Pesaro v Benátkách	Michele Marieschi	1741	Lept paláce na Canal Grande, kde dnes sídlí galerie moderního umění. Před ním projíždějí gondoly a vlevo dole postává elegantní společnost.
+1003	Stará věž ve Visegrádu, Maďarsko	Jakob Alt	19. století	Litografie, tedy tisk z kresby na kameni. Poutník s holí vzhlíží k rozlomené věži, do níž je vidět jako na řezu. Vlevo dole teče Dunaj.
+1004	Báseň císaře Tendžiho	Kacušika Hokusai	1835–36	Barevný dřevořez k básni o noci v chatrči na rýžovém poli. Hokusai k ní přidal podzimní sklizeň: rolníci odnášejí těžké snopy.
+1005	Asuán na břehu Nilu	Antonio Beato	70.–80. léta 19. století	Fotografie ze skleněného negativu. Dlouhá šikmá ráhna nilských plachetnic se kříží nad střechami a palmami a jejich odrazy se chvějí ve vodě.
+1006	Hieronymus Schurstab, norimberský starosta	Hanns Lautensack	1554	Lept s výhledem na vesnický kostel. Latinské verše na desce mluví za portrétovaného: je mu 42 let, oplakává války a prosí Boha o mír.
+1007	Rybí trh	Camille Pissarro	1902	Olejomalba přístavu v Dieppe, viděného z výšky. Dav před tržnicí tvoří jen krátké tahy štětcem a pára z lodí se mísí s mraky.
+1008	Schody v italské zahradě	Jean-Claude-Richard Saint-Non	1766	Lept s akvatintou, která tiskne plochy tónu, jako by je nanesl štětec. Předlohu nakreslil Fragonard, zkrácené jméno je vlevo dole.
+1009	Hrad se dvěma věžemi	Jan van de Velde II	1616	Lept hradu obklopeného vodou, ke kterému vede zvedací most. Po hladině pluje loďka s besídkou z listí a vpravo od ní labutě.
+1010	Bridge Street v Chesteru	Augustus Kelham	1865	Fotografie ze skleněného negativu. Uprostřed dlážděné ulice stojí řada kočárů a nápis vpravo láká na portrétní vizitky, tehdejší módu.
+1011	Kanagawa, horní konec ulice	Utagawa Hirošige	19. století	Barevný dřevořez ze série o zastávkách na cestě Tókaidó. Ve strmé ulici nad zálivem tahají ženy z hostinců pocestné dovnitř.
+1012	Říjnový den	Frank K. M. Rehn	před 1915	Olejomalba bez břehu, bez lodi a bez lidí: jen vlny až k obzoru. Hřebeny a pěnu tvoří viditelné, husté tahy štětcem.
+1013	Časné ráno po bouři na moři	Winslow Homer	1900–03	Olejomalba z pobřeží v Maine. Homer čekal na správné počasí a maloval jen ve čtyřech sezeních během dvou let. Považoval ji za své nejlepší moře.
+1014	Wilkinsburg, Pensylvánie	Alpo S. Tuura	1928	Lept, v němž se město mění v rytmus štítů a střech. Světlé a tmavé stěny se pravidelně střídají a šrafované nebe je doplňuje.
+1015	Hora Starr King, Yosemite	Albert Bierstadt	1866	Olejomalba podle skic z cesty do Yosemitského údolí, dokončená v New Yorku. Měřítko hor prozradí dvě drobné postavy s koněm vpravo.
+1016	Apollónův chrám u Hadrianovy vily	Giovanni Battista Piranesi	1768	Lept doplněný rytinou. Z kruhové stavby zbyla polovina, a tak je vidět dovnitř jako na jeviště. Vedle drobných postav působí ještě větší.
+1017	Pohled od dominikánského kláštera v Chalais	Félix Thiollier	asi 1865	Fotografie ze skleněného negativu. Mlha odděluje skalní stěnu od vzdálených hor a obloukem oříznutý horní okraj připomíná malovaný obraz.
+1018	Hra s gesty rukou	Hasegawa Jasumasa	asi 1760	Malba tuší a barvami na závěsném svitku. Tři hráčky naráz ukazují gesta a jejich kombinace určí vítězku. Další žena hraje na šamisen.
+1019	Zámek Pesteil v Polminhacu	Eugène Isabey	1832	Litografie zachovala zrnitý tah křídy na kameni. Hrad tu vypadá i jako statek: před věží stojí vůz sena a leží klády.
+1020	Jarmark v Imprunetě	Jacques Callot	1620	Lept, na kterém Callot rozmístil 1138 lidí, 45 koní, 67 oslů a 137 psů. Mezi stánky se obchoduje, krade i trestá.
+1021	Santa Chiara v Benátkách	Michele Marieschi	1741	Lept pohledu na Canal Grande. Vlevo stojí kostel s velkou kupolí, vpravo bohaté průčelí chrámu Scalzi a mezi nimi proplouvají gondoly.
+1022	Pohled na Gloucester, Massachusetts	Fitz Henry Lane	1835–36	Litografie rodného města autora, který ji sám nakreslil na kámen. Světlo prochází mraky a leskne se na hladině rybářského přístavu.
+1023	Postavy u jezera v lesnaté krajině	John Martin	1820	Kresba štětcem v jediném hnědém tónu. Světlé listy, kůra a kořeny nejsou namalované: je to papír, který autor nechal prázdný.
+1024	Písečné duny v Carsonské poušti, Nevada	Timothy H. O'Sullivan	1867	Fotografie ze skleněného negativu. Vůz v dunách je bývalá vojenská sanitka, kterou si fotograf předělal na pojízdnou temnou komoru.
+1025	Hladina jezera Misaka v provincii Kai	Kacušika Hokusai	počátek 30. let 19. století	Barevný dřevořez ze série 36 pohledů na horu Fudži. Hora je holá, letní, ale její odraz v jezeře má zasněžený vrchol a leží stranou.
+1026	Misie Santa Barbara	Henry Chapman Ford	1883	Lept františkánské misie v Kalifornii. Ke kostelu se dvěma věžemi přiléhá dlouhé křídlo s podloubím, za nímž se zvedají hory.
+1027	Jezero u Hakone	Utagawa Hirošige	1833	Barevný dřevořez ze série o cestě Tókaidó. V rokli pod strmou horou je vidět řada klobouků pocestných, vlevo v dálce bílá Fudži.
+1028	Americký statek na podzim	Currier & Ives	1869	Ručně kolorovaná litografie. Muž na žebříku češe ovoce, ostatní ho sbírají do koše a pod stromem už leží dýně.
+1029	Náměstí svatého Marka v Benátkách	Michele Marieschi	1741	Lept, v němž se dvě dlouhá průčelí sbíhají k bazilice a zvonici. Vpředu se procházejí Benátčané v pláštích a širokých sukních.
+1030	Rybáři prchající před bouří	Auguste Lepère	1892	Lept plný rychlých čar. Rybář se celou vahou opírá do vesla, déšť naznačují šikmé škrty a pěnu jen obrys na prázdném papíru.
+1031	Horní ledovec v Grindelwaldu, Švýcarsko	Adolphe Braun	1875–77	Fotografie vytištěná uhlotiskem. Z ledové brány na konci ledovce vytéká říčka, jejíž proud dlouhá expozice rozmazala dohladka.
+1101	Věž v Malgheře	Canaletto	1735–46	Lept malíře známého hlavně obrazy Benátek. Nebe i vodu skládá z vodorovných, lehce zvlněných čar a světlo nechává na holém papíru.
+1102	Šňůra s prádlem	Edwin Kaufman	1927	Lept dvorku, nejspíš v Clevelandu, kde autor tehdy žil. Prádlo visí mezi tmavými prkennými domky a plotem.
+1103	Jez v Sendžu, provincie Musaši	Kacušika Hokusai	počátek 30. let 19. století	Barevný dřevořez ze série 36 pohledů na horu Fudži. Hora vykukuje mezi sloupy stavidla, vedle koně s nákladem chytají dva muži ryby.
+1104	Tempio della Tosse u Tivoli	Giovanni Battista Piranesi	1763	Lept doplněný rytinou. Italský název znamená „Chrám kašle“. Z klenby antické stavby vyrůstají keře a lidé pod ní působí nepatrně.
+1105	Železnice u Mohuče	Friedrich Foltz	19. století	Rytina města na Rýně v době páry. Po mostě jede nákladní vlak, po řece kolesové parníky a vedle nich ještě plachetnice a vor.
+1106	Nábřeží Zattere v Benátkách	Otto H. Bacher	1880	Lept na jemném papíru podlepeném silnějším. Temný trup lodi vpravo převažuje nad celou řadou domů a lana vedou pohled do hloubky.
+1107	Padlá socha v Ramesseu, Théby	Francis Frith	asi 1857	Fotografie chrámu faraona Ramesse II. Balvany vpravo jsou trosky jeho obří sochy, měřítko ukazují lidé u paty pilířů.
+1108	Krajina se třemi postavami	Carl Wilhelm Kolbe	před 1835	Rytina, v níž hrají hlavní roli stromy. Kolbe rozlišil listy, kůru i zlomené větve a tři lidi téměř schoval do stínu cesty.
+1109	Vylévání vědra vody	Eadweard Muybridge	1887	Světlotisk 24 fotografií jednoho pohybu. Muybridge ho rozložil na okamžiky, které oko nestačí zachytit, i s obloukem letící vody.
+1110	Déšť pod horou Fudži	Kacušika Hokusai	počátek 30. let 19. st.	Barevný dřevořez ze série 36 pohledů na horu Fudži. Vrchol stojí v jasném nebi, zatímco tmavé úpatí protíná blesk.
+1111	Dvůr na farmě	Russell T. Limbach	asi 1928	Litografie postavená na ostrém světle a hlubokém stínu. Pod starým stromem před stodolami stojí brusný kámen s klikou.
+1112	Krajina s venkovským tancem	Claude Lorrain	asi 1637	Lept francouzského malíře, který proslul krajinami zalitými světlem. Žena tančí s tamburínou, muzikanti a diváci sedí ve stínu vpravo.
+1113	Uvazování přední plachty	Arthur Briscoe	1928	Lept z paluby plachetnice. Námořníci leží břichem přes ráhno a přivazují plachtu, pod nimi je prázdno: levou část listu autor nechal volnou.
+1114	Broková věž a most	Joseph Pennell	1920	Mezzotinta, při níž se světlo vyhlazuje z tmavé desky. Ve věži se vyráběly broky: roztavené olovo padalo z výšky a tuhlo do kuliček.
+1115	Domov mého dětství	James Merritt Ives	1872	Ručně kolorovaná litografie od společníka firmy Currier & Ives. Kamenný dům, stoh a vyvrácená branka skládají vzpomínku na venkov.
+1116	Pařížské opevnění	Henri Rivière	1900	Barevná litografie poučená japonskými dřevořezy. Žena jde proti větru, za travnatými valy stojí na kopci rozestavěná bazilika Sacré-Cœur.
+1117	Pohled na Macučijamu, Edo	Utagawa Hirošige	asi 1840	Barevný dřevořez ze série slavných míst Eda, dnešního Tokia. Mezi stromy na kopci je vidět ulice s prapory a na obzoru Fudži.
+1118	Alej k pyramidám, Káhira	Félix Bonfils	asi 1870	Fotografie ze skleněného negativu. Kočár míří alejí, jejíž stromy se sbíhají do jednoho bodu, a vlevo za poli stojí pyramidy v Gíze.
+1119	Les u Sierre ve Valais	Alexandre Calame	1843	Litografie, která využívá zrno kamene jako šero. Nízké slunce svítí mezi borovicemi proti divákovi a zachytí jen okraje kmenů.
+1120	Billingsgate v Londýně	James McNeill Whistler	1859	Lept z nábřeží u londýnského rybího trhu. Stěžně a věž s hodinami jsou propracované, loďku vpředu Whistler nechal jen načrtnutou.
+1121	Přístaviště trajektu, New York	Edwin Kaufman	1927	Lept, který autor vytvořil asi v jednadvaceti letech. Tmavá střecha a oblouky mola rámují světlý výhled přes vodu k továrnám v Brooklynu.
+1122	Capri	Jean-Achille Benouville	asi 1845	Olejomalba ostrova, který přitahoval malíře z celé Evropy. Hranu zídky osvětluje nízké slunce a město se krčí až v dálce vpravo.
+1123	Via Appia	Giovanni Battista Piranesi	asi 1756–57	Lept doplněný rytinou. Podél staré římské silnice stojí trosky hrobek, které Piranesi vytáhl do výšky proti drobným poutníkům.
+1124	Sklad dřeva	Kacušika Hokusai	19. století	Barevný dřevořez ze série 36 pohledů na horu Fudži. Dělník hází dřevo druhému na hromadu a Fudži je vidět mezi svislými tyčemi.
+1125	Kaskáda pod varhanami v zahradě	Giovanni Francesco Venturini	1676–1700	Lept ze zahrad vily d'Este v Tivoli, kde hrály varhany poháněné vodou. Stojí nahoře za zábradlím a pod nimi padá voda přes skály.
+1126	Tři chalupy se štíty u cesty	Rembrandt van Rijn	1650	Lept dokončený suchou jehlou, která dává koruně stromu sametovou čerň. Chalupy se zmenšují podél cesty a odvádějí pohled doleva.
+1127	Trh na Molu v Benátkách	Canaletto	1735–46	Lept z nábřeží vedle Dóžecího paláce. Za trhovci a plachtami lodí se zvedá kupole a zvonice kostela San Giorgio Maggiore.
+1128	Palác a zahrady Tuileries	Israël Silvestre	1673	Rytina královské zahrady v Paříži plné procházejících se lidí. Zahrada slouží dodnes, palác v pozadí však roku 1871 vyhořel a později byl stržen.
+1129	Večer	Jan van de Velde II	asi 1622	Rytina skoro celá ze tmy, světlý zůstal jen pruh oblohy. Latinské verše na okraji listu říkají, že ovce, ptáci i zvěř se ukládají k odpočinku.
+1130	Pohled na Florencii	Thomas Cole	1837	Olejomalba z New Yorku podle šest let staré skici z Itálie. Vpravo je kupole dómu, vlevo most Ponte Vecchio, kozy Cole přidal.
+1201	Večer v Dordrechtu	John Henry Twachtman	1881–83	Lept nizozemských větrných mlýnů proti večernímu nebi. Tma vzniká jen z hustě křížených čar, které na okrajích volně dobíhají.
+1202	Město Thun ve Švýcarsku	J. M. W. Turner	1816	Lept spojený s mezzotintou. Turner sám vyleptal obrysy, sametové stíny pak do desky vypracoval rytec Thomas Hodgetts.
+1203	Pastevec se třemi kravami u horského jezírka	Thomas Gainsborough	polovina 80. let 18. st.	Akvarel, tuš, olej a křída na jednom papíru. Gainsborough se proslavil portréty, ale krajiny maloval pro radost a tuto horu si vymyslel.
+1204	Tři sloupy a socha na mořském břehu	Canaletto	1735–46	Lept smyšleného místa. Canaletto postavil k moři antické sloupy a vedle nich kostel a podloubí, jaké znal z Benátek.
+1205	Zátoka	Henri Rivière	1897	Barevná litografie v plochách a obrysech, jaké mají japonské dřevořezy. Vítr čechrá koním hřívy a kmeny borovic obraz přetínají.
+1206	L'Estaque	André Paul Borel	1878	Lept z předměstí Marseille, kde malovali také Cézanne a Braque. Kouř se válí mezi tmavými střechami a osvětlenou skálou.
+1207	Oráč za úsvitu	Samuel Palmer	1861	Lept z tisíců drobných čar, mezi nimiž Palmer nechal prosvítat papír jako první světlo. Oráč už kráčí za volským spřežením.
+1208	Báseň, kterou napsal Minamoto no Muneyuki	Kacušika Hokusai	1835–36	Barevný dřevořez k básni o zimní samotě v horách. Hokusai ji vykládá s humorem: místo samoty kreslí lovce, kteří se družně hřejí u ohně.
+1209	Lusthaus ve vídeňském Prátru	Jakob Alt	19. století	Litografie letohrádku v parku, který Vídeňanům slouží k procházkám dodnes. Převozníci vezou plnou loď výletníků, vpravo jedou jezdci.
+1210	Stonehenge za svítání	Frank Short	1897	Mezzotinta podle Turnerovy kresby. Dostavník s cestujícími na střeše míjí pravěké kameny, které se rýsují proti světlému pruhu nebe.
+1211	Krajina	Narcisse Diaz de la Peña	asi 1860	Akvarel s kvašem a perokresbou od malíře, který jinak pracoval hlavně olejem. Nejspíš je to les ve Fontainebleau u vesnice Barbizon.
+1212	Richmond	Maxime Lalanne	1871	Lept, v němž autor nechal velkou část listu záměrně prázdnou. Strom se klene nad řekou jako oblouk a pod ním stojí krávy ve vodě.
+1213	Krajina se statky	Boetius à Bolswert	1613–14	Lept dotažený rydlem. Došky, kořeny i mraky tvoří stejně zvlněné čáry a kolem polámaného dřeva jde žena s košem na hlavě.
+1214	Neděle v Nové Anglii	Albert Fitch Bellows	asi 1876	Akvarel propracovaný skoro jako olejomalba. Pod starými stromy se potkávají kočáry a špička kostelní věže vpravo připomíná, že je neděle.
+1215	Větrný mlýn	Jules Dupré	konec 50. let 19. st.	Olejomalba postavená na protisvětle. Slunce je schované přímo za mlýnem, lopatky tak tvoří tmavý obrys a světlo se vrací na hladině.
+1216	Město za řekou	Canaletto	1735–46	Lept trhu na břehu řeky, plný sudů, pytlů a plátěných stanů. Vilu na druhé straně Canaletto zahalil stínem z hustých čar.
+1217	Blížící se bouře z Albanských vrchů	George Inness	1871	Olejomalba z kopců nedaleko Říma. Stín mraků už zakryl polovinu hory, zatímco ženy s nákladem na hlavě jdou po cestě dál.
+1218	Flüelen od Lucernského jezera	J. M. W. Turner	1845	Akvarel z Turnerových pozdních let. Hory se rozpouštějí ve víru světla, které místy vyškrábal do papíru, a dole plují obyčejné čluny.
+1219	Pastýřská krajina s vesnicí	Jacob Cats	1799	Akvarel s perokresbou, v němž jsou vidět jednotlivé listy i vlna ovcí. Sedící pastýř někam ukazuje a pes mu spí u nohou.
+1220	Údolí řeky Mawddach a hora Cader Idris	William Turner z Oxfordu	asi 1850	Akvarel z Walesu, který staví vedle sebe malé a nesmírné: kapradí a ovce na svahu, za nimi údolí, hory a na obzoru moře.
+1221	Tři rybáři u řeky na kraji lesa	Adolphe Appian	1868	Kresba uhlem, který Appian roztíral látkou, papírem i chlebovou střídou a světla pak vyškraboval. Rybáři jsou jen drobné siluety.
+1222	Rocca Giovane v Itálii	Edward Lear	1841	Litografie Edwarda Leara, kterého většina lidí zná jako autora nonsensových veršů. Domy na skále vypadají, jako by z ní vyrůstaly.
+1223	Krajina podle starých mistrů	Mej Čching	1690	List z alba malovaný tuší a lehkými barvami. Báseň vlevo nahoře mluví o víně s přáteli a dva poutníci právě přecházejí most.
+1224	Americká farma v zimě	Currier & Ives	1868	Ručně kolorovaná litografie z newyorského nakladatelství, jehož laciné tisky visely v mnoha domácnostech. Před domem projíždějí saně.
+1225	Tři stromy	Rembrandt van Rijn	1643	Lept, v němž za stromy odchází bouřka. Hledejte rybáře u vody vlevo a na kopci úplně vpravo drobného kreslíře.
+1226	Svatý Gotthard	J. M. W. Turner	19. století	Lept spojený s mezzotintou. Ze skalního průchodu vychází naložený soumar a cesta vede těsně podél propasti, na jejímž dně je řeka.
+1227	Pavilon na Tygří hoře v Su-čou	Šen Čou	po 1490	List z alba malovaného tuší, které provází návštěvou Tygří hory od přístavu po klášter. Dole čekají lodě, z pavilonu hledí tři postavy.
+1228	Klášter svaté Kateřiny na Sinaji	David Roberts	1839	Barevná litografie podle kresby z cesty na Východ. Klášter pod horou Sinaj chrání vysoké hradby, po pláni za ním táhne karavana.
+1229	Hora Ben Arthur ve Skotsku	T. Lupton podle J. M. W. Turnera	asi 1818	Lept s mezzotintou. Turner nakreslil a vyleptal obrysy, Lupton dodal tóny: světlo sjíždí po svahu a údolí mizí ve tmě.
+1230	Zapadající slunce	Camille Pissarro	1879	Suchá jehla s akvatintou, grafika od malíře impresionisty. Světlé nebe za kopcem prosvítá mezi ořezanými vrbami a postava je jen stín.
+1231	Říční krajina s dřevěným mostem	Augustin Hirschvogel	1546	Lept z počátků evropské krajinářské grafiky. Most se vine přes řeku jako cesta a letopočet s monogramem visí na tabulce ze stromu.

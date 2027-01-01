@@ -2,10 +2,11 @@
 -- Plain http on purpose: the certificates in old Kindle firmware are out of date.
 local files, json, unix_time = require("files"), require("json"), require("dates")
 local homeassistant, warnings = require("homeassistant"), require("warnings")
+local picture = require("picture")
 local M = {}
 
 local GEOCODING = "http://geocoding-api.open-meteo.com/v1/search?count=10&name="
-local FORECAST = "http://api.open-meteo.com/v1/forecast?forecast_days=8"
+local FORECAST = "http://api.open-meteo.com/v1/forecast?forecast_days=8&past_days=1" -- yesterday evening tells whether the ground is wet
   .. "&current=temperature_2m,apparent_temperature,weather_code,is_day,precipitation,snowfall"
   .. "&hourly=temperature_2m,weather_code,is_day,precipitation,snowfall,precipitation_probability"
   .. "&daily=weather_code,sunrise,sunset&"
@@ -137,9 +138,13 @@ function M.fetch(config, state, now, note, assets)
     end
   end
   -- These servers only speak https. The certificates in the Kindle are old, so the panel brings its own
-  warnings.fetch(conf, state, function(url)
-    return download_text(url, state, "--cacert '" .. assets .. "/certificates.txt'")
-  end, note)
+  local function secure(url) return download_text(url, state, "--cacert '" .. assets .. "/certificates.txt'") end
+  warnings.fetch(conf, state, secure, note)
+  if config.has_screen("picture") then
+    local forecast = json(forecast_text)
+    local offset = tonumber(forecast.utc_offset_seconds or forecast.utc_offset) or 0
+    picture.fetch(state, os.date("!%m%d", now + offset), secure, note)
+  end
   return true
 end
 

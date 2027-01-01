@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { assertFits } from './lib/fits.mjs';
 import { main, temporary, texts } from './lib/panel.mjs';
 import { at, DAY, details, forecast, homeAssistant, HOUR, rainIn, writeState } from './lib/sample.mjs';
 
@@ -19,16 +20,6 @@ function screen(t, { now = MORNING, change, config, battery, page, details: data
   }
   const all = texts({ folder, now, config, battery });
   return { folder, all, says: text => all.some(item => item.text === text), last: all.at(-1).text };
-}
-
-// Texts on the same line must not touch and all of them must stay on the screen
-function assertFits(all) {
-  for (const a of all) {
-    assert.ok(a.left >= 40 && a.right <= 1408, `off the screen: ${a.text} (${a.left} to ${a.right})`);
-    for (const b of all) {
-      if (a !== b && a.y === b.y && a.left <= b.left) assert.ok(a.right + 4 <= b.left, `"${a.text}" touches "${b.text}"`);
-    }
-  }
 }
 
 test('shows the day, both temperatures and the next hours', t => {

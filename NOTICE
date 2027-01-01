@@ -11,6 +11,10 @@ The MIT license in the file LICENSE covers everything except:
   in English and Czech, and Selected anniversaries), copyright its authors.
   Creative Commons Attribution-ShareAlike 4.0,
   https://creativecommons.org/licenses/by-sa/4.0/
+- Pictures of the day: in the release "pictures", samples in docs/pictures.
+  Works in the public domain, images from the Cleveland Museum of Art, CC0 1.0,
+  https://creativecommons.org/publicdomain/zero/1.0/. They are turned to
+  grays and resized. docs/pictures.md lists them
 - Banana from Noto Emoji, copyright Google LLC: tools/assets/banana.svg,
   also drawn, in gray, in the footer of the panel. Its README names the
   Apache License 2.0 for images, its LICENSE file holds the SIL Open Font

@@ -113,6 +113,52 @@ return {
     file = "cs", -- assets/history-cs.txt
   },
 
+  morning = { -- the evening and night line on the main screen: temperature, weather
+    tomorrow = "Zítra ráno %s, %s",
+    today = "Dnes ráno %s, %s",
+    ice = "náledí",
+    cover = "škrábání auta",
+    both = "náledí a škrábání auta",
+  },
+
+  picture = { file = "pictures-cs.txt" }, -- in the folder assets
+
+  night_sky = {
+    title = "Dnešní obloha",
+    at = function(side, time, later)
+      local hour = tonumber(time:match("^%d+"))
+      local ve = hour == 3 or hour == 4 or hour >= 12 and hour <= 14 or hour >= 20
+      return "Pohled na " .. side .. (later and " dnes " or " ") .. (ve and "ve " or "v ") .. time
+    end,
+    directions = { "sever", "severovýchod", "východ", "jihovýchod", "jih", "jihozápad", "západ", "severozápad" },
+    letters = { "S", "SV", "V", "JV", "J", "JZ", "Z", "SZ" },
+    clouds = { "jasno", "polojasno", "zataženo" },
+    planets = "Planety této noci",
+    planet = { mercury = "Merkur", venus = "Venuše", mars = "Mars", jupiter = "Jupiter", saturn = "Saturn" },
+    none = "Tuto noc nebude vidět žádná",
+    all_night = "celou noc",
+    from = "od %s",
+    till = "do %s",
+    between = "%s–%s",
+    next = "Co přijde",
+    with_year = "%s %s",
+    full = "Úplněk",
+    eclipse = { annular = "Prstencové zatmění Slunce", sun = "Úplné zatmění Slunce", moon = "Úplné zatmění Měsíce" },
+    partial = { sun = "Částečné zatmění Slunce", moon = "Částečné zatmění Měsíce" },
+    meteors = "Meteory %s",
+    showers = {
+      quadrantids = "Kvadrantidy", lyrids = "Lyridy", aquariids = "Éta Aquaridy", perseids = "Perseidy",
+      orionids = "Orionidy", leonids = "Leonidy", geminids = "Geminidy", ursids = "Ursidy",
+    },
+    figures = {
+      orion = "Orion", bear = "Velký vůz", little_bear = "Malý vůz", cassiopeia = "Kasiopeja", leo = "Lev",
+      gemini = "Blíženci", taurus = "Býk", auriga = "Vozka", great_dog = "Velký pes", bootes = "Pastýř", virgo = "Panna",
+      scorpius = "Štír", sagittarius = "Střelec", lyra = "Lyra", cygnus = "Labuť", aquila = "Orel", pegasus = "Pegas",
+      andromeda = "Andromeda", perseus = "Perseus", aries = "Beran", hercules = "Herkules", corona = "Koruna",
+      corvus = "Havran", cross = "Jižní kříž", centaurus = "Kentaur",
+    },
+  },
+
   settings = {
     title = "Nastavení",
     light = "Jas",
@@ -122,7 +168,8 @@ return {
     times = { "30 minut", "1 hodina", "3 hodiny" }, -- 30, 60 and 180 minutes
     screens = "Obrazovky",
     choose = "Vybrat, co se zobrazuje",
-    names = { weather = "Počasí", details = "Podrobné počasí", history = "Tento den v historii" },
+    names = { weather = "Počasí", details = "Podrobné počasí", history = "Tento den v historii", sky = "Dnešní obloha", picture = "Obraz dne" },
+    morning = "Výhled na ráno",
     warnings = "Meteorologické výstrahy",
     in_config = "Oblast v config.txt",
     on = "Ano",
@@ -138,5 +185,6 @@ return {
   -- Messages in the middle of the screen: { heading, text }
   nodata = { "Počasí se nepodařilo načíst", "Zkontrolujte připojení k Wi-Fi. Panel to brzy zkusí znovu." },
   nodetails = { "Podrobné počasí zatím chybí", "Klepněte na obrazovku a údaje se stáhnou." },
+  nopicture = { "Obraz dne zatím chybí", "Stáhne se při příští aktualizaci." },
   noplace = { "Místo se nepodařilo najít", "Zkontrolujte místo v souboru config.txt." },
 }

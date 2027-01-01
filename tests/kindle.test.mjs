@@ -219,8 +219,8 @@ describe('a pretend Kindle', { concurrency: true }, () => {
 
       await kindle.openSettings();
       await kindle.press([844, 610]); // choose the screens
-      await kindle.press([1072, 484]); // history off
-      await kindle.press([1072, 276]); // weather off is refused, it is the last one
+      await kindle.press([1072, 570]); // history off
+      await kindle.press([1072, 250]); // weather off is refused, it is the last one
       kindle.touch([1100, 140], { inWindow: true });
       await until('the choice to be saved', () => kindle.settings().includes('SCREENS='));
       assert.match(kindle.settings(), /^SCREENS=weather$/m);

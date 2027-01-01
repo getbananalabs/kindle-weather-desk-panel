@@ -9,4 +9,6 @@
 
 The screen with history needs its own file with events, `assets/history-de.txt`, one event on a line: month and day, year, text, separated by tabs. Set `file` in the section `history` of your language to `de`. Until the file exists, the panel shows the events in English. `tools/build-history.mjs` collects suggestions from Wikipedia and checks the finished selection.
 
+The names of the pictures of the day are in `assets/pictures-en.txt`: month and day, title, author, year and a few words about the work, separated by tabs. The words have to fit on two lines of the screen, `npm test` checks that. Translate a copy of it and set `file` in the section `picture` of your language to its name.
+
 Name days are optional. A language that has them sets `names`, a table of months and days like `names_cs.lua`, and `nameday`, the sentence for today and tomorrow.

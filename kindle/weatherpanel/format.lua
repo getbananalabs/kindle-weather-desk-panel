@@ -2,7 +2,7 @@
 local M = {}
 
 -- The forecast uses local times such as 2027-01-31T08:00
-function M.local_stamp(p, time) return os.date("!%Y-%m-%dT%H:%M", time + p.offset) end
+function M.local_stamp(p, time) return os.date("!%Y-%m-%dT%H:%M", math.floor(time + p.offset)) end
 function M.hour_of(stamp) return tonumber(stamp:sub(12, 13)) end
 function M.minutes_of(stamp) return M.hour_of(stamp) * 60 + tonumber(stamp:sub(15, 16)) end
 

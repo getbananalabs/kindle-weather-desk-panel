@@ -1,12 +1,14 @@
 -- Lays out the weather screen. All positions are pixels in landscape, 1448 x 1072.
 local files, json, astro, shapes = require("files"), require("json"), require("astro"), require("shapes")
 local homeassistant, format, warnings = require("homeassistant"), require("format"), require("warnings")
+local morning = require("morning")
 local local_stamp, hour_of, minutes_of = format.local_stamp, format.hour_of, format.minutes_of
 local clock, clock_at, degrees, exact_degrees = format.clock, format.clock_at, format.degrees, format.exact_degrees
 local M = {}
 
 -- The other screens. Each is a file with draw(p), which returns the line for the bottom of the screen
-local PAGES = { details = "details", history = "history" }
+local PAGES = { details = "details", history = "history", sky = "sky", picture = "picture" }
+local OFFLINE = { history = true, sky = true, picture = true } -- these need no forecast
 
 local LEFT, RIGHT = 60, 1388
 local ICON_X, ICON_Y = RIGHT - 50, 49 -- the gear, or its dark versions right after a tap
@@ -142,7 +144,9 @@ end
 
 local function draw_hours(p)
   local canvas, hourly = p.canvas, p.hourly
-  canvas.text("label", 538, 165, p.texts.hours)
+  local line = morning.line(p, sky)
+  if line then canvas.text(canvas.fit(850, line, "value2", "hour", "label"), 538, 165, line)
+  else canvas.text("label", 538, 165, p.texts.hours) end
   for k = 0, 5 do
     local i, center = p.next_hour + k * 3, 600 + k * 145.2
     canvas.text("hour", center, 222, clock(p, hourly.time[i], "hour"), "center")
@@ -178,7 +182,8 @@ local function draw_moon(p)
   local rises, sets = texts.rises:format(clock_at(p, rise)), texts.sets:format(clock_at(p, set))
   local text_x = math.floor(math.min(1178, RIGHT - math.max(canvas.width("label", rises), canvas.width("label", sets))))
   local size = text_x - 14 - 1068
-  shapes.moon(canvas, 1068, math.floor(573 - size / 2), size, phase)
+  local lit = (p.extra.lat or 0) < 0 and 1 - phase or phase -- from the southern half of the world, it is the other way round
+  shapes.moon(canvas, 1068, math.floor(573 - size / 2), size, lit)
   canvas.text("label", text_x, 564, rises)
   canvas.text("label", text_x, 604, sets)
 end
@@ -278,16 +283,26 @@ local function draw_warning(p, low_battery)
     style, rest = candidate[1], candidate[2]
     if canvas.width("value2", name) + 14 + canvas.width(style, rest) <= space then break end
   end
-  canvas.image("warning", LEFT + 20, BOX_Y + 11)
-  local x = LEFT + 84 + canvas.text("value2", LEFT + 84, BOX_Y + 50, name) + 14
-  local width = x + canvas.text(style, x, BOX_Y + 50, rest) + 26 - LEFT
-  canvas.invert(LEFT, BOX_Y, math.ceil(width), BOX_HEIGHT, 16)
+  local y = p.box_y or BOX_Y
+  local width = math.ceil(84 + canvas.width("value2", name) + 14 + canvas.width(style, rest) + 26)
+  if p.box_y then canvas.clear(LEFT, y, width, BOX_HEIGHT) end -- there is a picture under it
+  canvas.image("warning", LEFT + 20, y + 11)
+  canvas.text("value2", LEFT + 84, y + 50, name)
+  canvas.text(style, LEFT + 98 + canvas.width("value2", name), y + 50, rest)
+  canvas.invert(LEFT, y, width, BOX_HEIGHT, 16)
   return true
 end
 
 local function draw_bottom_line(p, line)
   local low = p.battery and p.battery <= LOW_BATTERY and p.texts.battery:format(p.battery) or nil
   if draw_warning(p, low) then return end
+  if low and p.box_y then -- over a picture
+    local width = math.ceil(p.canvas.width("value2", low)) + 52
+    p.canvas.clear(LEFT, p.box_y, width, BOX_HEIGHT)
+    p.canvas.text("value2", LEFT + 26, p.box_y + 50, low)
+    p.canvas.invert(LEFT, p.box_y, width, BOX_HEIGHT, 16)
+    return
+  end
   if low then line = line and line .. ". " .. low or low end
   if line then p.canvas.text("label", LEFT, 1042, line) end
 end
@@ -358,6 +373,7 @@ function M.render(canvas, options)
     assets = options.assets, screens = config.screens(),
   }
   p.screen, p.position = config.current_screen(options.state)
+  p.dots = function() draw_dots(p) end
   local function frame()
     draw_footer(p)
     draw_settings_icon(p)
@@ -366,7 +382,7 @@ function M.render(canvas, options)
   local function page()
     local usable = locate(p)
     local time_known = set_time(p)
-    if not time_known or not usable and p.screen ~= "history" then return draw_message(p, p.texts.nodata) end
+    if not time_known or not usable and not OFFLINE[p.screen] then return draw_message(p, p.texts.nodata) end
     local draw = PAGES[p.screen] and require(PAGES[p.screen]).draw or draw_weather
     local line, message = draw(p)
     if message then return draw_message(p, message) end

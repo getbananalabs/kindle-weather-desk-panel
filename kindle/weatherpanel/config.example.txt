@@ -8,9 +8,12 @@ LONGITUDE=
 # en or cs
 LANGUAGE=en
 
-# Screens you can turn with a finger, in this order: weather, details, history
-# Empty = all of them. With Home Assistant, details stay off unless you write them here
+# Screens you can turn with a finger, in this order: weather, details, sky, picture, history
+# Empty = all of them. With Home Assistant, details and picture stay off unless you write them here
 SCREENS=
+
+# on or off: in the evening, the main screen says what to expect in the morning
+SHOW_MORNING=on
 
 # Official weather warnings, only for countries in Europe: the country and your area, for example: czechia, Praha
 # Names of countries and areas are on https://feeds.meteoalarm.org, see the README. Empty = no warnings

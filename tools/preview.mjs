@@ -13,7 +13,7 @@ import { PANEL, ROOT } from './lib/project.mjs';
 const output = path.resolve(process.argv[2] || path.join(ROOT, 'preview'));
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panel-preview-'));
 const RELEASE = fs.readFileSync(path.join(PANEL, 'release'), 'utf8').trim();
-const now = at('2027-05-14T10:12', 2 * HOUR);
+let now = at('2027-05-14T10:12', 2 * HOUR);
 
 function lua(args, settings) {
   const config = path.join(folder, 'config.txt');
@@ -51,6 +51,21 @@ try {
     const image = path.join(folder, 'panel.pgm');
     fs.writeFileSync(path.join(folder, 'screen'), page);
     lua(['render', image], `LANGUAGE=en\n${settings}`);
+    fs.writeFileSync(path.join(output, `${name}.png`), landscapePng(fs.readFileSync(image)));
+  }
+  // A winter evening with frozen rain
+  now = at('2027-01-14T20:10', HOUR);
+  const sun = ['07:55', '16:25'];
+  writeState(folder, { now, extra: { lat: 50.08, lon: 14.44, air: 2 }, weather: forecast(now, { offset: HOUR, sun, change(weather, next) {
+    weather.hourly.temperature_2m = weather.hourly.temperature_2m.map(degrees => degrees - 13);
+    weather.hourly.weather_code[next + 9] = weather.hourly.weather_code[next + 10] = 66;
+    weather.hourly.precipitation[next + 9] = weather.hourly.precipitation[next + 10] = .6;
+    Object.assign(weather.current, { temperature_2m: -1, apparent_temperature: -4, weather_code: 3, is_day: 0 });
+  } }) });
+  for (const [name, page] of [['morning', 'weather'], ['sky', 'sky']]) {
+    const image = path.join(folder, 'panel.pgm');
+    fs.writeFileSync(path.join(folder, 'screen'), page);
+    lua(['render', image], 'LANGUAGE=en\n');
     fs.writeFileSync(path.join(output, `${name}.png`), landscapePng(fs.readFileSync(image)));
   }
   lua(['settings', '/dev/null', '1363', '75', RELEASE, '94'], 'LANGUAGE=en\n');

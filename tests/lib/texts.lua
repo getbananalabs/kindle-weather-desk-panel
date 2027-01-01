@@ -6,7 +6,7 @@ local text = canvas.text
 canvas.text = function(style, x, y, s, align)
   local width = text(style, x, y, s, align)
   local left = align == "center" and x - width / 2 or align == "right" and x - width or x
-  print(string.format("%s\t%.1f\t%.1f\t%d\t%s", style, left, left + width, y, s))
+  print(string.format("%s\t%.1f\t%.1f\t%d\t%s", style, left, left + width, math.floor(y + .5), s))
   return width
 end
 canvas.load(dir .. "/assets")

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import test from 'node:test';
 import { fakeWeb } from './lib/bin.mjs';
 import { main, temporary } from './lib/panel.mjs';
@@ -118,6 +119,25 @@ test('the whole forecast can come from Home Assistant', t => {
     assert.ok(result.openMeteo, 'Open-Meteo steps in');
     assert.match(result.stdout, new RegExp(`instead of Home Assistant: ${reason}`));
   }
+});
+
+test('downloads one picture a day and keeps the last one until then', t => {
+  const picture = Buffer.concat([Buffer.from('P5\n1072 1448\n255\n'), Buffer.alloc(1072 * 1448, 7)]);
+  const web = { ...WEB, picture: zlib.gzipSync(picture) };
+  const pictures = result => result.requests.filter(url => url.includes('/pictures/'));
+  const first = fetchData(t, web);
+  const day = () => fs.readFileSync(path.join(first.folder, 'picture_day'), 'utf8');
+  assert.match(pictures(first)[0], /^https:.*\/0514\.pgm\.gz$/);
+  assert.ok(fs.readFileSync(path.join(first.folder, 'picture.pgm')).equals(picture));
+  assert.equal(pictures(fetchData(t, web, {}, first.folder)).length, 1, 'not again on the same day');
+  fs.writeFileSync(path.join(first.folder, 'picture_day'), '0513');
+  for (const wrong of [undefined, web.picture.subarray(0, 900), zlib.gzipSync('an error page')]) {
+    const { status, stdout } = fetchData(t, { ...WEB, picture: wrong }, {}, first.folder);
+    assert.equal(status, 0);
+    assert.match(stdout, /picture for 0514/);
+    assert.equal(day(), '0513');
+  }
+  assert.equal(pictures(fetchData(t, web, { SCREENS: 'weather, history' })).length, 0);
 });
 
 test('reads times with a zone', t => {

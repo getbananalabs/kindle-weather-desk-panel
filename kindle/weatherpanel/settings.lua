@@ -64,12 +64,12 @@ function M.run(o)
   local function draw_screens(texts)
     local row = 0
     local function switch(label, on, action)
-      local y = Y + 168 + row * 104
+      local y = Y + 152 + row * 80
       row = row + 1
-      canvas.text("body", X + PAD, y + 57, label)
+      canvas.text("body", X + PAD, y + 47, label)
       for i, name in ipairs({ texts.on, texts.off }) do
         local selected = (i == 1) == on
-        button(X + 600 + (i - 1) * 156, y, 144, ROW, name, selected, function()
+        button(X + 600 + (i - 1) * 156, y, 144, 68, name, selected, function()
           if not selected then action(i == 1) end
         end)
       end
@@ -77,18 +77,22 @@ function M.run(o)
     for _, name in ipairs(config_screens) do
       switch(texts.names[name], config.has_screen(name), function(on)
         config.toggle_screen(name)
-        if on and name == "details" then result = "refresh" -- it needs data of its own
+        if on and (name == "details" or name == "picture") then result = "refresh" -- they need data of their own
         elseif result ~= "refresh" then result = "redraw" end
       end)
     end
+    switch(texts.morning, config.conf.SHOW_MORNING ~= "off", function(on)
+      config.choose("SHOW_MORNING", on and "on" or "off")
+      if result ~= "refresh" then result = "redraw" end
+    end)
     if warnings.place(config.conf) then
       switch(texts.warnings, config.conf.SHOW_WARNINGS ~= "off", function(on)
         config.choose("SHOW_WARNINGS", on and "on" or "off")
         if on then result = "refresh" elseif result ~= "refresh" then result = "redraw" end
       end)
     else
-      canvas.text("body", X + PAD, Y + 168 + row * 104 + 57, texts.warnings)
-      canvas.text("label", X + 600, Y + 168 + row * 104 + 57, texts.in_config)
+      canvas.text("body", X + PAD, Y + 152 + row * 80 + 47, texts.warnings)
+      canvas.text("label", X + 600, Y + 152 + row * 80 + 47, texts.in_config)
     end
     canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
     button(X + PAD, Y + 756, 840, 96, texts.back, false, function() page = nil end)

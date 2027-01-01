@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+- **Picture of the day**, a new screen: a different print, drawing or painting for every day of the year, with a few words about it. They come from the open collection of the [Cleveland Museum of Art](https://www.clevelandart.org/art/collection/search). [See all 366](docs/pictures.md)
+- **Tonight's sky**, a new screen: a map of the sky from your place with the moon, planets and constellations, when each planet can be seen, and the next full moon, meteor shower and eclipse. It is calculated on the Kindle
+- In the evening, the main screen says what to expect in the morning: the temperature, the weather, icy roads and frost on cars. Turn it off with `SHOW_MORNING=off` or in the settings
+- All of them can be turned on and off in the settings under **Screens**. If you have already chosen your screens, the new ones wait there for you
+- With `WEATHER_SOURCE=home-assistant`, the picture is off until you turn it on, because it comes from the internet
+
+To update, copy the files from the new folder `weatherpanel` into the old one and keep your `config.txt`, `settings.txt` and `update.pem`, or run `npm run send`.
+
 ## 1.3.0
 
 - Two new screens. **Weather details** shows the next 36 hours: temperature, precipitation, wind gusts, UV index, humidity, pressure and pollen. **This day in history** has about six events for every day of the year

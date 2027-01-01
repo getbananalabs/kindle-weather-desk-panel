@@ -1,4 +1,5 @@
 -- The two drawings that change all the time: the moon and the path of the sun.
+local unpack = table.unpack or unpack
 local cos, sqrt, abs, max, min, pi = math.cos, math.sqrt, math.abs, math.max, math.min, math.pi
 local M = {}
 
@@ -8,10 +9,13 @@ local MARIA = {
   { 28, 4, 7, 9 }, { -12, 22, 12, 7 }, { 35, -16, 4, 6 },
 }
 local MOON_RADIUS, MOON_EDGE = 48, .7
-local OUTSIDE, EDGE, DARK_SIDE, MARE, LIT = 255, 0, 51, 204, 244
+-- Grays outside, at the edge, on the dark side, in the plains and on the lit side
+local ON_PAPER = { 255, 0, 51, 204, 244 }
+M.ON_SKY = { 255, 190, 205, 70, 8 } -- for a picture whose black and white will be swapped
 
 -- phase: 0 = new, 0.5 = full
-function M.moon(canvas, x, y, size, phase)
+function M.moon(canvas, x, y, size, phase, grays)
+  local OUTSIDE, EDGE, DARK_SIDE, MARE, LIT = unpack(grays or ON_PAPER)
   local scale = size / 100
   local lit_side = phase > .5 and -1 or 1
   local terminator = cos(2 * pi * min(phase, 1 - phase))

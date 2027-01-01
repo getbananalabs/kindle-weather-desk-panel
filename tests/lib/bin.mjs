@@ -14,7 +14,10 @@ export function fakeWeb(folder, answers) {
   const bin = path.join(folder, 'bin'), web = path.join(folder, 'web');
   fs.mkdirSync(web, { recursive: true });
   program(bin, 'curl', `exec '${process.execPath}' '${FAKE_CURL}' "$@"`);
-  for (const [name, answer] of Object.entries(answers)) if (answer !== undefined) fs.writeFileSync(path.join(web, name), typeof answer === 'string' ? answer : JSON.stringify(answer));
+  for (const [name, answer] of Object.entries(answers)) {
+    if (answer === undefined) fs.rmSync(path.join(web, name), { force: true });
+    else fs.writeFileSync(path.join(web, name), typeof answer === 'string' || Buffer.isBuffer(answer) ? answer : JSON.stringify(answer));
+  }
   return {
     env: { PATH: `${bin}:${process.env.PATH}`, FAKE_WEB: web },
     requests: () => fs.existsSync(`${web}/requests`) ? fs.readFileSync(`${web}/requests`, 'utf8').trim().split('\n') : [],

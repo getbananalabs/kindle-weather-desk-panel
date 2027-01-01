@@ -6,7 +6,7 @@ Give an old Kindle a second life as a calm weather panel for your desk. It shows
 
 - **Runs on the Kindle itself.** No server, no account, no API key. The Kindle downloads the forecast and draws the screen on its own.
 - **Nothing private on display.** No calendar, no messages, not even the name of your town, so it can stand where anybody sees it.
-- **You choose what it shows.** Besides the weather, there is a screen with details, one with this day in history, and official weather warnings. Turn off what you do not want.
+- **You choose what it shows.** Besides the weather, there are screens with details, tonight's sky, a picture for every day of the year and this day in history, and official weather warnings. Turn off what you do not want.
 - **Works by touch.** Move a finger sideways to turn the screens, tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
 - **Your own readings if you have them.** The temperature, the air quality or all the weather can come from your Home Assistant.
 - **Updates over Wi-Fi.** Change the panel on your computer and the Kindle picks up the signed version by itself.
@@ -20,6 +20,25 @@ The pictures on this page show sample data.
 | Weather details | This day in history |
 |---|---|
 | ![Temperature, precipitation and wind for 36 hours](docs/details.png) | ![Events that happened on this day](docs/history.png) |
+
+| Tonight's sky | Icy roads in the morning |
+|---|---|
+| ![A map of the evening sky with planets and constellations](docs/sky.png) | ![The evening line with the outlook for the morning](docs/morning.png) |
+
+## Picture of the day
+
+A different print, drawing or painting for every day of the year, 366 in all, with its title, author, year and a few words about what it shows and how it was made. The pictures are prepared for the 16 grays of the Kindle. These are straight from its screen:
+
+| | |
+|---|---|
+| ![Evening Snow at Kambara by Utagawa Hiroshige](docs/pictures/0114.jpg) | ![The Rhinoceros by Albrecht Dürer](docs/pictures/0210.jpg) |
+| ![Ships in a breeze by J. M. W. Turner](docs/pictures/0820.jpg) | ![A moth, butterflies and beetles by Wenceslaus Hollar](docs/pictures/0514.jpg) |
+| ![Warwick Castle by Paul Sandby](docs/pictures/0701.jpg) | ![The Notre-Dame pump in Paris by Charles Meryon](docs/pictures/0129.jpg) |
+| ![Yosemite by Albert Bierstadt](docs/pictures/1015.jpg) | ![Ernest Renan by Anders Zorn](docs/pictures/0503.jpg) |
+
+All of them come from the open collection of the [Cleveland Museum of Art](https://www.clevelandart.org/art/collection/search), which gives its images of works in the public domain to everybody under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [docs/pictures.md](docs/pictures.md) lists every work with a note about it and a link to its page at the museum, where you can see it in color and read more about it.
+
+The Kindle downloads one picture a day, about 0.4 MB, from [a release of this project](https://github.com/getbananalabs/kindle-weather-desk-panel/releases/tag/pictures).
 
 ## What you need
 
@@ -57,7 +76,7 @@ A firmware update from Amazon can remove the jailbreak. The guide above explains
 | Press the right or left page sensor | Makes the light brighter or dimmer |
 | Hold a finger on the screen for 2 seconds | Closes the panel |
 
-The line at the bottom tells you when to expect rain or snow in the next 24 hours. An official weather warning takes its place while it lasts and up to 24 hours before it starts.
+The line at the bottom tells you when to expect rain or snow in the next 24 hours. From 6 PM to 5 AM, the line above the hours says what to expect in the morning: the temperature, the weather, icy roads and frost on cars. The last two are estimated from the forecast, so still check the road yourself. An official weather warning takes the place of the line at the bottom while it lasts and up to 24 hours before it starts.
 
 ## Screens and warnings
 
@@ -65,6 +84,8 @@ Choose them in the settings under **Screens**, or in `config.txt`:
 
 - `weather` – the main screen
 - `details` – the next 36 hours: temperature, precipitation and wind gusts, then the UV index, humidity, pressure and pollen. Pollen is available only in Europe. This screen always uses Open-Meteo, so with `WEATHER_SOURCE=home-assistant` it is off until you turn it on
+- `sky` – the sky as you see it from your place, now or at nine in the evening, with the moon, the planets and the constellations. Under it, when each planet can be seen and when to expect the next full moon, meteor shower and eclipse. All of it is calculated on the Kindle
+- `picture` – the [picture of the day](#picture-of-the-day). It comes from GitHub, so with `WEATHER_SOURCE=home-assistant` it is off until you turn it on. To open the settings on this screen, tap the top right corner
 - `history` – about six events that happened on this day. They are stored on the Kindle, not downloaded
 
 Warnings come from the national weather services in Europe through [MeteoAlarm](https://meteoalarm.org). Write the country and your area, for example `WARNINGS=czechia, Praha`. The country is the end of the address of its feed, such as `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia`. Write the area exactly as the feed does. It lists only areas with a warning at the moment. In Czechia the areas are the municipalities with extended powers, such as `Brno` or `Kladno`.
@@ -83,7 +104,8 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LATITUDE`, `LONGITUDE` | `50.08`, `14.44` | Exact place, used instead of the town |
 | `LANGUAGE` | `en`, `cs` | English or Czech. [Add your own](docs/languages.md) |
 | `WEATHER_SOURCE` | `open-meteo`, `home-assistant` | Where the forecast comes from. [Set up Home Assistant](docs/home-assistant.md) |
-| `SCREENS` | `weather, details, history` | [Which screens to show](#screens-and-warnings) and in what order |
+| `SCREENS` | `weather, details, sky, picture, history` | [Which screens to show](#screens-and-warnings) and in what order |
+| `SHOW_MORNING` | `on`, `off` | What to expect in the morning, on the main screen in the evening |
 | `WARNINGS` | `czechia, Praha` | Country and area for [official warnings](#screens-and-warnings). Empty = none |
 | `UNITS` | `metric`, `imperial` | Celsius or Fahrenheit |
 | `CLOCK` | `24`, `12` | 24-hour or 12-hour clock |
@@ -117,11 +139,11 @@ At 20% or less, the panel shows the battery level at the bottom.
 
 ## Where the data comes from
 
-The weather details always come from Open-Meteo. Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The moon is calculated on the Kindle.
+The weather details always come from Open-Meteo. Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The sun, the moon, the planets and eclipses are calculated on the Kindle and checked against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The stars come from the [Bright Star Catalogue](https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html).
 
-Warnings come from [MeteoAlarm](https://meteoalarm.org), a service of EUMETNET, the network of European national weather services. Delays between this panel and MeteoAlarm are possible, so for the latest warnings use [meteoalarm.org](https://meteoalarm.org) or your national weather service. The events in history were chosen and shortened from [Wikipedia](https://en.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Warnings come from [MeteoAlarm](https://meteoalarm.org), a service of EUMETNET, the network of European national weather services. Delays between this panel and MeteoAlarm are possible, so for the latest warnings use [meteoalarm.org](https://meteoalarm.org) or your national weather service. The events in history were chosen and shortened from [Wikipedia](https://en.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The pictures come from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-The Kindle asks for the weather over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. Warnings are downloaded over HTTPS with the certificates in `assets/certificates.txt`, always for the whole country. No passwords or tokens are ever sent, so do not put any into the settings.
+The Kindle asks for the weather over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. Warnings and pictures are downloaded over HTTPS with the certificates in `assets/certificates.txt`. Warnings are always for the whole country, so they say nothing more about your place, and the picture is the same for everybody. No passwords or tokens are ever sent, so do not put any into the settings.
 
 ## How it works
 
@@ -131,7 +153,9 @@ The Kindle asks for the weather over plain HTTP, because the certificates in old
 | `weather.lua`, `homeassistant.lua` | Download the forecast, air quality and your own readings |
 | `warnings.lua` | Downloads and picks official warnings |
 | `screen.lua`, `shapes.lua` | Lay out the main screen, the sun and the moon |
-| `details.lua`, `history.lua` | Lay out the other two screens |
+| `morning.lua` | Says what to expect in the morning |
+| `details.lua`, `sky.lua`, `picture.lua`, `history.lua` | Lay out the other screens |
+| `planets.lua` | Calculates the sun, the moon, the planets and eclipses |
 | `draw.lua` | Draws text and icons into an image in memory. `fbink` from the jailbreak shows it |
 | `input.lua`, `touch.lua`, `settings.lua` | Read the touch screen and the page sensors, show the settings |
 | `update.sh` | Checks and installs signed updates |

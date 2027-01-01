@@ -159,8 +159,32 @@ end
 function M.text(style, x, y, text, align)
   local width = layout(style, text)
   if align == "center" then x = x - width / 2 elseif align == "right" then x = x - width end
-  layout(style, text, function(glyph, dx) put_sprite(glyph, round(x + dx) + glyph.x, y + glyph.y) end)
+  layout(style, text, function(glyph, dx) put_sprite(glyph, round(x + dx) + glyph.x, round(y) + glyph.y) end)
   return width
+end
+
+-- Cuts a text that is too long
+function M.shorten(style, text, max)
+  if M.width(style, text) <= max then return text end
+  while text ~= "" and M.width(style, text .. "...") > max do
+    text = text:gsub("[^\128-\191][\128-\191]*$", "")
+  end
+  return (text:gsub("[ ,]+$", "")) .. "..."
+end
+
+-- A finished picture for the whole screen
+
+local HEADER = "P5\n" .. M.H .. " " .. M.W .. "\n255\n"
+function M.is_picture(data)
+  return data and data:sub(1, #HEADER) == HEADER and #data == #HEADER + M.W * M.H
+end
+
+-- Replaces everything that has been drawn. Returns false when there is no such picture
+function M.picture(path)
+  local data = files.read(path)
+  if not M.is_picture(data) then return false end
+  for i = 1, M.W do columns[i] = data:sub(#HEADER + (i - 1) * M.H + 1, #HEADER + i * M.H) end
+  return true
 end
 
 -- Shapes
@@ -191,6 +215,38 @@ function M.graph(x, tops, bottom, gray, line)
     local pixels_of_column = area .. table.concat(column)
     put(x + i - 1, top, 1, #pixels_of_column, function() return pixels_of_column end)
   end
+end
+
+-- A straight line, width in pixels
+function M.line(x1, y1, x2, y2, width, gray)
+  if x2 < x1 then x1, y1, x2, y2 = x2, y2, x1, y1 end
+  local length = sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+  if length == 0 then return end
+  local ux, uy = (x2 - x1) / length, (y2 - y1) / length
+  local reach = width / 2 + 1
+  for x = floor(x1 - reach), floor(x2 + reach) do
+    -- the part of the line in this column
+    local from, to = y1, y2
+    if ux > .001 then
+      from = y1 + (math.max(x1, math.min(x2, x - reach)) - x1) / ux * uy
+      to = y1 + (math.max(x1, math.min(x2, x + 1 + reach)) - x1) / ux * uy
+    end
+    local top, bottom = floor(math.min(from, to) - reach), floor(math.max(from, to) + reach)
+    M.shade(x, top, 1, bottom - top + 1, function(_, py)
+      local dx, dy = x + .5 - x1, top + py - y1
+      local along = math.max(0, math.min(length, dx * ux + dy * uy))
+      local distance = sqrt((dx - along * ux) ^ 2 + (dy - along * uy) ^ 2)
+      return 255 - (255 - (gray or 0)) * math.max(0, math.min(1, width / 2 + .5 - distance))
+    end)
+  end
+end
+
+function M.disc(x, y, radius, gray)
+  local left, top, size = floor(x - radius - 1), floor(y - radius - 1), math.ceil(2 * radius) + 3
+  M.shade(left, top, size, size, function(px, py)
+    local distance = sqrt((left + px - x) ^ 2 + (top + py - y) ^ 2)
+    return 255 - (255 - (gray or 0)) * math.max(0, math.min(1, radius + .5 - distance))
+  end)
 end
 
 -- shade(px, py) returns 0 (black) to 255 (white) for the center of each pixel
