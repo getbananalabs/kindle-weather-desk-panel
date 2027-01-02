@@ -9,6 +9,7 @@ return {
     }
     return months[month] .. " " .. day
   end,
+  tab = "Weather", -- on the button
   point = ".", -- decimal point
 
   -- The first %s is a time
@@ -82,72 +83,12 @@ return {
     more = "%d more",
   },
 
-  details = {
-    title = "Weather details",
-    subtitle = "Next 36 hours",
-    temperature = "Temperature",
-    rain = "Precipitation: %s",
-    wind = "Wind gusts in %s, black from %d",
-    uv = "UV index today",
-    uv_tomorrow = "UV index tomorrow",
-    uv_levels = { "low", "moderate", "high", "very high", "extreme" },
-    humidity = "Humidity",
-    percent = "%d%%",
-    pressure = "Pressure",
-    trend = { "falling", "steady", "rising" },
-    pollen = "Pollen",
-    no_pollen = "none",
-    pollen_levels = { "low", "medium", "high" },
-    plants = { alder = "alder", birch = "birch", grass = "grass", mugwort = "mugwort", olive = "olive", ragweed = "ragweed" },
-  },
-
-  history = {
-    title = function(date) return date, "in history" end, -- bold part, light part
-    subtitle = "What happened on this day",
-    source = "Based on Wikipedia, CC BY-SA 4.0",
-    file = "en", -- assets/history-en.txt
-  },
-
   morning = { -- the evening and night line on the main screen: temperature, weather
     tomorrow = "Tomorrow morning %s, %s",
     today = "This morning %s, %s",
     ice = "icy roads",
     cover = "frost on cars",
     both = "ice, frost on cars",
-  },
-
-  picture = { file = "pictures-en.txt" }, -- in the folder assets
-
-  night_sky = {
-    title = "Tonight's sky",
-    at = function(side, time, later) return "Looking " .. side .. (later and " tonight at " or " at ") .. time end,
-    directions = { "north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest" },
-    letters = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" },
-    clouds = { "clear", "partly cloudy", "cloudy" },
-    planets = "Planets tonight",
-    planet = { mercury = "Mercury", venus = "Venus", mars = "Mars", jupiter = "Jupiter", saturn = "Saturn" },
-    none = "None can be seen tonight",
-    all_night = "all night",
-    from = "from %s",
-    till = "until %s",
-    between = "%s–%s",
-    next = "Coming up",
-    with_year = "%s, %s",
-    full = "Full moon",
-    eclipse = { annular = "Annular solar eclipse", sun = "Total solar eclipse", moon = "Total lunar eclipse" },
-    partial = { sun = "Partial solar eclipse", moon = "Partial lunar eclipse" },
-    meteors = "%s meteor shower",
-    showers = {
-      quadrantids = "Quadrantid", lyrids = "Lyrid", aquariids = "Eta Aquariid", perseids = "Perseid",
-      orionids = "Orionid", leonids = "Leonid", geminids = "Geminid", ursids = "Ursid",
-    },
-    figures = {
-      orion = "Orion", bear = "Big Dipper", little_bear = "Little Dipper", cassiopeia = "Cassiopeia", leo = "Leo",
-      gemini = "Gemini", taurus = "Taurus", auriga = "Auriga", great_dog = "Canis Major", bootes = "Boötes", virgo = "Virgo",
-      scorpius = "Scorpius", sagittarius = "Sagittarius", lyra = "Lyra", cygnus = "Cygnus", aquila = "Aquila",
-      pegasus = "Pegasus", andromeda = "Andromeda", perseus = "Perseus", aries = "Aries", hercules = "Hercules",
-      corona = "Corona Borealis", corvus = "Corvus", cross = "Southern Cross", centaurus = "Centaurus",
-    },
   },
 
   settings = {
@@ -157,9 +98,18 @@ return {
     manual = "Manual",
     every = "Update every",
     times = { "30 min", "1 hour", "3 hours" }, -- 30, 60 and 180 minutes
+    show = "Show",
     screens = "Screens",
-    choose = "Choose what to show",
-    names = { weather = "Weather", details = "Weather details", history = "This day in history", sky = "Tonight's sky", picture = "Picture of the day" },
+    options = "Options",
+    bar = "Buttons for screens",
+    choose = "Choose",
+    use = "Use",
+    chosen = "In use",
+    download = "Download, %s",
+    size = "%d kB",
+    downloading = "Downloading...",
+    failed = "Try again",
+    more = "More",
     morning = "Morning outlook",
     warnings = "Weather warnings",
     in_config = "Area in config.txt",
@@ -175,7 +125,5 @@ return {
 
   -- Messages in the middle of the screen: { heading, text }
   nodata = { "Weather could not be loaded", "Check the Wi-Fi connection. The panel will try again soon." },
-  nodetails = { "No weather details yet", "Tap the screen to download them." },
-  nopicture = { "Today's picture is not here yet", "It will come with the next update." },
   noplace = { "Location not found", "Check the location in config.txt." },
 }

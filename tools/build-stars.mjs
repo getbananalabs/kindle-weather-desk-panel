@@ -1,9 +1,9 @@
-// Prepares the stars and the figures of constellations for the screen with the sky: kindle/weatherpanel/assets/stars.txt
+// Prepares the stars and the figures of constellations for the screen with the sky: modules/sky/stars.txt
 // node tools/build-stars.mjs <file>   the file = Bright Star Catalogue from HEASARC, columns hr|alt_name|ra|dec|vmag:
 // https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=text&QUERY=SELECT hr,alt_name,ra,dec,vmag FROM bsc5p WHERE vmag<5
 import fs from 'node:fs';
 import path from 'node:path';
-import { PANEL } from './lib/project.mjs';
+import { MODULES } from './lib/project.mjs';
 
 const FAINTEST = 3.6; // of the stars outside the figures
 
@@ -60,5 +60,5 @@ const lines = [
   ...kept.map(star => `s ${star.ra.toFixed(2)} ${star.dec.toFixed(2)} ${star.magnitude}`),
   ...figures.flatMap(([name, paths]) => paths.map(stars => `f ${name} ${stars.map(star => number.get(star)).join(' ')}`)),
 ];
-fs.writeFileSync(path.join(PANEL, 'assets/stars.txt'), lines.join('\n') + '\n');
+fs.writeFileSync(path.join(MODULES, 'sky/stars.txt'), lines.join('\n') + '\n');
 console.log(`${kept.length} stars, ${figures.length} figures`);

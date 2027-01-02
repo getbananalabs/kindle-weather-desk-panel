@@ -3,15 +3,35 @@ local files, json, format = require("files"), require("json"), require("format")
 local clock, hour_of = format.clock, format.hour_of
 local M = {}
 
+-- Open-Meteo, whatever the source of the other weather is
+local DETAILS = "http://api.open-meteo.com/v1/forecast?forecast_days=4&hourly=temperature_2m,precipitation,wind_gusts_10m"
+  .. ",uv_index,relative_humidity_2m,pressure_msl&"
+local POLLEN_NOW = "http://air-quality-api.open-meteo.com/v1/air-quality"
+  .. "?current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&"
+
 local LEFT, RIGHT = 60, 1388
 local HOURS = 36
 local FIRST_X, HOUR_WIDTH = 72, 36
-local CURVE_TOP, CURVE_BOTTOM, AREA_BOTTOM = 264, 440, 478
-local RAIN_BOTTOM, RAIN_HEIGHT, LEAST_SCALE = 690, 78, 2 -- a column of 2 mm an hour always fits
+local CURVE_TOP = 264
+local RAIN_HEIGHT, LEAST_SCALE = 78, 2 -- a column of 2 mm an hour always fits
+-- Positions alone, and with the bar of buttons below
+local FREE = { curve = 440, area = 478, hours = 520, rain = 592, rain_line = 690, wind = 744, gusts = 800, line = 842, label = 890, value = 936 }
+local ABOVE_BAR = { curve = 428, area = 466, hours = 508, rain = 574, rain_line = 668, wind = 718, gusts = 772, line = 812, label = 854, value = 897 }
 local MPH, INCH, INHG = .621371, 1 / 25.4, .02953
 local UV_LEVELS = { 2, 5, 7, 10 } -- the highest whole number of each level
 -- Grains in a cubic meter where the medium and the high level begin. Below 1 there is none
 local POLLEN = { alder = { 10, 100 }, birch = { 10, 100 }, olive = { 10, 100 }, grass = { 5, 50 }, mugwort = { 5, 50 }, ragweed = { 5, 50 } }
+
+function M.fetch(context)
+  local state = context.state
+  local details, text = context.download(DETAILS .. context.position)
+  if not (details and details.hourly) then return end
+  files.write(state .. "/details.json", text)
+  files.write(state .. "/details_fetched", string.format("%d", context.now))
+  local pollen, pollen_text = context.download(POLLEN_NOW .. context.position)
+  if pollen and pollen.current then files.write(state .. "/pollen.json", pollen_text)
+  else os.remove(state .. "/pollen.json") end
+end
 
 local function draw_header(p, texts)
   p.canvas.text("title", LEFT, 87, texts.title)
@@ -40,14 +60,14 @@ local function strongest_pollen(p, texts)
 end
 
 function M.draw(p)
-  local canvas, texts, imperial = p.canvas, p.texts.details, p.conf.UNITS == "imperial"
+  local canvas, texts, imperial = p.canvas, p.own, p.conf.UNITS == "imperial"
   local data = json(files.read(p.state .. "/details.json"))
   local hourly = data and data.hourly
   local first
   for i, time in ipairs(hourly and hourly.time or {}) do
     if time > p.stamp then first = i - 1; break end
   end
-  if not first or first < 1 or not hourly.time[first + HOURS] then return nil, p.texts.nodetails end
+  if not first or first < 1 or not hourly.time[first + HOURS] then return nil, p.own.missing end
 
   local last
   for i = first, first + HOURS do -- a missing temperature is the same as the one before it
@@ -58,8 +78,10 @@ function M.draw(p)
     last = hourly.temperature_2m[i] or last
     hourly.temperature_2m[i] = last
   end
-  if not last then return nil, p.texts.nodetails end
+  if not last then return nil, p.own.missing end
   draw_header(p, texts)
+  local at = p.bar and ABOVE_BAR or FREE
+  local CURVE_BOTTOM, AREA_BOTTOM, RAIN_BOTTOM = at.curve, at.area, at.rain_line
 
   local function x_of(i) return FIRST_X + i * HOUR_WIDTH end
   local function value(name, i) return hourly[name][first + i] end
@@ -98,12 +120,12 @@ function M.draw(p)
     if i % 3 == 0 and i > 0 and i < HOURS then
       local highest = math.min(y_of(value("temperature_2m", i - 1)), y_of(value("temperature_2m", i)), y_of(value("temperature_2m", i + 1)))
       canvas.text("hour", x, math.floor(highest) - 14, format.degrees(p, value("temperature_2m", i)), "center")
-      canvas.text("label", x, 520, clock(p, stamp, "hour"), "center")
+      canvas.text("label", x, at.hours, clock(p, stamp, "hour"), "center")
       local gust = 0
       for k = i, math.min(i + 2, HOURS) do gust = math.max(gust, value("wind_gusts_10m", k) or 0) end
       gust = math.floor(gust * (imperial and MPH or 1) + .5)
-      canvas.text("hour", x, 800, string.format("%d", gust), "center")
-      if gust >= strong then canvas.invert(x - 40, 764, 80, 50, 14) end
+      canvas.text("hour", x, at.gusts, string.format("%d", gust), "center")
+      if gust >= strong then canvas.invert(x - 40, at.gusts - 36, 80, 50, 14) end
     end
     if i < HOURS then
       local amount = value("precipitation", i + 1) or 0
@@ -114,10 +136,10 @@ function M.draw(p)
     end
   end
   local amount = imperial and format.decimal(p, total * INCH, 2) .. " in" or format.decimal(p, total, 1) .. " mm"
-  canvas.text("label", LEFT, 592, texts.rain:format(amount))
+  canvas.text("label", LEFT, at.rain, texts.rain:format(amount))
   canvas.rect(LEFT, RAIN_BOTTOM, RIGHT - LEFT, 3)
-  canvas.text("label", LEFT, 744, texts.wind:format(imperial and "mph" or "km/h", strong))
-  canvas.rect(LEFT, 842, RIGHT - LEFT, 3)
+  canvas.text("label", LEFT, at.wind, texts.wind:format(imperial and "mph" or "km/h", strong))
+  canvas.rect(LEFT, at.line, RIGHT - LEFT, 3)
 
   -- Numbers
   local evening = hour_of(p.stamp) >= 18
@@ -155,8 +177,8 @@ function M.draw(p)
     if gap >= 36 or style == "label" then
       local x = LEFT
       for i, number in ipairs(numbers) do
-        canvas.text("label", x, 890, number[1])
-        canvas.text(style, x, 936, number[2])
+        canvas.text("label", x, at.label, number[1])
+        canvas.text(style, x, at.value, number[2])
         x = x + widths[i] + math.min(gap, 130)
       end
       break

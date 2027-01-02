@@ -1,14 +1,13 @@
 -- The screen "This day in history". The events of the whole year come with the panel, see tools/build-history.mjs
 local format = require("format")
-local M = {}
+local M = { offline = true }
 
 local LEFT, RIGHT, TEXT_X = 60, 1388, 230
-local TOP, BOTTOM = 176, 950
+local TOP, LOWEST, ABOVE_BAR = 176, 950, 898
 local LINE, LEAST_GAP, MOST_GAP = 46, 36, 62
 
 local function events(p, day)
-  local file = io.open(p.assets .. "/history-" .. p.texts.history.file .. ".txt")
-    or assert(io.open(p.assets .. "/history-en.txt"))
+  local file = assert(io.open(p.in_language("events")))
   local list = {}
   for line in file:lines() do
     if line:sub(1, 4) == day then
@@ -21,7 +20,7 @@ local function events(p, day)
 end
 
 function M.draw(p)
-  local canvas, texts = p.canvas, p.texts.history
+  local canvas, texts, BOTTOM = p.canvas, p.own, p.bar and ABOVE_BAR or LOWEST
   local bold, light = texts.title(format.date(p, p.stamp))
   local width = canvas.text("title", LEFT, 87, bold)
   canvas.text("titlel", LEFT + width + 14, 87, light)

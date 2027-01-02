@@ -1,10 +1,11 @@
-// Turns the typeface, icons and footer into kindle/weatherpanel/assets/sprites.{idx,bin}.
+// Turns the typeface, icons and footer into kindle/weatherpanel/assets/sprites.{idx,bin},
+// and the icons of the modules into modules/<name>/icon.
 // Run after changing anything in tools/assets: npm run build
 // Needs Google Chrome or Chromium. Set CHROME to its path if it is not found.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ICONS } from './assets/icons.mjs';
+import { ICONS, TABS } from './assets/icons.mjs';
 import { DIGITS, LETTERS, STYLES } from './assets/styles.mjs';
 import { chrome, dataUrl } from './lib/chrome.mjs';
 
@@ -19,7 +20,7 @@ const page = `<!doctype html><meta charset="utf-8">
 </style>
 <pre id="result"></pre>
 <script>window.INPUT = ${JSON.stringify({
-  STYLES, ICONS, LETTERS, DIGITS,
+  STYLES, ICONS, TABS, LETTERS, DIGITS,
   HOUSE: asset('image/png', 'house.png'),
   BANANA: asset('image/svg+xml', 'banana.svg'),
 }).replaceAll('<', '\\u003c')}</script>
@@ -32,4 +33,7 @@ if (result.error) throw new Error(result.error);
 const pixels = Buffer.from(result.pixels, 'base64');
 fs.writeFileSync(path.join(output, 'sprites.idx'), result.index.join('\n') + '\n');
 fs.writeFileSync(path.join(output, 'sprites.bin'), pixels);
+for (const [name, icon] of Object.entries(result.tabs)) {
+  fs.writeFileSync(fileURLToPath(new URL(`../modules/${name}/icon`, import.meta.url)), Buffer.from(icon, 'base64'));
+}
 console.log(`${result.index.length} entries, ${Math.round(pixels.length / 1000)} kB of pixels`);

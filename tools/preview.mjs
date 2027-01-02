@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { at, details, forecast, HOUR, rainIn, writeState } from '../tests/lib/sample.mjs';
+import { at, DAY, details, forecast, HOUR, rainIn, writeState } from '../tests/lib/sample.mjs';
 import { chrome, dataUrl } from './lib/chrome.mjs';
 import { landscapePng } from './lib/png.mjs';
-import { PANEL, ROOT } from './lib/project.mjs';
+import { BOOKS, MODULES, PANEL, ROOT } from './lib/project.mjs';
 
 const output = path.resolve(process.argv[2] || path.join(ROOT, 'preview'));
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panel-preview-'));
@@ -20,7 +20,7 @@ function lua(args, settings) {
   fs.writeFileSync(config, settings);
   const { status, stderr } = spawnSync(process.env.LUA || 'lua', [path.join(folder, 'panel/main.lua'), ...args], {
     encoding: 'utf8',
-    env: { ...process.env, PANEL_STATE: folder, PANEL_CONFIG: config, PANEL_SETTINGS: path.join(folder, 'none'), PANEL_NOW: String(now) },
+    env: { ...process.env, PANEL_STATE: folder, PANEL_CONFIG: config, PANEL_SETTINGS: path.join(folder, 'none'), PANEL_NOW: String(now), PANEL_MODULES: MODULES, PANEL_BOOKS: BOOKS },
   });
   if (status !== 0) throw new Error(stderr || 'Lua was not found. Install it or set LUA to its path.');
 }
@@ -48,6 +48,21 @@ try {
     'warnings.json': [{ kind: 'wind', level: 2, from: now + 7 * HOUR, to: now + 20 * HOUR }] };
   for (const [name, content] of Object.entries(extra)) fs.writeFileSync(path.join(folder, name), JSON.stringify(content));
   for (const [name, page, settings] of [['details', 'details', ''], ['history', 'history', ''], ['warning', 'weather', 'WARNINGS=czechia, Praha\n']]) {
+    const image = path.join(folder, 'panel.pgm');
+    fs.writeFileSync(path.join(folder, 'screen'), page);
+    lua(['render', image], `LANGUAGE=en\n${settings}`);
+    fs.writeFileSync(path.join(output, `${name}.png`), landscapePng(fs.readFileSync(image)));
+  }
+  // Two weeks of a cool May against the usual range
+  const time = Array.from({ length: 21 }, (_, i) => new Date((now + 2 * HOUR + (i - 14) * DAY) * 1000).toISOString().slice(0, 10));
+  const high = time.map((_, i) => 17 + 5 * Math.sin(i / 3) + 2 * Math.cos(i * 2));
+  fs.writeFileSync(path.join(folder, 'normal_days.json'), JSON.stringify({ daily: {
+    time, temperature_2m_max: high, temperature_2m_min: high.map((degrees, i) => degrees - 9 - 2 * Math.cos(i)),
+  } }));
+  const usual = (day, middle, half) => (middle - half * Math.cos((day - 15) / 366 * 2 * Math.PI)).toFixed(2);
+  fs.writeFileSync(path.join(folder, 'normals.txt'), '50.08 14.44 2026\n' + Array.from({ length: 366 }, (_, i) =>
+    `${i + 1} ${usual(i, 13.5, 11)} ${usual(i, 5, 8)} 28.4 2012 -1.2 1995\n`).join(''));
+  for (const [name, page, settings] of [['normal', 'normal', ''], ['book', 'book', 'BOOK=sherlock-holmes\n']]) {
     const image = path.join(folder, 'panel.pgm');
     fs.writeFileSync(path.join(folder, 'screen'), page);
     lua(['render', image], `LANGUAGE=en\n${settings}`);

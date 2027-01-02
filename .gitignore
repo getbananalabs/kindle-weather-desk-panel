@@ -8,6 +8,10 @@
 /kindle/weatherpanel/log.txt
 /kindle/weatherpanel/version
 /kindle/weatherpanel/state/
+/kindle/weatherpanel/modules/
+/kindle/weatherpanel/books/
+/kindle/weatherpanel/keep/
+/kindle/weatherpanel/sums
 
 /preview/
 .DS_Store

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0
+
+- **Modules.** The panel itself now has only the weather and is less than half its former size. Every other screen is a module that the Kindle downloads by itself when you choose it in the settings under **Screens**. You can remove it there too. [How it works](README.md#screens-and-warnings)
+- **Is this normal?**, a new screen: the last two weeks and the forecast against the usual range of 1991–2020 at your place, with the hottest and the coldest year on this day
+- **A page a day**, a new screen: a book that goes on by one page every day. Choose from three in English and three in Czech, or copy your own text file. [About the books](books/README.md)
+- **Buttons at the bottom** take you to any screen with one tap. On the picture of the day they appear after you tap the bottom. Turn them off with `BAR=off` or in the settings; moving a finger sideways still works
+- Everybody can write a module. [docs/modules.md](docs/modules.md)
+- With Home Assistant, a screen that needs the internet is no longer off by itself. If you download it, it is on
+- Without the internet, the panel no longer waits for every server one after another
+- The panel ends at once even when the settings are open
+
+To update, copy the files from the new folder `weatherpanel` into the old one and keep your `config.txt`, `settings.txt` and `update.pem`, or run `npm run send`. If you have chosen your screens before, the Kindle downloads them by itself with the next update of the weather. Otherwise choose them in the settings under **Screens**. Old files such as `details.lua`, `sky.lua`, `picture.lua`, `history.lua` and `planets.lua` are no longer needed.
+
 ## 1.4.1
 
 - The picture of the day stays clean: official weather warnings no longer cover it. They are still on all the other screens

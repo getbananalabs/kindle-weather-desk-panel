@@ -2,21 +2,26 @@
 -- Leaves one word for run.sh in the file result: close, redraw, refresh or exit.
 local canvas, files, light, touch = require("draw"), require("files"), require("light"), require("touch")
 local warnings, languages = require("warnings"), require("lang.languages")
-local config_screens = require("config").SCREENS
+local modules, store = require("modules"), require("store")
 local M = {}
 
 local X, Y, W, H = 244, 64, 960, 944
 local PAD, CONTROLS, CONTROLS_WIDTH, GAP = 60, 300, 600, 12
 local ROW, RADIUS, LINE = 88, 18, 3
 local REFRESH_CHOICES = { 30, 60, 180 } -- minutes, in the order of texts.settings.times
+local ROWS = 7 -- in a list, more of them on the next page
 local TOUCH_MARGIN = 6 -- a finger is less exact than a mouse
 
 -- o: config, dir, state, device, x and y of the tap that opened the window, version, battery
 function M.run(o)
   local config = o.config
   local flip = config.conf.ROTATE == "left"
-  local store = o.dir .. "/brightness"
-  local result, buttons, page = "close", {}, nil -- page: nil or "screens"
+  local light_file = o.dir .. "/brightness"
+  local result, buttons, page, skip = "close", {}, nil, 0 -- page: nil, "screens", "options" or the name of a module
+  local busy, failed = nil, {} -- paths of what is being downloaded and what did not come
+  local ready = 0 -- touches from before this time belong to what was on the screen then
+  local draw
+  local function go(to) page, skip = to, 0 end
 
   local function tell(name, text) files.write(o.dir .. "/" .. name, text .. "\n") end
   local function still_used() tell("active", string.format("%d", os.time())) end
@@ -43,12 +48,12 @@ function M.run(o)
   end
 
   local function brightness(y, texts)
-    local level, automatic = light.now(store)
+    local level, automatic = light.now(light_file)
     local function step(up)
-      return function() config.choose("BRIGHTNESS", light.step(store, up, o.dir)) end
+      return function() config.choose("BRIGHTNESS", light.step(light_file, up, o.dir)) end
     end
     choice(y, texts.light, { texts.auto, texts.manual }, automatic and 1 or 2, function(i)
-      config.choose("BRIGHTNESS", light.set(store, i == 1 and "auto" or level, o.dir))
+      config.choose("BRIGHTNESS", light.set(light_file, i == 1 and "auto" or level, o.dir))
     end)
     y = y + 104
     button(X + CONTROLS, y, ROW, ROW, "–", false, step(false))
@@ -60,43 +65,105 @@ function M.run(o)
     end
   end
 
-  -- What the panel shows, each part on or off
-  local function draw_screens(texts)
-    local row = 0
-    local function switch(label, on, action)
-      local y = Y + 152 + row * 80
-      row = row + 1
-      canvas.text("body", X + PAD, y + 47, label)
-      for i, name in ipairs({ texts.on, texts.off }) do
-        local selected = (i == 1) == on
-        button(X + 600 + (i - 1) * 156, y, 144, 68, name, selected, function()
-          if not selected then action(i == 1) end
-        end)
+  local function need(what) if result ~= "refresh" then result = what end end -- refresh is more than redraw
+
+  -- Downloads a module or a book, the button says so meanwhile
+  local function download(item, added)
+    return function()
+      busy, failed[item.path] = item.path, nil
+      draw(false)
+      still_used()
+      if store.add(item) then added() else failed[item.path] = true end
+      still_used()
+      busy, ready = nil, os.time()
+    end
+  end
+
+  local function module_rows(texts)
+    local rows, language, here = {}, config.conf.LANGUAGE, {}
+    for _, name in ipairs(modules.list()) do
+      local module = name ~= "weather" and modules.load(name, language)
+      here[name] = true
+      rows[#rows + 1] = { place = modules.place(name), label = module and module.texts.name or texts.weather,
+        path = module and "modules/" .. name, on = config.has_screen(name),
+        switch = function(on)
+          config.toggle_screen(name)
+          need(on and module and module.fetch and "refresh" or "redraw") -- some need data of their own
+        end }
+    end
+    for _, item in ipairs(store.items(language)) do
+      if not item.book and not here[item.id] then
+        rows[#rows + 1] = { place = modules.place(item.id), label = item.name[language] or item.name.en, item = item, added = function()
+          if not config.has_screen(item.id) then config.toggle_screen(item.id) end
+          need("refresh")
+        end }
       end
     end
-    for _, name in ipairs(config_screens) do
-      switch(texts.names[name], config.has_screen(name), function(on)
-        config.toggle_screen(name)
-        if on and (name == "details" or name == "picture") then result = "refresh" -- they need data of their own
-        elseif result ~= "refresh" then result = "redraw" end
-      end)
-    end
-    switch(texts.morning, config.conf.SHOW_MORNING ~= "off", function(on)
-      config.choose("SHOW_MORNING", on and "on" or "off")
-      if result ~= "refresh" then result = "redraw" end
+    table.sort(rows, function(a, b)
+      if a.place ~= b.place then return a.place < b.place end
+      return a.label < b.label
     end)
-    if warnings.place(config.conf) then
-      switch(texts.warnings, config.conf.SHOW_WARNINGS ~= "off", function(on)
-        config.choose("SHOW_WARNINGS", on and "on" or "off")
-        if on then result = "refresh" elseif result ~= "refresh" then result = "redraw" end
-      end)
-    else
-      canvas.text("body", X + PAD, Y + 152 + row * 80 + 47, texts.warnings)
-      canvas.text("label", X + 600, Y + 152 + row * 80 + 47, texts.in_config)
+    return rows
+  end
+
+  local function option_rows(texts)
+    local function option(key, label)
+      return { label = label, on = config.conf[key] ~= "off", switch = function(on)
+        config.choose(key, on and "on" or "off")
+        need(key == "SHOW_WARNINGS" and on and "refresh" or "redraw")
+      end }
+    end
+    local rows = { option("BAR", texts.bar), option("SHOW_MORNING", texts.morning) }
+    rows[3] = warnings.place(config.conf) and option("SHOW_WARNINGS", texts.warnings) or { label = texts.warnings, note = texts.in_config }
+    for _, name in ipairs(modules.list()) do
+      local module = name ~= "weather" and modules.load(name, config.conf.LANGUAGE)
+      if module and module.rows then
+        rows[#rows + 1] = { label = module.texts.choose, button = texts.choose, action = function() go(name) end }
+      end
+    end
+    return rows
+  end
+
+  -- A list of things that are on or off, chosen or not, here or to be downloaded
+  local function draw_rows(rows, texts)
+    if skip >= #rows then skip = 0 end -- the last one on a page was removed
+    for i = 1, ROWS do
+      local row = rows[skip + i]
+      if not row then break end
+      local y = Y + 152 + (i - 1) * 80
+      local function two(names, selected, actions)
+        for k = 1, 2 do button(X + 600 + (k - 1) * 156, y, 144, 68, names[k], k == selected, actions[k]) end
+      end
+      local function one(name, selected, action) button(X + 560, y, 340, 68, name, selected, action) end
+      local removable = row.path and not row.on and store.is_released(row.path) -- what is not used
+      local room = removable and (row.choose and 400 or 440) or (row.item or row.button or row.choose) and 480 or 520
+      local style = canvas.fit(room, row.label, "body", "label")
+      canvas.text(style, X + PAD, y + 47, canvas.shorten(style, row.label, room))
+      if row.note then canvas.text("label", X + 600, y + 47, row.note)
+      elseif row.item then
+        local size = texts.size:format(math.ceil(row.item.size / 1000))
+        one(busy == row.item.path and texts.downloading or failed[row.item.path] and texts.failed or texts.download:format(size),
+          busy == row.item.path, download(row.item, row.added))
+      elseif row.button then one(row.button, false, row.action)
+      elseif row.choose then
+        one(row.on and texts.chosen or texts.use, row.on, function()
+          if not row.on then row.choose() need("redraw") end
+        end)
+      else
+        two({ texts.on, texts.off }, row.on and 1 or 2, {
+          function() if not row.on then row.switch(true) end end, function() if row.on then row.switch(false) end end })
+      end
+      if removable then
+        button(X + (row.choose and 476 or 516), y, 68, 68, "close", false, function() store.remove(row.path) end)
+      end
     end
     canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
-    button(X + PAD, Y + 756, 840, 96, texts.back, false, function() page = nil end)
-    canvas.text("label", X + W / 2, Y + 904, texts.swipe, "center")
+    local more = #rows > ROWS
+    button(X + PAD, Y + 756, more and 408 or 840, 96, texts.back, false, function() go(nil) end)
+    if more then
+      button(X + W - PAD - 408, Y + 756, 408, 96, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
+    end
+    if page == "screens" then canvas.text("label", X + W / 2, Y + 904, texts.swipe, "center") end
   end
 
   local function draw_main(texts)
@@ -108,7 +175,7 @@ function M.run(o)
     end
     choice(Y + 398, texts.every, texts.times, refresh, function(i)
       config.choose("REFRESH_MINUTES", string.format("%d", REFRESH_CHOICES[i]))
-      if result ~= "refresh" then result = "redraw" end
+      need("redraw")
     end)
 
     local names, language = {}, nil
@@ -118,10 +185,11 @@ function M.run(o)
     end
     choice(Y + 606, texts.language, names, language, function(i)
       config.choose("LANGUAGE", languages[i][1])
-      if result ~= "refresh" then result = "redraw" end
+      modules.forget()
+      need(#store.outdated(config.conf.LANGUAGE) > 0 and "refresh" or "redraw") -- some modules have a file for each language
     end)
 
-    choice(Y + 502, texts.screens, { texts.choose }, nil, function() page = "screens" end)
+    choice(Y + 502, texts.show, { texts.screens, texts.options }, nil, function(i) go(i == 1 and "screens" or "options") end)
 
     canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
     button(X + PAD, Y + 756, 408, 96, texts.refresh, false, function() return "refresh" end)
@@ -132,15 +200,19 @@ function M.run(o)
 
   end
 
-  local function draw(first_time)
+  draw = function(first_time)
     local texts = config.texts().settings
+    texts.weather = config.texts().tab
+    local module = page and page ~= "screens" and page ~= "options" and modules.load(page, config.conf.LANGUAGE)
     buttons = {}
     canvas.clear(X, Y, W, H)
     canvas.frame(X, Y, W, H, 34, 5)
-    canvas.text("title", X + PAD, Y + 92, page and texts.screens or texts.title)
+    canvas.text("title", X + PAD, Y + 92, module and module.texts.name or page and texts[page] or texts.title)
     button(X + W - PAD - ROW, Y + 30, ROW, ROW, "close", false, function() return "close" end)
     canvas.rect(X + PAD, Y + 140, W - 2 * PAD, LINE)
-    if page then draw_screens(texts) else draw_main(texts) end
+    if module then draw_rows(module.rows(config, store), texts)
+    elseif page then draw_rows((page == "screens" and module_rows or option_rows)(texts), texts)
+    else draw_main(texts) end
 
     local image = o.state .. "/modal.pgm"
     local position = canvas.save_area(image, X, Y, W, H, flip)
@@ -161,7 +233,8 @@ function M.run(o)
   local next_touch = touch.touches(o.device, o.x, o.y)
   draw(true)
   while next_touch do
-    local px, py = next_touch()
+    local px, py, began, _
+    repeat px, py, _, _, _, began = next_touch() until not px or began == 0 or began >= ready
     if not px then return end
     still_used()
     local x, y = touch.landscape(px, py, flip)

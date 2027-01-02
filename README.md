@@ -6,8 +6,8 @@ Give an old Kindle a second life as a calm weather panel for your desk. It shows
 
 - **Runs on the Kindle itself.** No server, no account, no API key. The Kindle downloads the forecast and draws the screen on its own.
 - **Nothing private on display.** No calendar, no messages, not even the name of your town, so it can stand where anybody sees it.
-- **You choose what it shows.** Besides the weather, there are screens with details, tonight's sky, a picture for every day of the year and this day in history, and official weather warnings. Turn off what you do not want.
-- **Works by touch.** Move a finger sideways to turn the screens, tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
+- **Small, and only what you want.** The panel itself is a 0.25 MB download with the weather. Every other screen is a module of a few kilobytes that the Kindle downloads when you choose it in the settings.
+- **Works by touch.** Go to another screen with the buttons at the bottom or by moving a finger sideways, tap to refresh, open the settings with the gear, change the light with the page sensors on the frame.
 - **Your own readings if you have them.** The temperature, the air quality or all the weather can come from your Home Assistant.
 - **Updates over Wi-Fi.** Change the panel on your computer and the Kindle picks up the signed version by itself.
 
@@ -20,6 +20,10 @@ The pictures on this page show sample data.
 | Weather details | This day in history |
 |---|---|
 | ![Temperature, precipitation and wind for 36 hours](docs/details.png) | ![Events that happened on this day](docs/history.png) |
+
+| Is this normal? | A page a day |
+|---|---|
+| ![The last two weeks and the forecast against the usual range](docs/normal.png) | ![A page of a book in two columns](docs/book.png) |
 
 | Tonight's sky | Icy roads in the morning |
 |---|---|
@@ -39,6 +43,20 @@ A different print, drawing or painting for every day of the year, 366 in all, wi
 All of them come from the open collection of the [Cleveland Museum of Art](https://www.clevelandart.org/art/collection/search), which gives its images of works in the public domain to everybody under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [docs/pictures.md](docs/pictures.md) lists every work with a note about it and a link to its page at the museum, where you can see it in color and read more about it.
 
 The Kindle downloads one picture a day, about 0.4 MB, from [a release of this project](https://github.com/getbananalabs/kindle-weather-desk-panel/releases/tag/pictures).
+
+## A page a day
+
+Read a book slowly, one page every day. Tap to go on whenever you feel like more; the panel remembers the place in every book. The settings offer three books in each language, under **Options** and **Book**:
+
+| In English | In Czech |
+|---|---|
+| The Adventures of Sherlock Holmes, Arthur Conan Doyle | Zahradníkův rok, Karel Čapek |
+| Three Men in a Boat, Jerome K. Jerome | Povídky z jedné kapsy, Karel Čapek |
+| The Four Million, O. Henry | Povídky z druhé kapsy, Karel Čapek |
+
+We chose books whose short chapters suit one page a day, and read each of them from beginning to end to correct errors left by scanning. All are free of copyright in the European Union and in the United States. [books/README.md](books/README.md) says where each text comes from. It also lists the places with racist language of the time, which we left as the authors wrote them.
+
+You can read your own book as well. Copy any text file to `weatherpanel/books` on the Kindle.
 
 ## What you need
 
@@ -62,7 +80,7 @@ Jailbreaking is at your own risk and may void the warranty. Follow the guide at 
    - `kindle/documents/Weather Panel.sh` to its folder `documents`.
 4. Eject the Kindle and open **Weather Panel** in the library.
 
-The first picture appears in about half a minute. To get the Kindle back, open the settings and choose **Exit panel**, or hold a finger on the screen for two seconds. If it ever stops responding, hold the power button for about 40 seconds. After a restart, the Kindle starts as usual and you open the panel again from the library.
+The first picture appears in about half a minute. Then tap the gear, open **Screens** and download the ones you like. To get the Kindle back, open the settings and choose **Exit panel**, or hold a finger on the screen for two seconds. If it ever stops responding, hold the power button for about 40 seconds. After a restart, the Kindle starts as usual and you open the panel again from the library.
 
 A firmware update from Amazon can remove the jailbreak. The guide above explains how to prevent it. On our Voyage we used [`extras/Block Updates.sh`](extras/Block%20Updates.sh), which works the same way as the panel: copy it to `documents` and open it once. It changes the system of the Kindle, so read it first.
 
@@ -70,8 +88,9 @@ A firmware update from Amazon can remove the jailbreak. The guide above explains
 
 | Do this | And it |
 |---|---|
+| Tap a button at the bottom | Goes to that screen. On the picture of the day, tap the bottom first and the buttons appear |
 | Move a finger left or right | Shows the next or the previous screen |
-| Tap the screen | Downloads new data |
+| Tap the screen | Downloads new data. In a book, the right half turns a page and the left half goes back |
 | Tap the gear | Opens the settings: brightness, update interval, screens, language, exit |
 | Press the right or left page sensor | Makes the light brighter or dimmer |
 | Hold a finger on the screen for 2 seconds | Closes the panel |
@@ -80,13 +99,22 @@ The line at the bottom tells you when to expect rain or snow in the next 24 hour
 
 ## Screens and warnings
 
-Choose them in the settings under **Screens**, or in `config.txt`:
+The weather is always there. Everything else is a module. Open the settings, tap **Screens** and then **Download** next to the one you want. Turn it off and you can also remove it from the Kindle. Screens that you name in `SCREENS` are downloaded by themselves.
 
-- `weather` – the main screen
-- `details` – the next 36 hours: temperature, precipitation and wind gusts, then the UV index, humidity, pressure and pollen. Pollen is available only in Europe. This screen always uses Open-Meteo, so with `WEATHER_SOURCE=home-assistant` it is off until you turn it on
-- `sky` – the sky as you see it from your place, now or at nine in the evening, with the moon, the planets and the constellations. Under it, when each planet can be seen and when to expect the next full moon, meteor shower and eclipse. All of it is calculated on the Kindle
-- `picture` – the [picture of the day](#picture-of-the-day). It comes from GitHub, so with `WEATHER_SOURCE=home-assistant` it is off until you turn it on. To open the settings on this screen, tap the top right corner
-- `history` – about six events that happened on this day. They are stored on the Kindle, not downloaded
+| Module | Size | What it shows |
+|---|---|---|
+| `details` | 4 kB | The next 36 hours: temperature, precipitation and wind gusts, then the UV index, humidity, pressure and pollen. Pollen is available only in Europe |
+| `normal` | 4 kB | Is this normal? The last two weeks and the forecast against the usual range of 1991–2020 at your place, the hottest and the coldest year on this day, and how the day gets longer or shorter |
+| `sky` | 14 kB | The sky as you see it from your place, now or at nine in the evening, with the moon, the planets and the constellations. Under it, when each planet can be seen and when to expect the next full moon, meteor shower and eclipse. All of it is calculated on the Kindle |
+| `picture` | 33 kB | The [picture of the day](#picture-of-the-day). To open the settings on this screen, tap the top right corner |
+| `history` | 91 kB | About six events that happened on this day. They are stored on the Kindle |
+| `book` | 4 kB | [A page a day](#a-page-a-day) from a book |
+
+You can also install modules without Wi-Fi: copy their folders from `modules` in this repository to `weatherpanel/modules` on the Kindle. Would you like to write your own? See [docs/modules.md](docs/modules.md).
+
+The Kindle downloads modules and books from [a release of this project](https://github.com/getbananalabs/kindle-weather-desk-panel/releases/tag/modules). It knows the SHA-256 fingerprint of each file and never opens one that does not match. With a new version of the panel, it updates the modules it downloaded by itself and leaves alone those you copied.
+
+`details`, `normal` and `picture` need the internet, also with `WEATHER_SOURCE=home-assistant`. The weather details and the comparison always use Open-Meteo.
 
 Warnings come from the national weather services in Europe through [MeteoAlarm](https://meteoalarm.org). Write the country and your area, for example `WARNINGS=czechia, Praha`. The country is the end of the address of its feed, such as `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia`. Write the area exactly as the feed does. It lists only areas with a warning at the moment. In Czechia the areas are the municipalities with extended powers, such as `Brno` or `Kladno`.
 
@@ -104,7 +132,9 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LATITUDE`, `LONGITUDE` | `50.08`, `14.44` | Exact place, used instead of the town |
 | `LANGUAGE` | `en`, `cs` | English or Czech. [Add your own](docs/languages.md) |
 | `WEATHER_SOURCE` | `open-meteo`, `home-assistant` | Where the forecast comes from. [Set up Home Assistant](docs/home-assistant.md) |
-| `SCREENS` | `weather, details, sky, picture, history` | [Which screens to show](#screens-and-warnings) and in what order |
+| `SCREENS` | `weather, details, sky` | [Which screens to show](#screens-and-warnings) and in what order. Empty = all that are on the Kindle |
+| `BAR` | `on`, `off` | Buttons at the bottom for going to another screen |
+| `BOOK` | `sherlock-holmes` | The book to read: its file in `books` without `.txt` |
 | `SHOW_MORNING` | `on`, `off` | What to expect in the morning, on the main screen in the evening |
 | `WARNINGS` | `czechia, Praha` | Country and area for [official warnings](#screens-and-warnings). Empty = none |
 | `UNITS` | `metric`, `imperial` | Celsius or Fahrenheit |
@@ -119,7 +149,7 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `LOCAL_DATA_URL` | `http://…` | [Home Assistant and your own readings](docs/home-assistant.md) |
 | `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |
 
-Brightness, update interval, screens and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
+Brightness, update interval, screens, the buttons, the book and language can also be changed on the screen. Those choices are kept in `settings.txt` and win over `config.txt`.
 
 ## Front light
 
@@ -139,11 +169,11 @@ At 20% or less, the panel shows the battery level at the bottom.
 
 ## Where the data comes from
 
-The weather details always come from Open-Meteo. Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The sun, the moon, the planets and eclipses are calculated on the Kindle and checked against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The stars come from the [Bright Star Catalogue](https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html).
+The weather details and the comparison with the usual weather always come from Open-Meteo. The comparison uses [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) data of the Copernicus Climate Change Service, which the Kindle downloads once for your place, about 0.3 MB. Unless you choose Home Assistant, the forecast, the search for your town and the European Air Quality Index come from [Open-Meteo](https://open-meteo.com), free for non-commercial use and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its air quality data is generated using Copernicus Atmosphere Monitoring Service information. The sun, the moon, the planets and eclipses are calculated on the Kindle and checked against [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). The stars come from the [Bright Star Catalogue](https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html).
 
 Warnings come from [MeteoAlarm](https://meteoalarm.org), a service of EUMETNET, the network of European national weather services. Delays between this panel and MeteoAlarm are possible, so for the latest warnings use [meteoalarm.org](https://meteoalarm.org) or your national weather service. The events in history were chosen and shortened from [Wikipedia](https://en.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The pictures come from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-The Kindle asks for the weather over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. Warnings and pictures are downloaded over HTTPS with the certificates in `assets/certificates.txt`. Warnings are always for the whole country, so they say nothing more about your place, and the picture is the same for everybody. No passwords or tokens are ever sent, so do not put any into the settings.
+The Kindle asks for the weather over plain HTTP, because the certificates in old firmware are out of date. Your network and Open-Meteo can therefore see the approximate place you ask about. Warnings, pictures, modules and books are downloaded over HTTPS with the certificates in `assets/certificates.txt`. Warnings are always for the whole country, so they say nothing more about your place, and the picture is the same for everybody. No passwords or tokens are ever sent, so do not put any into the settings.
 
 ## How it works
 
@@ -154,8 +184,11 @@ The Kindle asks for the weather over plain HTTP, because the certificates in old
 | `warnings.lua` | Downloads and picks official warnings |
 | `screen.lua`, `shapes.lua` | Lay out the main screen, the sun and the moon |
 | `morning.lua` | Says what to expect in the morning |
-| `details.lua`, `sky.lua`, `picture.lua`, `history.lua` | Lay out the other screens |
-| `planets.lua` | Calculates the sun, the moon, the planets and eclipses |
+| `bar.lua` | The buttons at the bottom and the menu over the picture |
+| `modules.lua`, `store.lua`, `module.sh` | Find, download, check and remove modules and books |
+| `catalog.lua` | What can be downloaded, with fingerprints |
+| `modules/` in this repository | The other screens, each in its own folder |
+| `books/` in this repository | The books |
 | `draw.lua` | Draws text and icons into an image in memory. `fbink` from the jailbreak shows it |
 | `input.lua`, `touch.lua`, `settings.lua` | Read the touch screen and the page sensors, show the settings |
 | `update.sh` | Checks and installs signed updates |
@@ -172,6 +205,7 @@ You need [Node.js](https://nodejs.org) 22.2 or newer and Lua. With [Homebrew](ht
 npm run preview   # draws the panel with sample data into the folder preview
 npm test          # runs the tests, including a pretend Kindle
 npm run build     # prepares the graphics again after a change in tools/assets
+npm run modules   # packs modules and books again after a change in them
 ```
 
 `preview` and `build` also need Google Chrome or Chromium. To send your version to the Kindle without a cable, see [Updates over Wi-Fi](docs/updates.md).
@@ -191,7 +225,7 @@ If you try another Kindle, please [open an issue](https://github.com/getbananala
 
 ## License
 
-[MIT](LICENSE). Three parts have their own license: the events in history ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from Wikipedia), the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
+[MIT](LICENSE). The books are free of copyright in the European Union and in the United States. Three parts have their own license: the events in history ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from Wikipedia), the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
 
 The idea came from [re-kindle](https://github.com/abdenourgnx/re-kindle). Thanks to [KindleModding](https://kindlemodding.org) and to the authors of [FBInk](https://github.com/NiLuJe/FBInk) and [KOReader](https://github.com/koreader/koreader), without whom old Kindles would stay closed.
 

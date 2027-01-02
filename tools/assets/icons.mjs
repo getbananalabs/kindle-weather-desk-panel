@@ -74,3 +74,18 @@ for (const [name, content] of Object.entries(WEATHER)) {
       ` viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="${line}" stroke-linecap="round" stroke-linejoin="round"`)];
   }
 }
+
+// --- Buttons for the screens, 48 x 48. The weather is in the panel itself, the others are files of the modules
+
+const tab = content => [48, 48, svg(48, 48, content,
+  ' fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"')];
+ICONS.weather = tab('<circle cx="31" cy="16" r="7"/><path d="M31 3v3M43 16h-3M40 7l-2 2M22 7l2 2"/>' +
+  '<path d="M14 40h21a8 8 0 0 0 1-16 12 12 0 0 0-23-1 8.5 8.5 0 0 0 1 17z" fill="#fff"/>');
+export const TABS = {
+  details: tab('<path d="M5 41h38"/><path d="M6 27l10-10 9 8 16-17"/><path d="M12 41v-6M22 41v-9M32 41v-5"/>'),
+  sky: tab('<path d="M30 6a17 17 0 1 0 12 26A15 15 0 0 1 30 6z"/><path d="M40 8v8M36 12h8"/>'),
+  picture: tab('<rect x="5" y="8" width="38" height="32" rx="3"/><path d="M6 35l11-12 8 8 6-6 11 10"/><circle cx="32" cy="17" r="3"/>'),
+  history: tab('<path d="M8 24a17 17 0 1 0 5-12"/><path d="M12 4v9h9"/><path d="M25 15v10l7 4"/>'),
+  normal: tab('<path d="M19 28V9a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0z"/><path d="M24 20v14"/><path d="M35 10h7M35 18h5M35 26h7"/>'),
+  book: tab('<path d="M24 12c-5-4-12-4-19-3v29c7-1 14-1 19 3 5-4 12-4 19-3V9c-7-1-14-1-19 3zM24 12v29"/>'),
+};

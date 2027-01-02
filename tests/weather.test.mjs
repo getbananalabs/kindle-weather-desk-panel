@@ -96,7 +96,7 @@ test('own temperature is used only while it is fresh', t => {
 });
 
 test('the whole forecast can come from Home Assistant', t => {
-  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant', LATITUDE: '50.08', LONGITUDE: '14.44' };
+  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant', LATITUDE: '50.08', LONGITUDE: '14.44', SCREENS: 'weather, sky, history' };
   const asked = own => {
     const result = fetchData(t, { ...WEB, own }, config);
     assert.equal(result.status, 0, result.stderr);
@@ -125,14 +125,15 @@ test('downloads one picture a day and keeps the last one until then', t => {
   const picture = Buffer.concat([Buffer.from('P5\n1072 1448\n255\n'), Buffer.alloc(1072 * 1448, 7)]);
   const web = { ...WEB, picture: zlib.gzipSync(picture) };
   const pictures = result => result.requests.filter(url => url.includes('/pictures/'));
-  const first = fetchData(t, web);
+  const only = { SCREENS: 'weather, picture' };
+  const first = fetchData(t, web, only);
   const day = () => fs.readFileSync(path.join(first.folder, 'picture_day'), 'utf8');
   assert.match(pictures(first)[0], /^https:.*\/0514\.pgm\.gz$/);
   assert.ok(fs.readFileSync(path.join(first.folder, 'picture.pgm')).equals(picture));
-  assert.equal(pictures(fetchData(t, web, {}, first.folder)).length, 1, 'not again on the same day');
+  assert.equal(pictures(fetchData(t, web, only, first.folder)).length, 1, 'not again on the same day');
   fs.writeFileSync(path.join(first.folder, 'picture_day'), '0513');
   for (const wrong of [undefined, web.picture.subarray(0, 900), zlib.gzipSync('an error page')]) {
-    const { status, stdout } = fetchData(t, { ...WEB, picture: wrong }, {}, first.folder);
+    const { status, stdout } = fetchData(t, { ...WEB, picture: wrong }, only, first.folder);
     assert.equal(status, 0);
     assert.match(stdout, /picture for 0514/);
     assert.equal(day(), '0513');
@@ -140,11 +141,19 @@ test('downloads one picture a day and keeps the last one until then', t => {
   assert.equal(pictures(fetchData(t, web, { SCREENS: 'weather, history' })).length, 0);
 });
 
+test('without the internet, it does not wait for every server', t => {
+  const { status, requests } = fetchData(t, { own: homeAssistant(NOW) }, {
+    LOCAL_DATA_URL: 'http://own.test/x.json', WEATHER_SOURCE: 'home-assistant', LATITUDE: '50.08', LONGITUDE: '14.44', WARNINGS: 'czechia, Praha',
+  });
+  assert.equal(status, 0, 'the weather from Home Assistant is enough');
+  assert.ok(requests.length <= 4, requests.join('\n'));
+});
+
 test('reads times with a zone', t => {
   const folder = temporary(t);
   const own = homeAssistant(NOW);
   for (const entry of own.hourly) entry.datetime = new Date(Date.parse(entry.datetime) + 2 * HOUR * 1000).toISOString().replace('.000Z', '.123456+02:00');
-  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant' };
+  const config = { LOCAL_DATA_URL: 'http://own.test/weather.json', WEATHER_SOURCE: 'home-assistant', SCREENS: 'weather' };
   assert.equal(fetchData(t, { ...WEB, own }, config, folder).stdout, '');
 });
 

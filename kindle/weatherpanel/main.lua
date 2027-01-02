@@ -4,6 +4,8 @@ Usage: lua main.lua fetch                          download new data
        lua main.lua render <image> [battery]       draw the panel into a PGM image
        lua main.lua settings <touch device> <x> <y> <version> [battery]
        lua main.lua turn next|previous             go to another screen, exit code 1 = there is only one
+       lua main.lua tap <x> <y> [open]             what a tap means, see bar.lua. open = the menu is on the screen
+       lua main.lua list                           names of all screens
        lua main.lua get <SETTING>                  print one setting]]
 
 local dir = arg[0]:match("^(.*)/") or "."
@@ -46,6 +48,13 @@ end
 function commands.turn(direction)
   if not config.turn(state, direction == "previous" and -1 or 1) then os.exit(1) end
 end
+
+function commands.tap(px, py, open)
+  local x, y = require("touch").landscape(tonumber(px), tonumber(py), config.conf.ROTATE == "left")
+  print(require("bar").tap(config, state, x, y, open == "open"))
+end
+
+function commands.list() print(table.concat(require("modules").list(), " ")) end
 
 function commands.get(key)
   local value = config.conf[key] or ""

@@ -1,0 +1,43 @@
+return {
+  en = {
+    name = "Weather details", tab = "Details", -- in the settings, on the button
+    title = "Weather details",
+    subtitle = "Next 36 hours",
+    temperature = "Temperature",
+    rain = "Precipitation: %s",
+    wind = "Wind gusts in %s, black from %d",
+    uv = "UV index today",
+    uv_tomorrow = "UV index tomorrow",
+    uv_levels = { "low", "moderate", "high", "very high", "extreme" },
+    humidity = "Humidity",
+    percent = "%d%%",
+    pressure = "Pressure",
+    trend = { "falling", "steady", "rising" },
+    pollen = "Pollen",
+    no_pollen = "none",
+    pollen_levels = { "low", "medium", "high" },
+    plants = { alder = "alder", birch = "birch", grass = "grass", mugwort = "mugwort", olive = "olive", ragweed = "ragweed" },
+    missing = { "No weather details yet", "Tap the screen to download them." },
+  },
+
+  cs = {
+    name = "Podrobné počasí", tab = "Detaily", -- in the settings, on the button
+    title = "Podrobné počasí",
+    subtitle = "Příštích 36 hodin",
+    temperature = "Teplota",
+    rain = "Srážky, celkem %s",
+    wind = "Nárazy větru v %s, od %d černě",
+    uv = "UV index dnes",
+    uv_tomorrow = "UV index zítra",
+    uv_levels = { "nízký", "střední", "vysoký", "velmi vysoký", "extrémní" },
+    humidity = "Vlhkost",
+    percent = "%d %%",
+    pressure = "Tlak",
+    trend = { "klesá", "stálý", "stoupá" },
+    pollen = "Pyl",
+    no_pollen = "žádný",
+    pollen_levels = { "málo", "středně", "hodně" },
+    plants = { alder = "olše", birch = "bříza", grass = "trávy", mugwort = "pelyněk", olive = "oliva", ragweed = "ambrozie" },
+    missing = { "Podrobné počasí zatím chybí", "Klepněte na obrazovku a údaje se stáhnou." },
+  },
+}

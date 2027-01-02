@@ -32,7 +32,7 @@ test('ignores a battery reading with something else hidden inside', () => {
 });
 
 test('a package never takes along files of one Kindle', () => {
-  const files = panelFiles();
+  const files = panelFiles().map(([name]) => name);
   assert.ok(files.includes('main.lua') && files.includes('release') && files.includes('assets/sprites.bin'));
   for (const name of ['config.txt', 'settings.txt', 'log.txt', 'version', 'update.pem']) assert.ok(!files.includes(name), name);
 });
@@ -70,11 +70,7 @@ test('every letter and icon unpacks to its size', () => {
   for (const [, name, width, height, length] of index.matchAll(/^[gi] (\S+) (\d+) (\d+) (\d+)/gm)) {
     const end = at + Number(length);
     let pixels = 0;
-    while (at < end) {
-      const run = [0, 68, 255].includes(packed[at]); // black, the gray of small text, white
-      pixels += run ? packed[at + 1] : 1;
-      at += run ? 2 : 1;
-    }
+    while (at < end) pixels += packed[at++] % 16 + 1;
     assert.equal(at, end, name);
     assert.equal(pixels, width * height, name);
   }

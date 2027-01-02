@@ -1,5 +1,5 @@
 -- Settings from config.txt, with the choices made on the Kindle itself on top of them.
-local files = require("files")
+local files, modules = require("files"), require("modules")
 local M = {}
 
 local DEFAULTS = {
@@ -13,20 +13,12 @@ local DEFAULTS = {
   BRIGHTNESS = "auto",
   ROTATE = "right",
   FOOTER = "on",
+  BAR = "on",
   SHOW_WARNINGS = "on",
   SHOW_MORNING = "on",
   THINGSPEAK_EAQI_FIELD = "3",
 }
 local SHORTEST_REFRESH = 10
-M.SCREENS = { "weather", "details", "sky", "picture", "history" } -- all there are, in the order of the settings window
-
-local function complete(texts, english)
-  for key, text in pairs(english) do
-    if texts[key] == nil then texts[key] = text
-    elseif type(text) == "table" and type(texts[key]) == "table" then complete(texts[key], text) end
-  end
-  return texts
-end
 
 function M.load(config_path, settings_path)
   local conf, chosen = {}, {}
@@ -39,9 +31,6 @@ function M.load(config_path, settings_path)
     chosen[key] = value
     conf[key] = value
   end
-
-  -- Details and pictures come from the internet, so with Home Assistant they have to be chosen
-  conf.SCREENS = conf.SCREENS or (conf.WEATHER_SOURCE == "home-assistant" and "weather, sky, history" or "weather, details, sky, picture, history")
 
   local self = { conf = conf }
 
@@ -59,10 +48,11 @@ function M.load(config_path, settings_path)
     return math.max(SHORTEST_REFRESH, math.floor(tonumber(conf.REFRESH_MINUTES) or 60))
   end
 
-  -- The chosen screens in the order of SCREENS, the weather when there is none
+  -- The chosen screens in the order of SCREENS, all when nothing was chosen, the weather when none of them is there
   function self.screens()
     local list, known = {}, {}
-    for _, name in ipairs(M.SCREENS) do known[name] = true end
+    if not conf.SCREENS then return modules.list() end
+    for _, name in ipairs(modules.list()) do known[name] = true end
     for name in conf.SCREENS:lower():gmatch("%a+") do
       if known[name] then list[#list + 1], known[name] = name, nil end
     end
@@ -84,7 +74,7 @@ function M.load(config_path, settings_path)
     end
     if not found then
       list = {}
-      for _, screen in ipairs(M.SCREENS) do
+      for _, screen in ipairs(modules.list()) do
         if screen == name or self.has_screen(screen) then list[#list + 1] = screen end
       end
     end
@@ -120,7 +110,7 @@ function M.load(config_path, settings_path)
   function self.texts()
     local english = require("lang.en")
     local ok, texts = pcall(require, "lang." .. conf.LANGUAGE)
-    return ok and type(texts) == "table" and complete(texts, english) or english
+    return ok and type(texts) == "table" and modules.complete(texts, english) or english
   end
 
   return self

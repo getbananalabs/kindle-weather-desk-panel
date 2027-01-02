@@ -1,10 +1,11 @@
 -- The screen with the sky: the stars, the moon and the planets above the horizon, the planets of this night
 -- and what comes next. Everything is calculated, so it needs no connection.
 local format, planets, shapes, astro = require("format"), require("planets"), require("shapes"), require("astro")
-local M = {}
+local M = { offline = true }
 
 local LEFT, RIGHT, MIDDLE = 60, 1388, 640
 local TOP, BOTTOM, HORIZON = 150, 670, 622 -- the black box and the horizon in it
+local HIGHER = 66 -- when the bar with buttons is below
 local CENTER = (LEFT + RIGHT) / 2
 local WIDE = 80 -- degrees from the middle to the sides
 local SCALE = (RIGHT - LEFT) / 2 / (2 * math.tan(math.rad(WIDE / 2)))
@@ -98,7 +99,7 @@ local function draw_map(p, texts, time)
     local azimuth, altitude = planets.where(name, time, p.lat, p.lon)
     if altitude > 2 then bodies[#bodies + 1] = { name = name, azimuth = azimuth, altitude = altitude } end
   end
-  local stars, figures = read_stars(p.assets .. "/stars.txt")
+  local stars, figures = read_stars(p.folder .. "/stars.txt")
   for _, star in ipairs(stars) do star.azimuth, star.altitude = planets.star(star.ra, star.dec, time, p.lat, p.lon) end
   local ahead = p.lat >= 0 and 180 or 0
   local direction, best = ahead, -1
@@ -228,7 +229,9 @@ local function next_shower(now)
 end
 
 function M.draw(p)
-  local canvas, texts, extra = p.canvas, p.texts.night_sky, p.extra or {}
+  local up = p.bar and HIGHER or 0
+  BOTTOM, HORIZON = 670 - up, 622 - up
+  local canvas, texts, extra = p.canvas, p.own, p.extra or {}
   if not extra.lat then return nil, p.texts.nodata end
   p.lat, p.lon = extra.lat, extra.lon
   local function sun(time)
@@ -244,7 +247,7 @@ function M.draw(p)
   local cover = clouds(p, texts, time)
   canvas.text("label", LEFT, 127, cover and line .. ", " .. cover or line)
 
-  local y = 730
+  local y = BOTTOM + 60
   canvas.text("label", LEFT, y, texts.planets)
   local list = night(time, sun, p)
   if #list == 0 then canvas.text("body", LEFT, y + 52, texts.none) end

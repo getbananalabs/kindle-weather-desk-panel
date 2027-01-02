@@ -5,21 +5,33 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { KINDLE_CONFIG, LAST_BUILD, PANEL } from './project.mjs';
+import { items, readCatalog, sourceSum } from './modules.mjs';
+import { KINDLE_CONFIG, KINDLE_MODULES, LAST_BUILD, PANEL } from './project.mjs';
 
 // Files that belong to one Kindle or to the system of the computer
-const SKIP = /(^|\/)(\._.*|\.DS_Store)$|^(version|config\.txt|settings\.txt|log\.txt|update\.pem)$/;
+const SKIP = /(^|\/)(\._.*|\.DS_Store)$|^(version|config\.txt|settings\.txt|log\.txt|update\.pem|sums)$|^(modules|books|keep)\//;
 
+// Pairs: the name in the panel and the file on this computer
 export function panelFiles() {
-  return fs.readdirSync(PANEL, { recursive: true })
-    .filter(file => !SKIP.test(file) && fs.statSync(path.join(PANEL, file)).isFile())
-    .sort();
+  return fs.readdirSync(PANEL, { recursive: true }).map(file => [file.replaceAll('\\', '/'), path.join(PANEL, file)])
+    .filter(([name, file]) => !SKIP.test(name) && fs.statSync(file).isFile())
+    .sort(([a], [b]) => a < b ? -1 : 1);
+}
+
+// Modules and books listed in private/modules.txt. The ones that are already on the Kindle stay there without that
+function chosenItems() {
+  if (!fs.existsSync(KINDLE_MODULES)) return [];
+  const all = items();
+  return fs.readFileSync(KINDLE_MODULES, 'utf8').split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+    const [id, lang] = line.split(/\s+/);
+    return all.find(item => item.id === id && (!lang || item.lang === lang)) ?? (() => { throw new Error(`There is no module "${line}"`); })();
+  });
 }
 
 // A new number whenever something changed. The Kindle only accepts a higher one than it has.
 export function nextBuild(files, config) {
   const hash = crypto.createHash('sha256');
-  for (const file of files) hash.update(file + '\0').update(fs.readFileSync(path.join(PANEL, file)));
+  for (const [name, file] of files) hash.update(name + '\0').update(fs.readFileSync(file));
   if (config) hash.update(config);
   const sum = hash.digest('hex');
   const last = fs.existsSync(LAST_BUILD) ? JSON.parse(fs.readFileSync(LAST_BUILD, 'utf8')) : { build: 0 };
@@ -35,17 +47,22 @@ export function continueFrom(build) {
 }
 
 export function buildPackage() {
-  const files = panelFiles();
+  const chosen = chosenItems(), files = [...panelFiles(), ...chosen.flatMap(item => item.files)];
   const config = fs.existsSync(KINDLE_CONFIG) ? fs.readFileSync(KINDLE_CONFIG) : null;
   const build = nextBuild(files, config);
+  // The same as released: the Kindle may update it from GitHub later
+  const released = readCatalog();
+  const sums = chosen.map(item => released.find(one => one.path === item.path && one.lang === item.lang && one.source === sourceSum(item)))
+    .filter(Boolean).map(item => `${item.path} ${item.sum}\n`).join('');
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panel-package-'));
   try {
     const copy = path.join(folder, 'weatherpanel');
-    for (const file of files) {
-      fs.mkdirSync(path.dirname(path.join(copy, file)), { recursive: true });
-      fs.copyFileSync(path.join(PANEL, file), path.join(copy, file));
+    for (const [name, file] of files) {
+      fs.mkdirSync(path.dirname(path.join(copy, name)), { recursive: true });
+      fs.copyFileSync(file, path.join(copy, name));
     }
     fs.writeFileSync(path.join(copy, 'version'), build + '\n');
+    if (sums) fs.writeFileSync(path.join(copy, 'sums'), sums);
     if (config) fs.writeFileSync(path.join(copy, 'config.txt'), config);
     const archive = path.join(folder, 'panel.tgz');
     execFileSync('tar', ['--format', 'ustar', '-czf', archive, '-C', folder, 'weatherpanel'],

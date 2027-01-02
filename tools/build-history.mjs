@@ -1,13 +1,13 @@
-// "This day in history" for assets/history-<language>.txt, lines: month and day, year, text.
+// "This day in history" for modules/history/events-<language>.txt, lines: month and day, year, text.
 //
 // node tools/build-history.mjs collect [language ...]   candidates from Wikipedia into private/history/candidates
-// node tools/build-history.mjs check [language ...]     what an editor chose, private/history/edited, into the assets
+// node tools/build-history.mjs check [language ...]     what an editor chose, private/history/edited, into the module
 //
 // Somebody has to choose: a program picks a northern light on the day of a revolution.
 import fs from 'node:fs';
 import path from 'node:path';
 import { LETTERS, STYLES } from './assets/styles.mjs';
-import { PANEL, PRIVATE } from './lib/project.mjs';
+import { MODULES, PRIVATE } from './lib/project.mjs';
 
 const CACHE = path.join(PRIVATE, 'history');
 const FEWEST = 5, MOST = 7, LONGEST = 125; // events in a day, characters in an event, which is two lines
@@ -146,7 +146,7 @@ function check(language) {
     return;
   }
   chosen.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
-  fs.writeFileSync(path.join(PANEL, 'assets', `history-${language}.txt`), chosen.map(row => row.join('\t')).join('\n') + '\n');
+  fs.writeFileSync(path.join(MODULES, 'history', `events-${language}.txt`), chosen.map(row => row.join('\t')).join('\n') + '\n');
   console.log(`${language}: ${chosen.length} events`);
 }
 

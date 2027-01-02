@@ -8,7 +8,7 @@ import { describe, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { fakeWeb, program } from './lib/bin.mjs';
-import { configText, PANEL, temporary } from './lib/panel.mjs';
+import { assemble, configText, PANEL, temporary } from './lib/panel.mjs';
 import { forecast, HOUR } from './lib/sample.mjs';
 
 const TOOLS = fileURLToPath(new URL('../tools', import.meta.url));
@@ -27,12 +27,12 @@ async function until(what, condition, seconds = 20) {
 
 class Kindle {
   constructor(t, config = {}) {
-    this.root = temporary(t, 'panel-kindle-');
+    this.root = temporary(null, 'panel-kindle-');
     this.home = path.join(this.root, 'us/weatherpanel');
     this.run = path.join(this.root, 'tmp');
     this.rotate = config.ROTATE ?? 'right';
     this.time = 100;
-    fs.cpSync(PANEL, this.home, { recursive: true });
+    assemble(this.home);
     fs.writeFileSync(path.join(this.home, 'config.txt'), configText({ LOCATION: 'Prague, CZ', BRIGHTNESS: '10', ...config }));
 
     const now = Math.floor(Date.now() / 1000);
@@ -66,6 +66,7 @@ class Kindle {
       if (this.running()) this.process.kill('SIGTERM');
       await this.ended?.catch(() => {});
       Object.values(this.pipes).forEach(pipe => fs.closeSync(pipe));
+      fs.rmSync(this.root, { recursive: true, force: true }); // only after the panel has ended
     });
   }
 
@@ -218,8 +219,8 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       assert.equal(kindle.drawn(), 1, 'nothing is downloaded');
 
       await kindle.openSettings();
-      await kindle.press([844, 610]); // choose the screens
-      await kindle.press([1072, 570]); // history off
+      await kindle.press([650, 610]); // choose the screens
+      await kindle.press([1072, 650]); // history off
       await kindle.press([1072, 250]); // weather off is refused, it is the last one
       const closing = kindle.shown().length;
       kindle.touch([1100, 140], { inWindow: true });
@@ -237,6 +238,41 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     });
   }
 
+  test('the bar and the menu take you to another screen', async t => {
+    const kindle = new Kindle(t, { SCREENS: 'weather, picture, history, book' });
+    const current = () => read(path.join(kindle.run, 'state/screen'));
+    const tap = async (point, image, screen) => {
+      const before = kindle.shown().length;
+      kindle.touch(point);
+      await until(`${image} after a tap`, () => kindle.shown().slice(before).some(line => line.includes(`/${image}.pgm`)));
+      if (screen) await until(`the screen ${screen}`, () => current() === screen && kindle.shown().slice(before).some(line => line.includes('/panel.pgm')));
+      await sleep(200);
+    };
+    await kindle.start({ PANEL_MENU_SECONDS: '2' });
+    await tap([900, 1020], 'bar3', 'history');
+    await tap([500, 1020], 'bar2', 'picture');
+    await tap([700, 950], 'menu');
+    await tap([700, 300], 'panel'); // next to the menu closes it
+    await tap([700, 950], 'menu');
+    const open = kindle.shown().length;
+    await until('the menu to close by itself', () => kindle.shown().slice(open).some(line => line.includes('/panel.pgm')));
+    await tap([700, 950], 'menu');
+    await tap([1300, 960], 'busy', 'book');
+    const place = () => kindle.settings().match(/short:(\d+)/)?.[1];
+    await until('the place in the book', () => place());
+    const page = place();
+    await tap([1000, 500], 'busy', 'book');
+    await until('the next page', () => place() !== page);
+    assert.equal(kindle.drawn(), 1, 'nothing is downloaded');
+
+    await tap([100, 1020], 'bar1', 'weather');
+    await tap([700, 400], 'busy'); // a tap while the data is loading
+    kindle.touch([900, 1020]);
+    await until('the screen after loading', () => current() === 'history');
+    assert.equal(kindle.drawn(), 2, 'not downloaded again');
+    assert.doesNotMatch(kindle.log(), /failed/);
+  });
+
   test('the settings window closes by itself and a long touch ends the panel', async t => {
     const kindle = new Kindle(t);
     await kindle.start({ PANEL_WINDOW_TIMEOUT: '1' });
@@ -245,6 +281,15 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     await sleep(300);
     kindle.touch(MIDDLE, { hold: 3 });
     await until('the end', () => !kindle.running());
+  });
+
+  test('ends at once even with the settings window open', async t => {
+    const kindle = new Kindle(t);
+    await kindle.start();
+    await kindle.openSettings();
+    await Promise.race([kindle.stop(), sleep(8000)]);
+    assert.ok(!kindle.running());
+    assert.match(kindle.calls(), /start lab126_gui\n$/);
   });
 
   test('automatic brightness follows the light in the room', async t => {
@@ -365,6 +410,10 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     const kindle = new Kindle(t, { UPDATE_URL: 'http://127.0.0.1:8391' });
     const computer = new Computer(kindle, 8391);
     computer.giveKeyTo(kindle);
+    fs.mkdirSync(path.join(kindle.home, 'modules/old'));
+    fs.writeFileSync(path.join(kindle.home, 'modules/old/module.lua'), 'return { draw = function(p) p.gone() end }');
+    fs.writeFileSync(path.join(kindle.home, 'modules/old/texts.lua'), 'return { en = { name = "Old" } }');
+    fs.writeFileSync(path.join(kindle.home, 'sums'), `modules/old ${'1'.repeat(64)}\n`);
     await kindle.start();
     await kindle.sensor(UPPER, 6);
 
@@ -377,6 +426,9 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     assert.match(read(path.join(kindle.home, 'draw.lua')), /a new version\n$/);
     assert.match(read(path.join(kindle.home, 'config.txt')), /UPDATE_URL/);
     assert.ok(fs.existsSync(path.join(kindle.home, 'update.pem')));
+    assert.match(kindle.log(), /the screen old does not work in 1\n/);
+    for (const name of ['modules/old/module.lua', 'modules/sky/module.lua', 'books/short.txt']) assert.ok(fs.existsSync(path.join(kindle.home, name)), name);
+    assert.match(read(path.join(kindle.home, 'sums')), /^modules\/old 1+\n$/);
     assert.equal(kindle.brightness(), '6');
     assert.ok(kindle.running(), 'the same process goes on with the new version');
     await kindle.stop();
@@ -385,7 +437,7 @@ describe('a pretend Kindle', { concurrency: true }, () => {
 
   test('refuses updates with a foreign signature or a mistake inside', async t => {
     const kindle = new Kindle(t);
-    fs.cpSync(PANEL, kindle.run, { recursive: true });
+    assemble(kindle.run);
     fs.mkdirSync(path.join(kindle.run, 'state'));
     const update = computer => new Promise(resolve => {
       spawn(SHELL, [path.join(kindle.home, 'update.sh'), `http://127.0.0.1:${computer.port}`, kindle.home, kindle.run],
@@ -407,7 +459,7 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     fs.copyFileSync(path.join(PANEL, 'screen.lua'), path.join(mine.source, 'screen.lua'));
     mine.change('config.lua', '\n'); // correct Lua that fails when it draws
     fs.writeFileSync(path.join(mine.source, 'screen.lua'), 'return { render = function() error("broken") end }\n');
-    await refused(mine, 'test');
+    await refused(mine, 'test of weather');
     fs.rmSync(path.join(kindle.home, 'update.pem'));
     assert.equal(await update(mine), 1, 'no key means no updates');
   });

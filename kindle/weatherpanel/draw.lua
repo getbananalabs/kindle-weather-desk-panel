@@ -80,16 +80,13 @@ local function put(x, y, w, h, column)
   end
 end
 
--- Runs of black, white and the gray of small text are stored as the pixel and a count, other pixels as they are.
+-- The screen has 16 grays, so a byte holds the gray in its upper half and the count of such pixels less one in the lower.
 -- A sprite is unpacked when it is drawn for the first time.
-local RUNS = setmetatable({}, { __index = function(runs, packed)
-  local pixel, count = packed:byte(1, 2)
-  runs[packed] = string.rep(string.char(pixel), count)
-  return runs[packed]
-end })
+local RUNS = {}
+for i = 0, 255 do RUNS[string.char(i)] = string.rep(string.char(floor(i / 16) * 17), i % 16 + 1) end
 local function sprite_column(sprite, i)
   if not sprite.pixels then
-    sprite.pixels = pixels:sub(sprite.from, sprite.to):gsub("[%z\68\255].", RUNS)
+    sprite.pixels = (sprite.packed or pixels:sub(sprite.from, sprite.to)):gsub(".", RUNS)
   end
   return sprite.pixels:sub(i * sprite.h + 1, (i + 1) * sprite.h)
 end
@@ -98,6 +95,15 @@ local function put_sprite(sprite, x, y)
 end
 
 function M.image(name, x, y) put_sprite(images[name], round(x), round(y)) end
+-- An image in a file of its own, as large as the others of its kind
+function M.add_image(name, path, size)
+  local packed = files.read(path)
+  local pixels_there = 0
+  for i = 1, packed and #packed or 0 do pixels_there = pixels_there + packed:byte(i) % 16 + 1 end
+  if pixels_there ~= size * size then return false end -- damaged, it would spoil the whole screen
+  images[name] = { w = size, h = size, packed = packed }
+  return true
+end
 function M.size(name) return images[name].w, images[name].h end
 
 -- Text
@@ -166,9 +172,13 @@ end
 -- Cuts a text that is too long
 function M.shorten(style, text, max)
   if M.width(style, text) <= max then return text end
-  while text ~= "" and M.width(style, text .. "...") > max do
-    text = text:gsub("[^\128-\191][\128-\191]*$", "")
+  local low, high = 0, #text -- bytes that fit and that do not
+  while high - low > 1 do
+    local middle = floor((low + high) / 2)
+    if M.width(style, text:sub(1, middle) .. "...") <= max then low = middle else high = middle end
   end
+  while low > 0 and text:find("^[\128-\191]", low + 1) do low = low - 1 end -- not in the middle of a letter
+  text = text:sub(1, low)
   return (text:gsub("[ ,]+$", "")) .. "..."
 end
 

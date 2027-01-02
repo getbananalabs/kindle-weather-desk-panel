@@ -1,21 +1,20 @@
 -- Lays out the weather screen. All positions are pixels in landscape, 1448 x 1072.
 local files, json, astro, shapes = require("files"), require("json"), require("astro"), require("shapes")
 local homeassistant, format, warnings = require("homeassistant"), require("format"), require("warnings")
-local morning = require("morning")
+local morning, modules, bar = require("morning"), require("modules"), require("bar")
 local local_stamp, hour_of, minutes_of = format.local_stamp, format.hour_of, format.minutes_of
 local clock, clock_at, degrees, exact_degrees = format.clock, format.clock_at, format.degrees, format.exact_degrees
 local M = {}
-
--- The other screens. Each is a file with draw(p), which returns the line for the bottom of the screen
-local PAGES = { details = "details", history = "history", sky = "sky", picture = "picture" }
-local OFFLINE = { history = true, sky = true, picture = true } -- these need no forecast
 
 local LEFT, RIGHT = 60, 1388
 local ICON_X, ICON_Y = RIGHT - 50, 49 -- the gear, or its dark versions right after a tap
 local DAY = 86400
 local LOW_BATTERY = 20
 local WET = .1 -- mm an hour that count as rain
-local BOX_Y, BOX_HEIGHT, BOX_END = 972, 70, 918 -- the black box of a warning, left of the footer
+local BOX_END = 918 -- the black box of a warning is left of the footer
+-- Where the lowest parts are: without the bar with buttons, and above it
+local LOW = { line = 1042, box = 972, box_height = 70, days = 656, name = 76, icon = 110, icon_y = 90, degrees = 250, label = 292 }
+local ABOVE_BAR = { line = 948, box = 908, box_height = 62, days = 642, name = 52, icon = 88, icon_y = 64, degrees = 204, label = 242 }
 
 -- Texts and icons for WMO weather codes: { highest code, text, icon }
 local SKY = {
@@ -67,7 +66,7 @@ end
 
 local function draw_footer(p)
   if p.conf.FOOTER == "off" then return end
-  p.canvas.image("footer", RIGHT - p.canvas.size("footer"), 1014)
+  p.canvas.image("footer", RIGHT - p.canvas.size("footer"), p.low.line - 28)
 end
 
 local function draw_settings_icon(p)
@@ -80,7 +79,7 @@ end
 
 local function draw_message(p, message)
   if p.battery and p.battery <= LOW_BATTERY then
-    p.canvas.text("label", LEFT, 1042, p.texts.battery:format(p.battery))
+    p.canvas.text("label", LEFT, p.low.line, p.texts.battery:format(p.battery))
   end
   p.canvas.text("title", 724, 500, message[1], "center")
   p.canvas.text("body", 724, 566, message[2], "center")
@@ -189,8 +188,9 @@ local function draw_moon(p)
 end
 
 local function draw_days(p)
-  local canvas, texts, daily = p.canvas, p.texts, p.daily
-  canvas.rect(LEFT, 656, RIGHT - LEFT, 3)
+  local canvas, texts, daily, top = p.canvas, p.texts, p.daily, p.low.days
+  local baseline, label_y = top + p.low.degrees, top + p.low.label
+  canvas.rect(LEFT, top, RIGHT - LEFT, 3)
   local name_style = "day"
   for _, name in ipairs(texts.days) do
     if canvas.width("day", name) > 200 then name_style = "hour" end
@@ -198,8 +198,8 @@ local function draw_days(p)
   for k = 1, 6 do
     local i, center = p.today + k, 155 + (k - 1) * 227.6
     if daily.time[i] and daily.weather_code[i] then
-      canvas.text(name_style, center, 732, texts.days[(p.weekday - 1 + k) % 7 + 1], "center")
-      weather_icon(p, daily.weather_code[i], true, 110, center - 55, 746)
+      canvas.text(name_style, center, top + p.low.name, texts.days[(p.weekday - 1 + k) % 7 + 1], "center")
+      weather_icon(p, daily.weather_code[i], true, p.low.icon, center - p.low.icon / 2, top + p.low.icon_y)
       local high, low = day_high(p, i), night_low(p, i)
       if high and low then -- side by side, as far apart as the numbers allow
         high, low = degrees(p, high), degrees(p, low)
@@ -208,10 +208,10 @@ local function draw_days(p)
         local gap = math.max(12, math.min(26, 206 - high_width - low_width))
         local half = (high_width + gap + low_width) / 2
         local high_x, low_x = center - half + high_width / 2, center + half - low_width / 2
-        canvas.text("title", high_x, 906, high, "center")
-        canvas.text("label", high_x, 948, texts.day, "center")
-        canvas.text("night", low_x, 906, low, "center")
-        canvas.text("label", low_x, 948, texts.night, "center")
+        canvas.text("title", high_x, baseline, high, "center")
+        canvas.text("label", high_x, label_y, texts.day, "center")
+        canvas.text("night", low_x, baseline, low, "center")
+        canvas.text("label", low_x, label_y, texts.night, "center")
       end
     end
   end
@@ -284,10 +284,12 @@ local function draw_warning(p, low_battery)
     if canvas.width("value2", name) + 14 + canvas.width(style, rest) <= space then break end
   end
   local width = math.ceil(84 + canvas.width("value2", name) + 14 + canvas.width(style, rest) + 26)
-  canvas.image("warning", LEFT + 20, BOX_Y + 11)
-  canvas.text("value2", LEFT + 84, BOX_Y + 50, name)
-  canvas.text(style, LEFT + 98 + canvas.width("value2", name), BOX_Y + 50, rest)
-  canvas.invert(LEFT, BOX_Y, width, BOX_HEIGHT, 16)
+  local y, height = p.low.box, p.low.box_height
+  local baseline = y + height / 2 + 15
+  canvas.image("warning", LEFT + 20, y + height / 2 - 24)
+  canvas.text("value2", LEFT + 84, baseline, name)
+  canvas.text(style, LEFT + 98 + canvas.width("value2", name), baseline, rest)
+  canvas.invert(LEFT, y, width, height, 16)
   return true
 end
 
@@ -296,19 +298,19 @@ local function draw_bottom_line(p, line)
   if not p.box_y and draw_warning(p, low) then return end -- the picture stays without warnings
   if low and p.box_y then -- over a picture
     local width = math.ceil(p.canvas.width("value2", low)) + 52
-    p.canvas.clear(LEFT, p.box_y, width, BOX_HEIGHT)
+    p.canvas.clear(LEFT, p.box_y, width, LOW.box_height)
     p.canvas.text("value2", LEFT + 26, p.box_y + 50, low)
-    p.canvas.invert(LEFT, p.box_y, width, BOX_HEIGHT, 16)
+    p.canvas.invert(LEFT, p.box_y, width, LOW.box_height, 16)
     return
   end
   if low then line = line and line .. ". " .. low or low end
-  if line then p.canvas.text("label", LEFT, 1042, line) end
+  if line then p.canvas.text("label", LEFT, p.low.line, line) end
 end
 
 -- A row of dots says which of the screens this is
 local function draw_dots(p)
   local count = #p.screens
-  if count < 2 then return end
+  if count < 2 or p.bar == "bar" then return end
   for i = 1, count do
     p.canvas.image(i == p.position and "dot1" or "dot0", 724 - (count * 26 - 12) / 2 + (i - 1) * 26, 1053)
   end
@@ -366,23 +368,27 @@ end
 function M.render(canvas, options)
   local config = options.config
   local p = {
-    canvas = canvas, conf = config.conf, texts = config.texts(), refresh = config.refresh_minutes(),
+    canvas = canvas, config = config, conf = config.conf, texts = config.texts(), refresh = config.refresh_minutes(),
     flip = config.conf.ROTATE == "left", state = options.state, now = options.now, battery = options.battery,
     assets = options.assets, screens = config.screens(),
   }
   p.screen, p.position = config.current_screen(options.state)
+  p.bar = bar.kind(config, p.screen)
+  p.low = p.bar == "bar" and ABOVE_BAR or LOW
+  local module = p.screen ~= "weather" and modules.load(p.screen, config.conf.LANGUAGE) or nil
+  if module then p.own, p.folder, p.in_language = module.texts, module.folder, module.in_language end
   p.dots = function() draw_dots(p) end
   local function frame()
     draw_footer(p)
     draw_settings_icon(p)
     draw_dots(p)
+    if p.bar == "bar" then bar.draw(p) end
   end
   local function page()
     local usable = locate(p)
     local time_known = set_time(p)
-    if not time_known or not usable and not OFFLINE[p.screen] then return draw_message(p, p.texts.nodata) end
-    local draw = PAGES[p.screen] and require(PAGES[p.screen]).draw or draw_weather
-    local line, message = draw(p)
+    if not time_known or not usable and not (module and module.offline) then return draw_message(p, p.texts.nodata) end
+    local line, message = (module and module.draw or draw_weather)(p)
     if message then return draw_message(p, message) end
     draw_bottom_line(p, line)
   end
@@ -400,6 +406,7 @@ function M.render(canvas, options)
     end
   end
   canvas.save(options.image, p.flip)
+  if p.bar == "menu" then bar.save_menu(p) end
   return not ok and problem or nil
 end
 

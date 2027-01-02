@@ -14,6 +14,7 @@ WINDOW_TOUCHES=${PANEL_WINDOW_TOUCHES:-$TOUCH_SCREEN}
 WINDOW_TIMEOUT=${PANEL_WINDOW_TIMEOUT:-60}
 LONGEST_NAP=${PANEL_LONGEST_NAP:-10}
 LIT_SECONDS=${PANEL_LIT_SECONDS:-60} # how long a touch lights the screen during LIGHT_OFF_HOURS
+MENU_SECONDS=${PANEL_MENU_SECONDS:-12} # the menu of screens closes by itself
 LOG=$SRC/log.txt
 
 log() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG" 2>/dev/null; }
@@ -28,6 +29,9 @@ if [ "$1" != copy ]; then
   if [ -f "$RUN"/pid ] && kill -0 "$(cat "$RUN"/pid)" 2>/dev/null; then exit 0; fi
   rm -rf "$RUN"
   mkdir -p "$RUN"/state && cp -R "$SRC"/*.lua "$SRC"/*.sh "$SRC"/lang "$SRC"/assets "$RUN"/ || refuse "not enough memory"
+  # Modules, books, their fingerprints and what modules keep for the next start
+  for f in modules sums; do [ -e "$SRC/$f" ] && cp -R "$SRC/$f" "$RUN"/; done
+  cp "$SRC"/keep/* "$RUN"/state/ 2>/dev/null
   [ -f "$SRC"/config.txt ] || cp "$SRC"/config.example.txt "$SRC"/config.txt
   cp "$SRC"/config.txt "$RUN"/
   [ -f "$SRC"/settings.txt ] && cp "$SRC"/settings.txt "$RUN"/
@@ -37,12 +41,19 @@ if [ "$1" != copy ]; then
   cp "$f" "$RUN"/fbink 2>/dev/null && chmod +x "$RUN"/fbink || refuse "fbink is missing"
   command -v lua >/dev/null 2>&1 || refuse "lua is missing"
   [ -r "$TOUCH_SCREEN" ] || refuse "no touch screen"
+  mkdir -p "$RUN"/books
+  for f in "$SRC"/books/*.txt; do # the last ones, the panel works without them too
+    [ -f "$f" ] && [ "$(wc -c < "$f")" -le 3000000 ] || continue
+    cp "$f" "$RUN"/books/ 2>/dev/null && continue
+    log "no memory for ${f##*/}"
+    rm -f "$RUN/books/${f##*/}"
+  done
   exec sh "$RUN"/run.sh copy
 fi
 
 cd "$RUN" || exit 1
 echo $$ > pid
-export PANEL_STATE="$RUN"/state PANEL_CONFIG="$RUN"/config.txt PANEL_SETTINGS="$RUN"/settings.txt
+export PANEL_HOME="$SRC" PANEL_STATE="$RUN"/state PANEL_CONFIG="$RUN"/config.txt PANEL_SETTINGS="$RUN"/settings.txt
 
 panel() { lua "$RUN"/main.lua "$@"; }
 setting() { panel get "$1"; }
@@ -168,7 +179,7 @@ connect() { # waits up to 30 seconds for Wi-Fi
 }
 
 show_icon() { ./fbink -q -g "file=$RUN/state/$1.pgm,$(cat "state/$1.pos" 2>/dev/null)" >/dev/null 2>&1; }
-show_panel() { ./fbink -q -g file="$RUN"/panel.pgm -f -W GC16 >/dev/null 2>&1; }
+show_panel() { MENU=; ./fbink -q -g file="$RUN"/panel.pgm -f -W GC16 >/dev/null 2>&1; }
 draw_panel() {
   panel render "$RUN"/panel.pgm "$BATTERY" 2>error
   drawn=$?
@@ -198,13 +209,15 @@ open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minu
   lua "$RUN"/main.lua settings "$WINDOW_TOUCHES" "$1" "$2" "$panel_version" "$(powerd_get battLevel)" 2>error & WINDOW_PID=$!
   while kill -0 $WINDOW_PID 2>/dev/null; do
     nap 1
+    [ "$ACTION" = exit ] && kill $WINDOW_PID 2>/dev/null
     active=$(cat active)
     [ $(($(now) - ${active:-0})) -gt "$WINDOW_TIMEOUT" ] && kill $WINDOW_PID 2>/dev/null
   done
   [ -s error ] && log "settings failed: $(head -c 300 error)"
   rm -f modal
-  ACTION=
   save_settings
+  [ "$ACTION" = exit ] && return
+  ACTION=
   REFRESH=$(setting REFRESH_MINUTES)
   case "$(cat result 2>/dev/null)" in
     exit) ACTION="exit" ;;
@@ -212,6 +225,14 @@ open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minu
     redraw) draw_panel ;;
     *) show_panel ;;
   esac
+}
+
+draw_again() { # $1 = the image that answers the tap at once
+  show_icon "$1"
+  BATTERY=$(powerd_get battLevel)
+  draw_panel
+  save_settings # a book remembers its page
+  [ "$end" -lt $(($(now) + 20)) ] && end=$(($(now) + 20)) # time to turn another one before the Kindle sleeps
 }
 
 by_midnight() { # the time in $1, or midnight if that comes first, because the date changes then
@@ -224,6 +245,8 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
   while :; do
     if [ "$ACTION" = tap ]; then
       ACTION=
+      early=$EARLY
+      EARLY=
       read -r target tap_x tap_y < tap
       log "tap $target $tap_x $tap_y"
       light_for_a_minute
@@ -237,22 +260,30 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
           end=$NEXT
         fi
       elif [ "$target" = next ] || [ "$target" = previous ]; then
-        if panel turn "$target"; then
-          show_icon busy
-          BATTERY=$(powerd_get battLevel)
-          draw_panel
-          [ "$end" -lt $(($(now) + 20)) ] && end=$(($(now) + 20)) # time to turn another one before the Kindle sleeps
-        fi
+        panel turn "$target" && draw_again busy
       else
-        ACTION=refresh
+        meaning=$(panel tap "$tap_x" "$tap_y" "${MENU:+open}" 2>error)
+        [ -s error ] && log "tap failed: $(head -c 300 error)"
+        case "$meaning" in
+          draw*) draw_again "${meaning#draw }" ;;
+          menu)
+            show_icon menu
+            MENU=$(($(now) + MENU_SECONDS))
+            [ "$end" -le "$MENU" ] && end=$((MENU + 1)) # it must not sleep with the menu open
+            ;;
+          close) show_panel ;;
+          *) [ -n "$early" ] || ACTION=refresh ;;
+        esac
       fi
     fi
     [ "$ACTION" = tap ] && continue # somebody touched the screen while it was being drawn
     [ -n "$ACTION" ] && return
+    [ -n "$MENU" ] && [ "$(now)" -ge "$MENU" ] && show_panel # nobody chose anything
     left=$((end - $(now)))
     [ $left -le 0 ] && return
     # Short sleeps, so the automatic light follows the room and a touch right before one is not lost
     [ $left -gt "$LONGEST_NAP" ] && left=$LONGEST_NAP
+    [ -n "$MENU" ] && [ "$left" -gt 2 ] && left=2
     follow_light
     [ -n "$ACTION" ] || nap "$left"
   done
@@ -275,6 +306,8 @@ sleep_until_next() { # saves the battery. The power button wakes the Kindle earl
 # --- Main loop
 
 NEXT=0
+EARLY= # yes when the last tap came while the data was loading
+MENU= # when the menu of screens closes, empty when it is not there
 DARK= # yes when the light is off for the night
 SEEN=$(cat brightness)
 light_for_a_minute
@@ -317,8 +350,9 @@ while [ "$ACTION" != exit ]; do
   NEXT=$(by_midnight $(($(now) + WAIT)))
   WAIT=$((NEXT - $(now)))
 
-  # A second tap while the data was loading does not load it again
-  [ "$ACTION" = tap ] && grep -q refresh tap && ACTION=
+  # A tap while the data was loading does not load it again, but it can go to another screen
+  EARLY=
+  [ "$ACTION" = tap ] && EARLY=yes
   MODE=$POWER
   if [ "$POWER" = auto ]; then
     MODE=battery

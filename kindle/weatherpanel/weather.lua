@@ -2,7 +2,7 @@
 -- Plain http on purpose: the certificates in old Kindle firmware are out of date.
 local files, json, unix_time = require("files"), require("json"), require("dates")
 local homeassistant, warnings = require("homeassistant"), require("warnings")
-local picture = require("picture")
+local modules, store = require("modules"), require("store")
 local M = {}
 
 local GEOCODING = "http://geocoding-api.open-meteo.com/v1/search?count=10&name="
@@ -11,11 +11,6 @@ local FORECAST = "http://api.open-meteo.com/v1/forecast?forecast_days=8&past_day
   .. "&hourly=temperature_2m,weather_code,is_day,precipitation,snowfall,precipitation_probability"
   .. "&daily=weather_code,sunrise,sunset&"
 local AIR_QUALITY = "http://air-quality-api.open-meteo.com/v1/air-quality?current=european_aqi&"
--- For the screen with details, whatever the source of the other weather is
-local DETAILS = "http://api.open-meteo.com/v1/forecast?forecast_days=4&hourly=temperature_2m,precipitation,wind_gusts_10m"
-  .. ",uv_index,relative_humidity_2m,pressure_msl&"
-local POLLEN = "http://air-quality-api.open-meteo.com/v1/air-quality"
-  .. "?current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&"
 local THINGSPEAK = "http://api.thingspeak.com/channels/%s/feeds/last.json"
 local OLDEST_READING = 3 * 3600 -- a sensor that has been silent for longer is ignored
 
@@ -23,10 +18,13 @@ local function encode(text)
   return (text:gsub("[^%w%-_%.]", function(c) return string.format("%%%02X", c:byte()) end))
 end
 
+local failures = 0 -- servers that did not answer. After two of them, the Kindle is probably offline
 local function download_text(url, state, options)
   local path = state .. "/download"
   os.remove(path)
-  os.execute("curl -s -f -L -m 25 " .. (options or "") .. " -o '" .. path .. "' '" .. url:gsub("'", "%%27") .. "'")
+  local ok, _, code = os.execute("curl -s -f -L --connect-timeout 8 -m 25 " .. (options or "") .. " -o '" .. path .. "' '" .. url:gsub("'", "%%27") .. "'")
+  code = code or type(ok) == "number" and ok / 256 or 0 -- Lua 5.1 returns only a number
+  if code == 6 or code == 7 or code == 28 then failures = failures + 1 end -- no name, no connection, no time
   local text = files.read(path)
   os.remove(path)
   return text
@@ -127,23 +125,44 @@ function M.fetch(config, state, now, note, assets)
   add("feels", "%.2f", celsius(own.feels_like))
   files.write(state .. "/extra.json", "{" .. table.concat(fields, ",") .. "}")
 
-  if config.has_screen("details") then
-    local details, text = download(DETAILS .. position, state)
-    if details and details.hourly then
-      files.write(state .. "/details.json", text)
-      files.write(state .. "/details_fetched", string.format("%d", now))
-      local pollen, pollen_text = download(POLLEN .. position, state)
-      if pollen and pollen.current then files.write(state .. "/pollen.json", pollen_text)
-      else os.remove(state .. "/pollen.json") end
+  -- These servers only speak https. The certificates in the Kindle are old, so the panel brings its own
+  local function online() return failures < 2 end -- what follows is not worth waiting for without the internet
+  local function secure(url) return online() and download_text(url, state, "--cacert '" .. assets .. "/certificates.txt'") or nil end
+  warnings.fetch(conf, state, secure, note)
+  -- Modules that are older than the panel, or chosen and not here. After a failure it tries again the next day
+  local wait = files.read(state .. "/modules_wait") or ""
+  if online() and not (wait:match("%a+") == conf.LANGUAGE and now < tonumber(wait:match("%d+"))) then
+    os.remove(state .. "/modules_wait")
+    for _, list in ipairs({ store.outdated(conf.LANGUAGE), store.missing(conf) }) do
+      for _, item in ipairs(list) do
+        local added = store.add(item)
+        note((added and "updated " or "could not update ") .. item.id)
+        if not added then
+          files.write(state .. "/modules_wait", string.format("%s %d", conf.LANGUAGE, now + 86400))
+          break
+        end
+      end
+      if files.read(state .. "/modules_wait") then break end
     end
   end
-  -- These servers only speak https. The certificates in the Kindle are old, so the panel brings its own
-  local function secure(url) return download_text(url, state, "--cacert '" .. assets .. "/certificates.txt'") end
-  warnings.fetch(conf, state, secure, note)
-  if config.has_screen("picture") then
-    local forecast = json(forecast_text)
-    local offset = tonumber(forecast.utc_offset_seconds or forecast.utc_offset) or 0
-    picture.fetch(state, os.date("!%m%d", now + offset), secure, note)
+
+  local weather = json(forecast_text)
+  local context = { -- for modules with data of their own
+    conf = conf, state = state, now = now, lat = lat, lon = lon, position = position, note = note, secure = secure,
+    offset = tonumber(weather.utc_offset_seconds or weather.utc_offset) or 0,
+    download = function(url) if online() then return download(url, state) end end, -- JSON over plain http, returns also its text
+    keep = function(name, text) -- for the next start too
+      files.write(state .. "/" .. name, text)
+      local home = os.getenv("PANEL_HOME")
+      if home and os.execute("mkdir -p \"$PANEL_HOME/keep\" 2>/dev/null") then pcall(files.write, home .. "/keep/" .. name, text) end
+    end,
+  }
+  for _, name in ipairs(config.screens()) do
+    local module = name ~= "weather" and modules.load(name, conf.LANGUAGE)
+    if module and module.fetch then
+      local ok, problem = pcall(module.fetch, context)
+      if not ok then note(name .. " failed: " .. tostring(problem)) end
+    end
   end
   return true
 end

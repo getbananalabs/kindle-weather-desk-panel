@@ -24,7 +24,7 @@ function M.events(device)
 end
 
 -- Returns a function that waits for one touch and gives x and y on the portrait screen, its length in
--- seconds and the x and y where it began. The screen reports a position only when it changes, so the last one has to be remembered.
+-- seconds and the x, y and time where it began. The screen reports a position only when it changes, so the last one has to be remembered.
 function M.touches(device, x, y)
   local next_event, down, from_x, from_y = M.events(device), nil, nil, nil
   if not next_event then return nil end
@@ -44,10 +44,10 @@ function M.touches(device, x, y)
         if pressed then
           down = down or time
         elseif down then
-          local length = time - down
+          local length, began = time - down, down
           local start_x, start_y = from_x or x or 0, from_y or y or 0
           down, from_x, from_y = nil, nil, nil
-          return x or 0, y or 0, length, start_x, start_y
+          return x or 0, y or 0, length, start_x, start_y, began
         end
       end
     end

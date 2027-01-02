@@ -1,7 +1,7 @@
 // Runs inside headless Chrome. Draws every glyph and icon and collects the pixels.
 // window.INPUT comes from build-assets.mjs. The result is written into <pre id="result">.
 (async () => {
-  const { STYLES, ICONS, LETTERS, DIGITS, HOUSE, BANANA } = window.INPUT;
+  const { STYLES, ICONS, TABS, LETTERS, DIGITS, HOUSE, BANANA } = window.INPUT;
   const canvas = document.createElement('canvas');
   const c = canvas.getContext('2d', { willReadFrequently: true });
   const index = [], parts = [];
@@ -29,28 +29,27 @@
     };
   }
 
-  // Most pixels are black, white or the gray of small text. Runs of them become the pixel and a count.
-  const IN_RUNS = new Set([0, 68, 255]); // the same as in draw.lua
+  // The screen shows 16 grays. One byte is a gray and how many pixels in a row have it, 1 to 16, see draw.lua
   function pack(bytes) {
-    const packed = [];
-    for (let i = 0; i < bytes.length;) {
-      const pixel = bytes[i];
+    const packed = [], grays = bytes.map(byte => Math.round(byte / 17));
+    for (let i = 0; i < grays.length;) {
       let count = 1;
-      if (IN_RUNS.has(pixel)) {
-        while (count < 255 && bytes[i + count] === pixel) count++;
-        packed.push(pixel, count);
-      } else packed.push(pixel);
+      while (count < 16 && grays[i + count] === grays[i]) count++;
+      packed.push(grays[i] * 16 + count - 1);
       i += count;
     }
     return Uint8Array.from(packed);
   }
 
-  // Stores a sprite column by column, from the bottom up, which is how the Kindle draws it
-  function store(name, pixel, x0, y0, width, height, extra = []) {
+  // Column by column, from the bottom up, which is how the Kindle draws it
+  function sprite(pixel, x0, y0, width, height) {
     const bytes = new Uint8Array(width * height);
     let k = 0;
     for (let x = 0; x < width; x++) for (let y = height - 1; y >= 0; y--) bytes[k++] = pixel(x0 + x, y0 + y);
-    const packed = pack(bytes);
+    return pack(bytes);
+  }
+  function store(name, pixel, x0, y0, width, height, extra = []) {
+    const packed = sprite(pixel, x0, y0, width, height);
     parts.push(packed);
     index.push([name, width, height, packed.length, ...extra].join(' '));
   }
@@ -148,11 +147,11 @@
     }
   }
 
-  async function icon(name, [width, height, svg]) {
+  async function drawIcon([width, height, svg]) {
     const image = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
     clear(width, height);
     c.drawImage(image, 0, 0, width, height);
-    store('i ' + name, grab(width, height), 0, 0, width, height);
+    return [grab(width, height), 0, 0, width, height];
   }
 
   async function footer() {
@@ -192,7 +191,7 @@
   for (const [name, style] of Object.entries(STYLES)) glyphs(name, style);
   for (const weight of weights) kerningOfFont(weight);
   kerningOfDecimalMark();
-  for (const [name, data] of Object.entries(ICONS)) await icon(name, data);
+  for (const [name, data] of Object.entries(ICONS)) store('i ' + name, ...await drawIcon(data));
   await footer();
   index.push(...kerning.values());
 
@@ -202,6 +201,8 @@
     pixels.set(bytes, position);
     position += bytes.length;
   }
-  return JSON.stringify({ index, pixels: base64(pixels) });
+  const tabs = {}; // icons that are files of the modules
+  for (const [name, data] of Object.entries(TABS)) tabs[name] = base64(sprite(...await drawIcon(data)));
+  return JSON.stringify({ index, pixels: base64(pixels), tabs });
 })().catch(error => JSON.stringify({ error: String(error) }))
   .then(text => { document.getElementById('result').textContent = text; });

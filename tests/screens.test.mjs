@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { LUA, PANEL, temporary, texts } from './lib/panel.mjs';
+import { LUA, MODULES, PANEL, temporary, texts } from './lib/panel.mjs';
 import { assertFits } from './lib/fits.mjs';
 import { at, DAY, details, forecast, homeAssistant, HOUR, writeState } from './lib/sample.mjs';
 
@@ -19,7 +19,7 @@ function screen(t, { now = EVENING, page, config, battery, ...state }) {
 }
 
 const lua = code => {
-  const { status, stdout, stderr } = spawnSync(LUA, ['-e', `package.path = ${JSON.stringify(PANEL + '/?.lua;')} .. package.path ${code}`], { encoding: 'utf8' });
+  const { status, stdout, stderr } = spawnSync(LUA, ['-e', `package.path = ${JSON.stringify(`${PANEL}/?.lua;${MODULES}/sky/?.lua;`)} .. package.path ${code}`], { encoding: 'utf8' });
   assert.equal(status, 0, stderr);
   return stdout.trim();
 };
@@ -185,14 +185,14 @@ test('only low battery is written over the picture, never a warning', t => {
 test('every day has a picture whose name fits, in both languages', () => {
   const days = Array.from({ length: 366 }, (_, i) => new Date(Date.UTC(2028, 0, 1 + i)).toISOString().slice(5, 10).replace('-', ''));
   for (const language of ['en', 'cs']) {
-    const rows = fs.readFileSync(path.join(PANEL, `assets/pictures-${language}.txt`), 'utf8').trim().split('\n');
+    const rows = fs.readFileSync(path.join(MODULES, `picture/captions-${language}.txt`), 'utf8').trim().split('\n');
     for (const row of rows) assert.match(row, /^\d{4}\t[^\t]+\t[^\t]*\t[^\t]+\t[^\t]+$/);
     assert.deepEqual(rows.map(row => row.slice(0, 4)), days);
     const index = fs.readFileSync(path.join(PANEL, 'assets/sprites.idx'), 'utf8').split('\ns label ')[1].split('\ns ')[0];
     const known = new Set([...index.matchAll(/^g (\d+) /gm)].map(match => Number(match[1])));
     for (const row of rows) for (const letter of row.replaceAll('\t', '')) assert.ok(known.has(letter.codePointAt(0)), `no "${letter}" for ${row}`);
     const wide = lua(`local canvas = require("draw") canvas.load("${PANEL}/assets")
-      for line in io.lines("${PANEL}/assets/pictures-${language}.txt") do
+      for line in io.lines("${MODULES}/picture/captions-${language}.txt") do
         local title, author, year, words = line:match("^%d+\\t([^\\t]*)\\t([^\\t]*)\\t([^\\t]*)\\t([^\\t]*)$")
         if canvas.width("label", title) + canvas.width("label", author .. ", " .. year) > 1288 or #canvas.wrap("label", words, 1328) > 2 then print(line) end
       end`);

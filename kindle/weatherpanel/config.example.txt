@@ -8,9 +8,15 @@ LONGITUDE=
 # en or cs
 LANGUAGE=en
 
-# Screens you can turn with a finger, in this order: weather, details, sky, picture, history
-# Empty = all of them. With Home Assistant, details and picture stay off unless you write them here
+# Screens and their order, for example: weather, details, sky. Download them in the settings on the Kindle.
+# Empty = all that are on the Kindle
 SCREENS=
+
+# Buttons at the bottom for going to another screen: on or off
+BAR=on
+
+# The book to read, a file in the folder books without .txt, for example: sherlock-holmes. Empty = the first one
+BOOK=
 
 # on or off: in the evening, the main screen says what to expect in the morning
 SHOW_MORNING=on
@@ -40,7 +46,7 @@ POWER=awake
 # Front light: auto (follows the light in the room) or 0 (off) to 24.
 # The page sensors on the frame change it too: right = brighter, left = dimmer.
 # auto remembers the change: auto+3 is always 3 levels brighter, auto-3 dimmer.
-# Brightness, update interval, screens and language can also be changed on the screen. Those choices win over this file.
+# Brightness, update interval, screens, buttons, the book and language can also be changed on the screen. Those choices win over this file.
 BRIGHTNESS=auto
 
 # Hours with the front light off, for example 01:00-06:00. A touch lights the screen for a minute. Empty = never

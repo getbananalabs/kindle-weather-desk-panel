@@ -89,8 +89,8 @@ test('draws weather from Home Assistant the same way', t => {
   assertFits(all);
   for (const text of ['Friday', '16.4°', 'Partly cloudy', 'Feels like 15°', 'Today 19°, tonight 10°', '5:18–20:39', '11:00', 'Thursday',
     'No rain in the next 24 hours']) assert.ok(says(text), text);
-  const fromOpenMeteo = screen(t).all.filter(item => item.y === 906).map(item => item.text);
-  const days = all.filter(item => item.y === 906).map(item => item.text);
+  const fromOpenMeteo = screen(t).all.filter(item => item.y === 846).map(item => item.text);
+  const days = all.filter(item => item.y === 846).map(item => item.text);
   assert.equal(days.length, 12, 'six days with day and night, though there are hours for two days only');
   assert.deepEqual(days.slice(0, 2), fromOpenMeteo.slice(0, 2));
   assert.deepEqual(days.slice(2, 4), ['17°', '8°'], 'the night before a day with a low of 8');
@@ -107,7 +107,7 @@ test('rain from Home Assistant starts at the time of the hour', t => {
 
 test('variants of the forecast from Home Assistant', t => {
   const extra = { lat: 50.08, lon: 14.44, air: 2, temperature: 16.4 };
-  const days = weather => screen(t, { weather, extra }).all.filter(item => item.y === 906).map(item => item.text);
+  const days = weather => screen(t, { weather, extra }).all.filter(item => item.y === 846).map(item => item.text);
   const usual = days(homeAssistant(MORNING));
 
   const dates = homeAssistant(MORNING);
@@ -171,28 +171,6 @@ test('draws again right after midnight', t => {
   assert.ok(says('Updated 21:40, next at 0:00'));
 });
 
-test('fits in every language, on every day of the year and in every kind of weather', t => {
-  const codes = [0, 1, 2, 3, 45, 51, 61, 71, 80, 85, 95];
-  for (const LANGUAGE of ['en', 'cs']) {
-    for (let day = 0; day < 365; day += 5) {
-      const now = MORNING + day * DAY + (day % 2) * 11 * HOUR;
-      const cold = day % 3 === 0;
-      const change = weather => {
-        weather.current.weather_code = codes[day % codes.length];
-        if (cold) {
-          Object.assign(weather.current, { temperature_2m: -25.4, apparent_temperature: -31 });
-          weather.hourly.temperature_2m.fill(-25.4);
-        }
-      };
-      const { all } = screen(t, {
-        now, change, config: { LANGUAGE, CLOCK: day % 4 ? '24' : '12', UNITS: day % 4 ? 'metric' : 'imperial' },
-        extra: { air: day % 6 + 1, ...(day % 2 && { temperature: cold ? -25.4 : 28.8 }) },
-      });
-      assertFits(all);
-    }
-  }
-});
-
 test('writes a portrait image for the screen, turned over when the panel is', t => {
   const folder = temporary(t);
   writeState(folder, { now: MORNING });
@@ -214,7 +192,7 @@ test('the footer can be turned off', t => {
   const folder = temporary(t);
   writeState(folder, { now: MORNING });
   const corner = FOOTER => { // the bottom right corner of the panel is the end of the first bytes in the last rows
-    main(['render', path.join(folder, 'x.pgm')], { folder, now: MORNING, config: { FOOTER } });
+    main(['render', path.join(folder, 'x.pgm')], { folder, now: MORNING, config: { FOOTER, BAR: 'off' } });
     const image = fs.readFileSync(path.join(folder, 'x.pgm')).subarray(17);
     let ink = 0;
     for (let row = 1000; row < 1388; row++) for (let i = 18; i < 58; i++) if (image[row * 1072 + i] < 200) ink++;
@@ -246,24 +224,6 @@ test('an official warning takes the place of the sentence about rain', t => {
   nothing([WIND], { config: { WARNINGS: '' } });
 });
 
-test('a warning never reaches the footer', t => {
-  for (const LANGUAGE of ['en', 'cs']) for (const CLOCK of ['12', '24']) {
-    for (const kind of ['wind', 'snow', 'storm', 'fog', 'heat', 'frost', 'coast', 'fire', 'avalanche', 'rain', 'flood', 'other']) {
-      for (const level of [1, 2, 3]) for (const before of [level - 1, 20]) {
-        const battery = level === 3 ? 9 : 80;
-        const from = at('2027-09-29T22:30', SUMMER); // long names of months
-        const warnings = [{ kind, level, from, to: from + 40 * HOUR }, { ...WIND, from, to: from + HOUR }];
-        const { all } = screen(t, { now: from - HOUR * before, warnings, battery, config: { ...PRAGUE, LANGUAGE, CLOCK } });
-        assertFits(all);
-        const { text, right } = all.at(-1);
-        assert.ok(right <= 918 - 26, `${all.at(-2).text} ${text} ends at ${right}`);
-        if (level > 1) assert.match(text, /risk|riziko/, 'the level');
-        if (level > 1) assert.match(text, /from|today|tomorrow|od |dnes/, 'the start');
-      }
-    }
-  }
-});
-
 test('the screen with details', t => {
   const pollen = { current: { birch_pollen: 120, grass_pollen: 3, olive_pollen: 0 } };
   const metric = screen(t, { page: 'details', details: details(MORNING), pollen, config: { LANGUAGE: 'cs' } });
@@ -288,26 +248,6 @@ test('this day in history', t => {
   const folder = temporary(t);
   for (const [name, text] of [['screen', 'history'], ['offset', '7200']]) fs.writeFileSync(path.join(folder, name), text);
   assert.equal(texts({ folder, now: MORNING })[0].text, 'May 14');
-});
-
-test('details and history fit on every day of the year', t => {
-  const folder = temporary(t);
-  for (const LANGUAGE of ['en', 'cs']) for (let day = 0; day < 366; day++) {
-    const now = at('2028-01-01T00:30', HOUR) + day * DAY + (day % 24) * HOUR;
-    writeState(folder, { now });
-    fs.writeFileSync(path.join(folder, 'screen'), 'history');
-    const all = texts({ folder, now, config: { LANGUAGE } });
-    assertFits(all);
-    const events = all.filter(item => item.style === 'body');
-    assert.ok(all.filter(item => item.style === 'title').length > 4, `few events on day ${day}`);
-    assert.ok(Math.max(...events.map(item => item.y)) < 965);
-    if (day % 12) continue;
-    fs.writeFileSync(path.join(folder, 'screen'), 'details');
-    fs.writeFileSync(path.join(folder, 'details.json'), JSON.stringify(details(now, { swing: day % 30, low: day % 50 - 30 })));
-    fs.writeFileSync(path.join(folder, 'pollen.json'), JSON.stringify({ current: { mugwort_pollen: day } }));
-    const imperial = day % 24 ? { UNITS: 'imperial', CLOCK: '12' } : {};
-    assertFits(texts({ folder, now, config: { LANGUAGE, ...imperial } }));
-  }
 });
 
 test('everybody chooses the screens', t => {
