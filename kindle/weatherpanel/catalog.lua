@@ -1,8 +1,8 @@
 -- What the panel can download. Made by tools/build-modules.mjs, do not edit.
 return {
   { id = "book", lang = "*", path = "modules/book", name = { en = "A page a day", cs = "Kniha na pokračování" },
-    file = "book-7aa0968911a3.tgz", size = 5281,
-    sum = "7aa0968911a34513d983cc04f001d63eb2d4dcac713529dd50dc1150ad5077da", source = "587955ca760835f4" },
+    file = "book-d5f8118238ec.tgz", size = 5290,
+    sum = "d5f8118238eca517d023fc8fa95c12fef741c48b395e96ff27e1e828ada8d3ee", source = "d9712243c3420a92" },
   { id = "details", lang = "*", path = "modules/details", name = { en = "Weather details", cs = "Podrobné počasí" },
     file = "details-f7cdeb9097cb.tgz", size = 4332,
     sum = "f7cdeb9097cb86fa878baffe4efea81bdbddf5564df1bc06d1629fe1fdd2ce5c", source = "2b71e78dcde0d8ab" },
@@ -33,7 +33,7 @@ return {
   { id = "kapsa2", book = true, lang = "cs", path = "books/kapsa2.txt", name = "Povídky z druhé kapsy",
     file = "kapsa2-25acb7dc1eed.tgz", size = 109441,
     sum = "25acb7dc1eed3593c7ce19b3bc9ec2f85e8e2080d3d2cc4a1f8f0f563667e234", source = "31065d3ddf9b4724" },
-  { id = "sherlock-holmes", book = true, lang = "en", path = "books/sherlock-holmes.txt", name = "The Adventures of Sherlock Holmes",
+  { id = "sherlock-holmes", book = true, lang = "en", path = "books/sherlock-holmes.txt", name = "Sherlock Holmes",
     file = "sherlock-holmes-fd8136a52407.tgz", size = 210129,
     sum = "fd8136a52407e11f8ec68341bab2fc9f5a98af57bcf11d7d44cd31298abdfa03", source = "65bd6c23e7d2aed6" },
   { id = "three-men-in-a-boat", book = true, lang = "en", path = "books/three-men-in-a-boat.txt", name = "Three Men in a Boat",

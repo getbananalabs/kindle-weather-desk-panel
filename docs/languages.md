@@ -13,6 +13,6 @@ Two modules have a file with data for every language. The Kindle downloads only 
 - `modules/history/events-de.txt` holds the events, one on a line: month and day, year, text, separated by tabs. `tools/build-history.mjs` collects suggestions from Wikipedia and checks the finished selection.
 - `modules/picture/captions-de.txt` holds the names of the pictures: month and day, title, author, year and a few words about the work, separated by tabs. The words have to fit on two lines of the screen, `npm test` checks that.
 
-Run `npm run modules` at the end. Books for the language go to `books` and its list `books.json`.
+Run `npm run modules` at the end. Books for the language go to `books` and its list `books.json`. Give a book with a long title a `short` one for the settings, `npm test` checks that it fits.
 
 Name days are optional. A language that has them sets `names`, a table of months and days like `names_cs.lua`, and `nameday`, the sentence for today and tomorrow.

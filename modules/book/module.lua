@@ -261,9 +261,9 @@ function M.rows(config, store)
   local rows, here, released, current = {}, {}, {}, chosen(config.conf)
   local items = store.items(config.conf.LANGUAGE)
   for _, item in ipairs(items) do if item.book then released[item.id] = true end end
-  local function add(book)
+  local function add(book, name)
     rows[#rows + 1] = {
-      label = book.title, path = "books/" .. book.id .. ".txt", on = current and book.id == current.id,
+      label = name or book.title, path = "books/" .. book.id .. ".txt", on = current and book.id == current.id,
       choose = function() config.choose("BOOK", book.id) end,
     }
   end
@@ -272,7 +272,7 @@ function M.rows(config, store)
     if not released[book.id] then add(book) end
   end
   for _, item in ipairs(items) do
-    if item.book and here[item.id] then add(here[item.id])
+    if item.book and here[item.id] then add(here[item.id], item.name)
     elseif item.book then
       rows[#rows + 1] = { label = item.name, item = item, added = function()
         if not current then config.choose("BOOK", item.id) end

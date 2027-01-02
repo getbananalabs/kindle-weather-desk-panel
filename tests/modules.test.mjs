@@ -29,6 +29,16 @@ test('the catalog agrees with the modules and books', () => {
   }
 });
 
+test('names of books fit in the settings next to the button that removes them', () => {
+  const script = `package.path = '${PANEL}/?.lua;' .. package.path
+    local canvas = require('draw')
+    canvas.load('${PANEL}/assets')
+    for _, item in ipairs(require('catalog')) do
+      if item.book and canvas.fit(440, item.name, 'body', 'label') ~= 'body' then print(item.name) end end`;
+  const { stdout, stderr } = spawnSync(LUA, ['-e', script], { encoding: 'utf8' });
+  assert.equal(stdout + stderr, '');
+});
+
 test('every module has its texts in all languages and an icon', () => {
   for (const id of fs.readdirSync(MODULES).filter(name => !name.startsWith('.'))) {
     const code = `local t = assert(loadfile("${MODULES}/${id}/texts.lua"))()

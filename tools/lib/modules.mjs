@@ -25,10 +25,11 @@ export function items() {
       });
     }
   }
+  // short = the name for the list in the settings, when the whole title does not fit there
   const shelf = JSON.parse(fs.readFileSync(path.join(BOOKS, 'books.json'), 'utf8'));
-  for (const { id, lang } of shelf) {
+  for (const { id, lang, short } of shelf) {
     const file = path.join(BOOKS, `${id}.txt`);
-    list.push({ id, lang, book: true, name: fs.readFileSync(file, 'utf8').split('\n')[0], path: `books/${id}.txt`, files: [[`books/${id}.txt`, file]] });
+    list.push({ id, lang, book: true, name: short ?? fs.readFileSync(file, 'utf8').split('\n')[0], path: `books/${id}.txt`, files: [[`books/${id}.txt`, file]] });
   }
   return list;
 }
