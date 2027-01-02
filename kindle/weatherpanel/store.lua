@@ -5,12 +5,13 @@ local M = {}
 
 local ADDRESS = "https://github.com/getbananalabs/kindle-weather-desk-panel/releases/download/modules/"
 
--- Books in the language, and every module once: in the language, or in English when it is not translated
+-- All books, those in the language first, and every module once: in the language, or in English when it is not translated
 function M.items(language)
-  local list, best = {}, {}
+  local list, best, other = {}, {}, {}
   for _, item in ipairs(catalog) do
     if item.book then
-      if item.lang == language then list[#list + 1] = item end
+      local books = item.lang == language and list or other
+      books[#books + 1] = item
     else
       local rank = item.lang == language and 3 or item.lang == "*" and 2 or item.lang == "en" and 1 or 0
       if not best[item.id] then list[#list + 1] = item end
@@ -18,6 +19,7 @@ function M.items(language)
     end
   end
   for i, item in ipairs(list) do if not item.book then list[i] = best[item.id].item end end
+  for _, item in ipairs(other) do list[#list + 1] = item end
   return list
 end
 

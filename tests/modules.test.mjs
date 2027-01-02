@@ -117,6 +117,19 @@ test('a book is downloaded and chosen', t => {
   assert.equal(panel.settings(), 'BOOK=mine\n');
 });
 
+test('books in every language are offered, those in the language of the panel first', t => {
+  const czech = { ...BOOK, id: 'czech', lang: 'cs', path: 'books/czech.txt' }; // has another file inside, so it only fails
+  const panel = kindle(t, { modules: ['book'], catalog: [czech, BOOK] });
+  panel.tap(OPTIONS, row(4), row(2));
+  assert.match(panel.log(), /add books\/czech\.txt failed/, 'the second one is Czech');
+  panel.tap(OPTIONS, row(4), row(1));
+  assert.deepEqual(panel.has('books/short.txt'), [true, true]);
+  fs.writeFileSync(path.join(panel.root, 'config.txt'), 'LANGUAGE=cs\n');
+  fs.rmSync(path.join(panel.run, 'books/short.txt'));
+  panel.tap(OPTIONS, row(4), row(2)); // now the English one is the second
+  assert.equal(panel.has('books/short.txt')[1], true);
+});
+
 test('a file with another fingerprint is never unpacked', t => {
   const panel = kindle(t, { catalog: [{ ...DETAILS, sum: 'a'.repeat(64) }] });
   panel.tap(SCREENS, row(2));

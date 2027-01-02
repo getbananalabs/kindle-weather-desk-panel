@@ -46,7 +46,7 @@ The Kindle downloads one picture a day, about 0.4 MB, from [a release of this pr
 
 ## A page a day
 
-Read a book slowly, one page every day. Tap to go on whenever you feel like more; the panel remembers the place in every book. The settings offer three books in each language, under **Options** and **Book**:
+Read a book slowly, one page every day. Tap to go on whenever you feel like more; the panel remembers the place in every book. The settings offer six books under **Options** and **Book**, whatever the language of the panel:
 
 | In English | In Czech |
 |---|---|

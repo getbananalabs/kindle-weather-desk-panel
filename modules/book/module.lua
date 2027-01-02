@@ -256,17 +256,24 @@ function M.tap(context, x, y)
 end
 
 -- Rows for the settings window: what can be read and what can be downloaded
+-- Own books first, then the released ones, always in the same order whether they are here or not
 function M.rows(config, store)
-  local rows, here, current, language = {}, {}, chosen(config.conf), config.conf.LANGUAGE
-  for _, book in ipairs(shelf()) do
-    here[book.id] = true
+  local rows, here, released, current = {}, {}, {}, chosen(config.conf)
+  local items = store.items(config.conf.LANGUAGE)
+  for _, item in ipairs(items) do if item.book then released[item.id] = true end end
+  local function add(book)
     rows[#rows + 1] = {
       label = book.title, path = "books/" .. book.id .. ".txt", on = current and book.id == current.id,
       choose = function() config.choose("BOOK", book.id) end,
     }
   end
-  for _, item in ipairs(store.items(language)) do
-    if item.book and not here[item.id] then
+  for _, book in ipairs(shelf()) do
+    here[book.id] = book
+    if not released[book.id] then add(book) end
+  end
+  for _, item in ipairs(items) do
+    if item.book and here[item.id] then add(here[item.id])
+    elseif item.book then
       rows[#rows + 1] = { label = item.name, item = item, added = function()
         if not current then config.choose("BOOK", item.id) end
       end }
