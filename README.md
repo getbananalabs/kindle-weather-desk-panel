@@ -144,7 +144,7 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `BRIGHTNESS` | `auto`, `0` to `24` | Front light: follows the light in the room, or a fixed level. `auto+3` is always 3 levels brighter |
 | `LIGHT_OFF_HOURS` | such as `23:00-06:00` | Front light off at night. A touch lights the screen for a minute |
 | `ROTATE` | `right`, `left` | Which way the Kindle is turned |
-| `FOOTER` | `on`, `off` | The line with the author at the bottom of the settings |
+| `FOOTER` | `on`, `off` | The author and the address of this project at the bottom of the settings |
 | `THINGSPEAK_CHANNEL`, `THINGSPEAK_EAQI_FIELD` | `123456`, `3` | Air quality from a public ThingSpeak channel |
 | `LOCAL_DATA_URL` | `http://…` | [Home Assistant and your own readings](docs/home-assistant.md) |
 | `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |
@@ -225,7 +225,7 @@ If you try another Kindle, please [open an issue](https://github.com/getbananala
 
 ## License
 
-[MIT](LICENSE). The books are free of copyright in the European Union and in the United States. Three parts have their own license: the events in history ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from Wikipedia), the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)) and the banana from [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache License 2.0 or SIL Open Font License 1.1, its authors mention both). The names and logos of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please turn the footer off.
+[MIT](LICENSE). The books are free of copyright in the European Union and in the United States. Two parts have their own license: the events in history ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from Wikipedia) and the Jost typeface ([SIL Open Font License 1.1](tools/assets/Jost-OFL.txt)). The names of Banana Labs and BananaHouseHold. are not covered by the MIT license, see [NOTICE](NOTICE); if you publish your own version, please set `FOOTER=off`.
 
 The idea came from [re-kindle](https://github.com/abdenourgnx/re-kindle). Thanks to [KindleModding](https://kindlemodding.org) and to the authors of [FBInk](https://github.com/NiLuJe/FBInk) and [KOReader](https://github.com/koreader/koreader), without whom old Kindles would stay closed.
 

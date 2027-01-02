@@ -246,6 +246,7 @@ function M.draw(p)
   end
   canvas.rect(LEFT + WIDTH + GAP / 2, TOP - 14, 2, rows * LINE - 4, 170)
   if not following then return texts.finished end
+  if at == start then return texts.begin end
   return texts.progress:format(math.floor(at / #text * 100))
 end
 

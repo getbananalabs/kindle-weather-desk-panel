@@ -87,7 +87,7 @@ try {
   // The window is saved on its own, so put it over the panel
   const panel = fs.readFileSync(path.join(output, 'english.png')).toString('base64');
   fs.writeFileSync(path.join(folder, 'window.png'), landscapePng(fs.readFileSync(path.join(folder, 'modal.pgm'))));
-  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:18px}</style>
+  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:164px;top:18px}</style>
     <img src="data:image/png;base64,${panel}"><img src="${dataUrl('image/png', path.join(folder, 'window.png'))}">`,
   [`--screenshot=${path.join(output, 'settings.png')}`, '--window-size=1448,1072']);
   console.log(`Pictures are in ${output}`);

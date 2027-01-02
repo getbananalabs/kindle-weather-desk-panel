@@ -175,11 +175,11 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       assert.equal(kindle.drawn(), 1, 'the edge of the screen must not refresh the panel');
 
       await kindle.openSettings();
-      await kindle.press([1100, 334]); // +
+      await kindle.press([1180, 334]); // +
       assert.equal(kindle.brightness(), '20');
       await kindle.press([1050, 462]); // every 3 hours
       await kindle.press([700, 664]); // Čeština
-      kindle.touch([1100, 94], { inWindow: true }); // close
+      kindle.touch([1180, 94], { inWindow: true }); // close
       await until('the settings to be saved', () => kindle.settings().includes('LANGUAGE=cs'));
       assert.equal(kindle.settings(), 'BRIGHTNESS=20\nLANGUAGE=cs\nREFRESH_MINUTES=180\n');
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
@@ -189,7 +189,7 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       await until('a refresh', () => kindle.drawn() === 2);
       await sleep(300);
       await kindle.openSettings();
-      kindle.touch([900, 814], { inWindow: true }); // exit
+      kindle.touch([900, 775], { inWindow: true }); // exit
       await until('the end', () => !kindle.running());
       assert.match(kindle.calls(), /start lab126_gui\n$/);
       assert.doesNotMatch(kindle.log(), /failed/);
@@ -220,10 +220,10 @@ describe('a pretend Kindle', { concurrency: true }, () => {
 
       await kindle.openSettings();
       await kindle.press([650, 564]); // choose the screens
-      await kindle.press([1072, 604]); // history off
-      await kindle.press([1072, 204]); // weather off is refused, it is the last one
+      await kindle.press([1152, 604]); // history off
+      await kindle.press([1152, 204]); // weather off is refused, it is the last one
       const closing = kindle.shown().length;
-      kindle.touch([1100, 94], { inWindow: true });
+      kindle.touch([1180, 94], { inWindow: true });
       await until('the choice to be saved', () => kindle.settings().includes('SCREENS='));
       assert.match(kindle.settings(), /^SCREENS=weather$/m);
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
@@ -348,14 +348,14 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     await kindle.start({ PANEL_LONGEST_NAP: '1' });
     await until('the same light after a restart', () => level() === '13');
     await kindle.openSettings();
-    await kindle.press([1100, 334]); // +
+    await kindle.press([1180, 334]); // +
     assert.equal(kindle.brightness(), 'auto+6');
     await kindle.press([1050, 230]); // manual
     assert.equal(kindle.brightness(), '15');
     fs.rmSync(path.join(kindle.root, 'lux'));
     await kindle.press([800, 230]); // automatic, on a Kindle without the light sensor
     assert.equal(kindle.brightness(), 'auto');
-    await kindle.press([1100, 334]);
+    await kindle.press([1180, 334]);
     assert.match(kindle.brightness(), /^\d+$/);
   });
 

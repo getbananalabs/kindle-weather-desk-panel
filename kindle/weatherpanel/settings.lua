@@ -5,10 +5,13 @@ local warnings, languages = require("warnings"), require("lang.languages")
 local modules, store = require("modules"), require("store")
 local M = {}
 
-local X, Y, W, H = 244, 18, 960, 944 -- ends above the bar with the screens
-local PAD, CONTROLS, CONTROLS_WIDTH, GAP = 60, 300, 600, 12
+local X, Y, W, H = 164, 18, 1120, 944 -- ends above the bar with the screens
+local PAD, CONTROLS, CONTROLS_WIDTH, GAP = 60, 360, 700, 12
+local SWITCH = W - PAD - 300 -- where the buttons in a list begin
 local ROW, RADIUS, LINE = 88, 18, 3
+local ADDRESS = "github.com/getbananalabs/kindle-weather-desk-panel"
 local REFRESH_CHOICES = { 30, 60, 180 } -- minutes, in the order of texts.settings.times
+local HALF = (W - 2 * PAD - 24) / 2 -- one of two buttons at the bottom
 local ROWS = 7 -- in a list, more of them on the next page
 local TOUCH_MARGIN = 6 -- a finger is less exact than a mouse
 
@@ -59,9 +62,9 @@ function M.run(o)
     button(X + CONTROLS, y, ROW, ROW, "–", false, step(false))
     button(X + CONTROLS + CONTROLS_WIDTH - ROW, y, ROW, ROW, "+", false, step(true))
     for i = 2, #light.LEVELS do -- the first level is off
-      local x = X + 408 + (i - 2) * 56
-      if level >= light.LEVELS[i] then canvas.invert(x, y + 24, 48, 40, 8)
-      else canvas.frame(x, y + 24, 48, 40, 8, LINE) end
+      local x = X + CONTROLS + 108 + (i - 2) * 70
+      if level >= light.LEVELS[i] then canvas.invert(x, y + 24, 64, 40, 8)
+      else canvas.frame(x, y + 24, 64, 40, 8, LINE) end
     end
   end
 
@@ -132,14 +135,14 @@ function M.run(o)
       if not row then break end
       local y = Y + 152 + (i - 1) * 80
       local function two(names, selected, actions)
-        for k = 1, 2 do button(X + 600 + (k - 1) * 156, y, 144, 68, names[k], k == selected, actions[k]) end
+        for k = 1, 2 do button(X + SWITCH + (k - 1) * 156, y, 144, 68, names[k], k == selected, actions[k]) end
       end
-      local function one(name, selected, action, style) button(X + 600, y, 300, 68, name, selected, action, style) end -- as wide as two
+      local function one(name, selected, action, style) button(X + SWITCH, y, 300, 68, name, selected, action, style) end -- as wide as two
       local removable = row.path and not row.on and store.is_released(row.path) -- what is not used
-      local room = removable and 440 or 520
+      local room = SWITCH - PAD - (removable and 100 or 20)
       local style = canvas.fit(room, row.label, "body", "label")
       canvas.text(style, X + PAD, y + 47, canvas.shorten(style, row.label, room))
-      if row.note then canvas.text("label", X + 600, y + 47, row.note)
+      if row.note then canvas.text("label", X + SWITCH, y + 47, row.note)
       elseif row.item then
         local size = texts.size:format(math.ceil(row.item.size / 1000))
         one(busy == row.item.path and texts.downloading or failed[row.item.path] and texts.failed or texts.download:format(size),
@@ -154,26 +157,26 @@ function M.run(o)
           function() if not row.on then row.switch(true) end end, function() if row.on then row.switch(false) end end })
       end
       if removable then
-        button(X + 516, y, 68, 68, "close", false, function() store.remove(row.path) end)
+        button(X + SWITCH - 84, y, 68, 68, "close", false, function() store.remove(row.path) end)
       end
     end
     canvas.rect(X + PAD, Y + 718, W - 2 * PAD, LINE)
     local more = #rows > ROWS
-    button(X + PAD, Y + 740, more and 408 or 840, 84, texts.back, false, function() go(nil) end)
+    button(X + PAD, Y + 740, more and HALF or W - 2 * PAD, 84, texts.back, false, function() go(nil) end)
     if more then
-      button(X + W - PAD - 408, Y + 740, 408, 84, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
+      button(X + W - PAD - HALF, Y + 740, HALF, 84, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
     end
     if page == "screens" then canvas.text("label", X + W / 2, Y + 880, texts.swipe, "center") end
   end
 
   local function draw_main(texts)
-    brightness(Y + 168, texts)
+    brightness(Y + 160, texts)
 
     local refresh
     for i, minutes in ipairs(REFRESH_CHOICES) do
       if minutes == config.refresh_minutes() then refresh = i end
     end
-    choice(Y + 398, texts.every, texts.times, refresh, function(i)
+    choice(Y + 368, texts.every, texts.times, refresh, function(i)
       config.choose("REFRESH_MINUTES", string.format("%d", REFRESH_CHOICES[i]))
       need("redraw")
     end)
@@ -183,25 +186,28 @@ function M.run(o)
       names[i] = entry[2]
       if entry[1] == config.conf.LANGUAGE then language = i end
     end
-    choice(Y + 606, texts.language, names, language, function(i)
+    choice(Y + 576, texts.language, names, language, function(i)
       config.choose("LANGUAGE", languages[i][1])
       modules.forget()
       need(#store.outdated(config.conf.LANGUAGE) > 0 and "refresh" or "redraw") -- some modules have a file for each language
     end)
 
-    choice(Y + 502, texts.show, { texts.screens, texts.options }, nil, function(i) go(i == 1 and "screens" or "options") end)
+    choice(Y + 472, texts.show, { texts.screens, texts.options }, nil, function(i) go(i == 1 and "screens" or "options") end)
 
-    canvas.rect(X + PAD, Y + 718, W - 2 * PAD, LINE)
-    button(X + PAD, Y + 740, 408, 84, texts.refresh, false, function() return "refresh" end)
-    button(X + W - PAD - 408, Y + 740, 408, 84, texts.exit, false, function() return "exit" end)
+    canvas.rect(X + PAD, Y + 682, W - 2 * PAD, LINE)
+    button(X + PAD, Y + 700, HALF, 80, texts.refresh, false, function() return "refresh" end)
+    button(X + W - PAD - HALF, Y + 700, HALF, 80, texts.exit, false, function() return "exit" end)
     if o.battery then
       local version = o.version or "?"
       if o.build and o.build ~= "0" then version = version .. " (" .. o.build .. ")" end
       local year, month, day = (o.date or ""):match("^(%d+)%-(%d+)%-(%d+)$")
       if year then version = version .. ", " .. texts.date:format(config.texts().date(tonumber(day), tonumber(month)), year) end
-      canvas.text("label", X + W / 2, Y + 868, texts.info:format(o.battery, version), "center")
+      canvas.text("label", X + W / 2, Y + 824, texts.info:format(o.battery, version), "center")
     end
-    if config.conf.FOOTER ~= "off" then canvas.image("footer", X + math.floor((W - canvas.size("footer")) / 2), Y + 884) end
+    if config.conf.FOOTER ~= "off" then 
+      canvas.text("label", X + W / 2, Y + 864, "BananaHouseHold. by Banana Labs.", "center")
+      canvas.text("label", X + W / 2, Y + 904, ADDRESS, "center")
+    end
   end
 
   draw = function(first_time)

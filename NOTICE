@@ -15,11 +15,6 @@ The MIT license in the file LICENSE covers everything except:
   Works in the public domain, images from the Cleveland Museum of Art, CC0 1.0,
   https://creativecommons.org/publicdomain/zero/1.0/. They are turned to
   grays and resized. docs/pictures.md lists them
-- Banana from Noto Emoji, copyright Google LLC: tools/assets/banana.svg,
-  also drawn, in gray, in the settings of the panel. Its README names the
-  Apache License 2.0 for images, its LICENSE file holds the SIL Open Font
-  License 1.1. Both are here: tools/assets/NotoEmoji-Apache-2.0.txt and
-  tools/assets/NotoEmoji-OFL.txt
-- Names and logos of Banana Labs and BananaHouseHold.: tools/assets/house.png
-  and the last line of its settings. All rights reserved. If you publish your own
-  version, please set FOOTER=off.
+- Names of Banana Labs and BananaHouseHold. in the last lines of the
+  settings. All rights reserved. If you publish your own version, please set
+  FOOTER=off.

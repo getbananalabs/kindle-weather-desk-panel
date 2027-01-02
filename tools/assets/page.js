@@ -1,7 +1,7 @@
 // Runs inside headless Chrome. Draws every glyph and icon and collects the pixels.
 // window.INPUT comes from build-assets.mjs. The result is written into <pre id="result">.
 (async () => {
-  const { STYLES, ICONS, TABS, LETTERS, DIGITS, HOUSE, BANANA } = window.INPUT;
+  const { STYLES, ICONS, TABS, LETTERS, DIGITS } = window.INPUT;
   const canvas = document.createElement('canvas');
   const c = canvas.getContext('2d', { willReadFrequently: true });
   const index = [], parts = [];
@@ -154,32 +154,6 @@
     return [grab(width, height), 0, 0, width, height];
   }
 
-  async function footer() {
-    const width = 520, height = 40, baseline = 26, houseHeight = 27, bananaSize = 30;
-    const house = await loadImage(HOUSE), banana = await loadImage(BANANA);
-    clear(width, height);
-    let x = 0;
-    const write = (text, gap = 0) => {
-      c.fillText(text, x, baseline);
-      x += c.measureText(text).width + gap;
-    };
-    const houseWidth = houseHeight * house.width / house.height;
-    c.globalAlpha = .8;
-    c.drawImage(house, x, 4, houseWidth, houseHeight);
-    c.globalAlpha = 1;
-    x += houseWidth + 9;
-    c.fillStyle = '#444';
-    c.font = '600 22px Jost';
-    write('BananaHouseHold.', 6);
-    write('by', 6);
-    c.filter = 'grayscale(1) brightness(.5) contrast(1.6)'; // yellow would be too pale on the screen
-    c.drawImage(banana, x, 2, bananaSize, bananaSize);
-    c.filter = 'none';
-    x += bananaSize + 5;
-    write('Banana Labs.');
-    store('i footer', grab(width, height), 0, 0, Math.ceil(x) + 1, height);
-  }
-
   function base64(bytes) {
     let text = '';
     for (let i = 0; i < bytes.length; i += 30000) text += String.fromCharCode(...bytes.subarray(i, i + 30000));
@@ -192,7 +166,6 @@
   for (const weight of weights) kerningOfFont(weight);
   kerningOfDecimalMark();
   for (const [name, data] of Object.entries(ICONS)) store('i ' + name, ...await drawIcon(data));
-  await footer();
   index.push(...kerning.values());
 
   const pixels = new Uint8Array(parts.reduce((sum, bytes) => sum + bytes.length, 0));

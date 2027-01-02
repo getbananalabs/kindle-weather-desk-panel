@@ -1,4 +1,4 @@
-// Turns the typeface, icons and footer into kindle/weatherpanel/assets/sprites.{idx,bin},
+// Turns the typeface and icons into kindle/weatherpanel/assets/sprites.{idx,bin},
 // and the icons of the modules into modules/<name>/icon.
 // Run after changing anything in tools/assets: npm run build
 // Needs Google Chrome or Chromium. Set CHROME to its path if it is not found.
@@ -21,8 +21,6 @@ const page = `<!doctype html><meta charset="utf-8">
 <pre id="result"></pre>
 <script>window.INPUT = ${JSON.stringify({
   STYLES, ICONS, TABS, LETTERS, DIGITS,
-  HOUSE: asset('image/png', 'house.png'),
-  BANANA: asset('image/svg+xml', 'banana.svg'),
 }).replaceAll('<', '\\u003c')}</script>
 <script>${fs.readFileSync(path.join(assets, 'page.js'), 'utf8')}</script>`;
 

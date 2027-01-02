@@ -108,9 +108,9 @@ test('a module is downloaded in the settings, turned on and removed', t => {
   assert.equal(panel.lua('list').stdout.trim(), 'weather details');
   assert.match(panel.requests()[0], /^https:\/\/github\.com\/getbananalabs\/.*\/modules\/details\.tgz$/);
 
-  assert.equal(panel.tap(SCREENS, row(2, 1072)), 'redraw'); // off
+  assert.equal(panel.tap(SCREENS, row(2, 1152)), 'redraw'); // off
   assert.equal(panel.settings(), 'SCREENS=weather\n');
-  panel.tap(SCREENS, row(2, 794)); // remove
+  panel.tap(SCREENS, row(2, 874)); // remove
   assert.deepEqual(panel.has('modules/details'), [false, false]);
   assert.equal(panel.sums(), '');
   panel.tap(SCREENS, row(2)); // and again
@@ -428,8 +428,8 @@ test('the settings never delete what cannot be downloaded again', t => {
   const panel = kindle(t, { modules: ['book', 'sky'] });
   fs.mkdirSync(path.join(panel.run, 'books'));
   for (const name of ['first', 'second']) fs.writeFileSync(path.join(panel.run, `books/${name}.txt`), 'T\nA\nText.\n');
-  panel.tap(OPTIONS, row(4), row(2, 754));
-  panel.tap(SCREENS, row(2, 1072), row(2, 794));
+  panel.tap(OPTIONS, row(4), row(2, 874));
+  panel.tap(SCREENS, row(2, 1152), row(2, 874));
   assert.ok(fs.existsSync(path.join(panel.run, 'books/second.txt')));
   assert.ok(fs.existsSync(path.join(panel.run, 'modules/sky/module.lua')));
 });
