@@ -39,11 +39,11 @@ test('a package never takes along files of one Kindle', () => {
 
 test('the build number grows only with a change', () => {
   const files = panelFiles();
-  assert.equal(nextBuild(files, 'A=1'), 1);
-  assert.equal(nextBuild(files, 'A=1'), 1);
-  assert.equal(nextBuild(files, 'A=2'), 2);
+  assert.equal(nextBuild(files, 'A=1').build, 1);
+  assert.equal(nextBuild(files, 'A=1').build, 1);
+  assert.equal(nextBuild(files, 'A=2').build, 2);
   continueFrom(9); // the Kindle is ahead, for example after last-build.json was lost
-  assert.equal(nextBuild(files, 'A=2'), 10);
+  assert.equal(nextBuild(files, 'A=2').build, 10);
 });
 
 test('an existing key is never replaced', () => {
@@ -58,7 +58,8 @@ test('an existing key is never replaced', () => {
 
 test('all places agree on the version', () => {
   const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-  const release = read('kindle/weatherpanel/release').trim();
+  const [release, date] = read('kindle/weatherpanel/release').trim().split(' ');
+  assert.match(date, /^\d{4}-\d\d-\d\d$/);
   assert.equal(JSON.parse(read('package.json')).version, release);
   assert.ok(read('CHANGELOG.md').includes(`## ${release}\n`), `CHANGELOG.md has no entry for ${release}`);
 });

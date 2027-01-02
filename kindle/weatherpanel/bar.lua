@@ -91,6 +91,7 @@ function M.save_menu(p)
 end
 
 -- What a tap means: "draw" and the image to show before that, "menu" = show it, "close" = hide it, "refresh".
+-- From a module: "next" when it goes on, "redraw" when anything else has changed, both with the image to show before that
 -- open = the menu is on the screen
 function M.tap(config, state, x, y, open)
   local name, position = config.current_screen(state)
@@ -113,7 +114,8 @@ function M.tap(config, state, x, y, open)
   end
   if name ~= "weather" then
     local module = modules.load(name, config.conf.LANGUAGE)
-    if module.tap and module.tap({ config = config, state = state }, x, y) then return "draw busy" end
+    local meaning = module.tap and module.tap({ config = config, state = state }, x, y)
+    if meaning then return meaning == "next" and "next busy" or "redraw busy" end
   end
   return "refresh"
 end

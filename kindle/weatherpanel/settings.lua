@@ -5,14 +5,14 @@ local warnings, languages = require("warnings"), require("lang.languages")
 local modules, store = require("modules"), require("store")
 local M = {}
 
-local X, Y, W, H = 244, 64, 960, 944
+local X, Y, W, H = 244, 18, 960, 944 -- ends above the bar with the screens
 local PAD, CONTROLS, CONTROLS_WIDTH, GAP = 60, 300, 600, 12
 local ROW, RADIUS, LINE = 88, 18, 3
 local REFRESH_CHOICES = { 30, 60, 180 } -- minutes, in the order of texts.settings.times
 local ROWS = 7 -- in a list, more of them on the next page
 local TOUCH_MARGIN = 6 -- a finger is less exact than a mouse
 
--- o: config, dir, state, device, x and y of the tap that opened the window, version, battery
+-- o: config, dir, state, device, x and y of the tap that opened the window, version, battery, build, date of the version
 function M.run(o)
   local config = o.config
   local flip = config.conf.ROTATE == "left"
@@ -157,13 +157,13 @@ function M.run(o)
         button(X + 516, y, 68, 68, "close", false, function() store.remove(row.path) end)
       end
     end
-    canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
+    canvas.rect(X + PAD, Y + 718, W - 2 * PAD, LINE)
     local more = #rows > ROWS
-    button(X + PAD, Y + 756, more and 408 or 840, 96, texts.back, false, function() go(nil) end)
+    button(X + PAD, Y + 740, more and 408 or 840, 84, texts.back, false, function() go(nil) end)
     if more then
-      button(X + W - PAD - 408, Y + 756, 408, 96, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
+      button(X + W - PAD - 408, Y + 740, 408, 84, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
     end
-    if page == "screens" then canvas.text("label", X + W / 2, Y + 904, texts.swipe, "center") end
+    if page == "screens" then canvas.text("label", X + W / 2, Y + 880, texts.swipe, "center") end
   end
 
   local function draw_main(texts)
@@ -191,13 +191,17 @@ function M.run(o)
 
     choice(Y + 502, texts.show, { texts.screens, texts.options }, nil, function(i) go(i == 1 and "screens" or "options") end)
 
-    canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
-    button(X + PAD, Y + 756, 408, 96, texts.refresh, false, function() return "refresh" end)
-    button(X + W - PAD - 408, Y + 756, 408, 96, texts.exit, false, function() return "exit" end)
+    canvas.rect(X + PAD, Y + 718, W - 2 * PAD, LINE)
+    button(X + PAD, Y + 740, 408, 84, texts.refresh, false, function() return "refresh" end)
+    button(X + W - PAD - 408, Y + 740, 408, 84, texts.exit, false, function() return "exit" end)
     if o.battery then
-      canvas.text("label", X + W / 2, Y + 904, texts.info:format(o.battery, o.version or "?"), "center")
+      local version = o.version or "?"
+      if o.build and o.build ~= "0" then version = version .. " (" .. o.build .. ")" end
+      local year, month, day = (o.date or ""):match("^(%d+)%-(%d+)%-(%d+)$")
+      if year then version = version .. ", " .. texts.date:format(config.texts().date(tonumber(day), tonumber(month)), year) end
+      canvas.text("label", X + W / 2, Y + 868, texts.info:format(o.battery, version), "center")
     end
-
+    if config.conf.FOOTER ~= "off" then canvas.image("footer", X + math.floor((W - canvas.size("footer")) / 2), Y + 884) end
   end
 
   draw = function(first_time)

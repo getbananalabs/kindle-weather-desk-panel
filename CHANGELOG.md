@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+- **Faster screens.** The panel draws the other screens ahead, and the next page of a book too. A tap then shows a finished picture at once
+- The line with the author moved from the screens to the bottom of the settings, so there is more room for a weather warning
+- The settings show the number of the build and the date next to the version
+
 ## 2.0.1
 
 - The screen **Is this normal?** is now called **Compared with average**, and its button **Compare**

@@ -97,7 +97,7 @@ function kindle(t, { modules = [], catalog = [], web = {} } = {}) {
 const DETAILS = { ...items().find(item => item.id === 'details'), file: 'details.tgz' };
 const HISTORY = items().filter(item => item.id === 'history').map(item => ({ ...item, file: `history-${item.lang}.tgz` }));
 const BOOK = { id: 'short', book: true, lang: 'en', path: 'books/short.txt', file: 'short.tgz', files: [['books/short.txt', path.join(BOOKS, 'short.txt')]] };
-const SCREENS = [650, 610], OPTIONS = [950, 610], row = (i, x = 1000) => [x, 250 + (i - 1) * 80];
+const SCREENS = [650, 564], OPTIONS = [950, 564], row = (i, x = 1000) => [x, 204 + (i - 1) * 80];
 
 test('a module is downloaded in the settings, turned on and removed', t => {
   const panel = kindle(t, { catalog: [DETAILS] });
@@ -325,7 +325,7 @@ function reader(t, file, content) {
   return {
     folder, books, place: () => read(path.join(folder, 'settings.txt')),
     show: (day = 0, config) => texts({ folder, now: NOW + day * DAY, env, config }),
-    tap: x => assert.equal(main(['tap', String(1071 - 500), String(x)], { folder, now: NOW, env }).stdout, 'draw busy\n'),
+    tap: x => assert.equal(main(['tap', String(1071 - 500), String(x)], { folder, now: NOW, env }).stdout, x >= 724 ? 'next busy\n' : 'redraw busy\n'),
   };
 }
 

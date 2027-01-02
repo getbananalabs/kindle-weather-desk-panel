@@ -175,11 +175,11 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       assert.equal(kindle.drawn(), 1, 'the edge of the screen must not refresh the panel');
 
       await kindle.openSettings();
-      await kindle.press([1100, 380]); // +
+      await kindle.press([1100, 334]); // +
       assert.equal(kindle.brightness(), '20');
-      await kindle.press([1050, 508]); // every 3 hours
-      await kindle.press([700, 710]); // Čeština
-      kindle.touch([1100, 140], { inWindow: true }); // close
+      await kindle.press([1050, 462]); // every 3 hours
+      await kindle.press([700, 664]); // Čeština
+      kindle.touch([1100, 94], { inWindow: true }); // close
       await until('the settings to be saved', () => kindle.settings().includes('LANGUAGE=cs'));
       assert.equal(kindle.settings(), 'BRIGHTNESS=20\nLANGUAGE=cs\nREFRESH_MINUTES=180\n');
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
@@ -189,7 +189,7 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       await until('a refresh', () => kindle.drawn() === 2);
       await sleep(300);
       await kindle.openSettings();
-      kindle.touch([900, 860], { inWindow: true }); // exit
+      kindle.touch([900, 814], { inWindow: true }); // exit
       await until('the end', () => !kindle.running());
       assert.match(kindle.calls(), /start lab126_gui\n$/);
       assert.doesNotMatch(kindle.log(), /failed/);
@@ -219,11 +219,11 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       assert.equal(kindle.drawn(), 1, 'nothing is downloaded');
 
       await kindle.openSettings();
-      await kindle.press([650, 610]); // choose the screens
-      await kindle.press([1072, 650]); // history off
-      await kindle.press([1072, 250]); // weather off is refused, it is the last one
+      await kindle.press([650, 564]); // choose the screens
+      await kindle.press([1072, 604]); // history off
+      await kindle.press([1072, 204]); // weather off is refused, it is the last one
       const closing = kindle.shown().length;
-      kindle.touch([1100, 140], { inWindow: true });
+      kindle.touch([1100, 94], { inWindow: true });
       await until('the choice to be saved', () => kindle.settings().includes('SCREENS='));
       assert.match(kindle.settings(), /^SCREENS=weather$/m);
       await until('the window to close', () => !fs.existsSync(path.join(kindle.run, 'modal')));
@@ -249,23 +249,44 @@ describe('a pretend Kindle', { concurrency: true }, () => {
       await sleep(200);
     };
     await kindle.start({ PANEL_MENU_SECONDS: '2' });
-    await tap([900, 1020], 'bar3', 'history');
-    await tap([500, 1020], 'bar2', 'picture');
+    const pages = (...names) => until(`pages ahead: ${names}`, () => names.every(name => fs.existsSync(path.join(kindle.run, `ready/${name}.gz`))));
+    await pages('weather', 'picture', 'history', 'book');
+    const settings = kindle.settings();
+    await tap([900, 1020], 'panel', 'history');
+    await tap([500, 1020], 'panel', 'picture');
+    assert.match(kindle.log(), /page history ready in [\d.]+s\n[^]*page picture ready in /);
+    assert.equal(kindle.settings(), settings, 'a book that was only drawn ahead does not go on');
     await tap([700, 950], 'menu');
     await tap([700, 300], 'panel'); // next to the menu closes it
     await tap([700, 950], 'menu');
     const open = kindle.shown().length;
     await until('the menu to close by itself', () => kindle.shown().slice(open).some(line => line.includes('/panel.pgm')));
     await tap([700, 950], 'menu');
-    await tap([1300, 960], 'busy', 'book');
+    await tap([1300, 960], 'panel', 'book');
     const place = () => kindle.settings().match(/short:(\d+)/)?.[1];
     await until('the place in the book', () => place());
     const page = place();
-    await tap([1000, 500], 'busy', 'book');
+    await pages('ahead');
+    await tap([1000, 500], 'panel', 'book');
     await until('the next page', () => place() !== page);
+    assert.match(kindle.log(), /page book ready in [\d.]+s\n$/);
+    const second = place();
+    await tap([300, 500], 'busy', 'book'); // back, that one is drawn now
+    await until('the page before', () => place() === page);
+    await pages('ahead');
+    await tap([1000, 500], 'panel', 'book');
+    await until('the next page again', () => place() === second);
+    await pages('ahead', 'book');
     assert.equal(kindle.drawn(), 1, 'nothing is downloaded');
 
-    await tap([100, 1020], 'bar1', 'weather');
+    await tap([100, 1020], 'panel', 'weather');
+    await tap([1300, 1020], 'panel', 'book');
+    assert.equal(place(), second, 'the page that was left');
+    await tap([100, 1020], 'panel', 'weather');
+    await kindle.sensor(UPPER, 6);
+    await tap([900, 1020], 'panel', 'history');
+    await until('the brightness to stay', () => /BRIGHTNESS=6/.test(kindle.settings()) && /BOOK_PLACES=short/.test(kindle.settings()));
+    await tap([100, 1020], 'panel', 'weather');
     await tap([700, 400], 'busy'); // a tap while the data is loading
     kindle.touch([900, 1020]);
     await until('the screen after loading', () => current() === 'history');
@@ -327,14 +348,14 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     await kindle.start({ PANEL_LONGEST_NAP: '1' });
     await until('the same light after a restart', () => level() === '13');
     await kindle.openSettings();
-    await kindle.press([1100, 380]); // +
+    await kindle.press([1100, 334]); // +
     assert.equal(kindle.brightness(), 'auto+6');
-    await kindle.press([1050, 276]); // manual
+    await kindle.press([1050, 230]); // manual
     assert.equal(kindle.brightness(), '15');
     fs.rmSync(path.join(kindle.root, 'lux'));
-    await kindle.press([800, 276]); // automatic, on a Kindle without the light sensor
+    await kindle.press([800, 230]); // automatic, on a Kindle without the light sensor
     assert.equal(kindle.brightness(), 'auto');
-    await kindle.press([1100, 380]);
+    await kindle.press([1100, 334]);
     assert.match(kindle.brightness(), /^\d+$/);
   });
 

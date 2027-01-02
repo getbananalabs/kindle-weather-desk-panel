@@ -144,7 +144,7 @@ Everything is in `config.txt`. After a change, start the panel again.
 | `BRIGHTNESS` | `auto`, `0` to `24` | Front light: follows the light in the room, or a fixed level. `auto+3` is always 3 levels brighter |
 | `LIGHT_OFF_HOURS` | such as `23:00-06:00` | Front light off at night. A touch lights the screen for a minute |
 | `ROTATE` | `right`, `left` | Which way the Kindle is turned |
-| `FOOTER` | `on`, `off` | The line with the author at the bottom right |
+| `FOOTER` | `on`, `off` | The line with the author at the bottom of the settings |
 | `THINGSPEAK_CHANNEL`, `THINGSPEAK_EAQI_FIELD` | `123456`, `3` | Air quality from a public ThingSpeak channel |
 | `LOCAL_DATA_URL` | `http://…` | [Home Assistant and your own readings](docs/home-assistant.md) |
 | `UPDATE_URL` | `http://…` | [Updates over Wi-Fi](docs/updates.md) |

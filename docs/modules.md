@@ -42,10 +42,12 @@ return M
 |---|---|
 | `draw(p)` | Draws the screen. It may return a line of text for the bottom of the screen. To show only a message, return `nil` and a table with a title and a text |
 | `fetch(context)` | Downloads data of its own, each time the panel downloads the weather. Optional |
-| `tap(context, x, y)` | Called after a tap on the screen. Return `true` to draw the screen again, or `false` and the panel downloads new data as usual. Optional |
+| `tap(context, x, y)` | Called after a tap on the screen. Return `true` to draw the screen again, `"next"` if it goes on in the right half like a book, or `false` and the panel downloads new data as usual. Optional |
 | `rows(config, store)` | Rows for the settings under **Options**. See `modules/book/module.lua`. Optional |
 | `offline` | `true` if the screen makes sense without the weather |
 | `full` | `true` if the screen fills everything, like the picture. Then it has a menu instead of the bar |
+
+The panel draws the other screens ahead, so that a tap only shows them. It uses a copy of the state folder and of the settings for that. What `draw` saves there counts only when the page is really shown. After `"next"`, the following page is drawn ahead too.
 
 If a module fails, only its own screen says so. The reason is in `log.txt`.
 

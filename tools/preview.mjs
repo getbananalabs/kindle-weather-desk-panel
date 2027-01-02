@@ -12,7 +12,7 @@ import { BOOKS, MODULES, PANEL, ROOT } from './lib/project.mjs';
 
 const output = path.resolve(process.argv[2] || path.join(ROOT, 'preview'));
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'panel-preview-'));
-const RELEASE = fs.readFileSync(path.join(PANEL, 'release'), 'utf8').trim();
+const [RELEASE, DATE] = fs.readFileSync(path.join(PANEL, 'release'), 'utf8').trim().split(' ');
 let now = at('2027-05-14T10:12', 2 * HOUR);
 
 function lua(args, settings) {
@@ -83,11 +83,11 @@ try {
     lua(['render', image], 'LANGUAGE=en\n');
     fs.writeFileSync(path.join(output, `${name}.png`), landscapePng(fs.readFileSync(image)));
   }
-  lua(['settings', '/dev/null', '1363', '75', RELEASE, '94'], 'LANGUAGE=en\n');
+  lua(['settings', '/dev/null', '1363', '75', RELEASE, '94', '0', DATE], 'LANGUAGE=en\n');
   // The window is saved on its own, so put it over the panel
   const panel = fs.readFileSync(path.join(output, 'english.png')).toString('base64');
   fs.writeFileSync(path.join(folder, 'window.png'), landscapePng(fs.readFileSync(path.join(folder, 'modal.pgm'))));
-  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:64px}</style>
+  chrome(`<style>body{margin:0}img{position:absolute;left:0;top:0}img+img{left:244px;top:18px}</style>
     <img src="data:image/png;base64,${panel}"><img src="${dataUrl('image/png', path.join(folder, 'window.png'))}">`,
   [`--screenshot=${path.join(output, 'settings.png')}`, '--window-size=1448,1072']);
   console.log(`Pictures are in ${output}`);

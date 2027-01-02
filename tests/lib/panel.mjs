@@ -38,7 +38,7 @@ function run(script, args, { folder, now, config = {}, env = {} }) {
   });
 }
 
-export const main = (args, options) => run(path.join(PANEL, 'main.lua'), args, options);
+export const main = (args, options) => run(path.join(options.panel ?? PANEL, 'main.lua'), args, options);
 
 // Every text on the screen: { style, left, right, y, text }. buttons = the names in the bar or in the menu instead
 const BUTTONS = [1034, 1000];

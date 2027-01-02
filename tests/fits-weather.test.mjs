@@ -46,7 +46,7 @@ test('fits in every language, on every day of the year and in every kind of weat
   }
 });
 
-test('a warning never reaches the footer', t => {
+test('a warning fits on the line', t => {
   for (const LANGUAGE of ['en', 'cs']) for (const CLOCK of ['12', '24']) {
     for (const kind of ['wind', 'snow', 'storm', 'fog', 'heat', 'frost', 'coast', 'fire', 'avalanche', 'rain', 'flood', 'other']) {
       for (const level of [1, 2, 3]) for (const before of [level - 1, 20]) {
@@ -56,7 +56,7 @@ test('a warning never reaches the footer', t => {
         const { all } = screen(t, { now: from - HOUR * before, warnings, battery, config: { ...PRAGUE, LANGUAGE, CLOCK } });
         assertFits(all);
         const { text, right } = all.at(-1);
-        assert.ok(right <= 918 - 26, `${all.at(-2).text} ${text} ends at ${right}`);
+        assert.ok(right <= 1388 - 26, `${all.at(-2).text} ${text} ends at ${right}`);
         if (level > 1) assert.match(text, /risk|riziko/, 'the level');
         if (level > 1) assert.match(text, /from|today|tomorrow|od |dnes/, 'the start');
       }

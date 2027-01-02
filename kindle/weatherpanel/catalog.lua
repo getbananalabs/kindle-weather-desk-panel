@@ -1,8 +1,8 @@
 -- What the panel can download. Made by tools/build-modules.mjs, do not edit.
 return {
   { id = "book", lang = "*", path = "modules/book", name = { en = "A page a day", cs = "Kniha na pokračování" },
-    file = "book-d5f8118238ec.tgz", size = 5290,
-    sum = "d5f8118238eca517d023fc8fa95c12fef741c48b395e96ff27e1e828ada8d3ee", source = "d9712243c3420a92" },
+    file = "book-3b885eef6981.tgz", size = 5315,
+    sum = "3b885eef69817e1be5b8f76aa6ff08dd3f0e2a029948ea02784920beba4f5d83", source = "463ce71dc30527cd" },
   { id = "details", lang = "*", path = "modules/details", name = { en = "Weather details", cs = "Podrobné počasí" },
     file = "details-f7cdeb9097cb.tgz", size = 4332,
     sum = "f7cdeb9097cb86fa878baffe4efea81bdbddf5564df1bc06d1629fe1fdd2ce5c", source = "2b71e78dcde0d8ab" },

@@ -2,9 +2,10 @@
 local USAGE = [[
 Usage: lua main.lua fetch                          download new data
        lua main.lua render <image> [battery]       draw the panel into a PGM image
-       lua main.lua settings <touch device> <x> <y> <version> [battery]
+       lua main.lua settings <touch device> <x> <y> <version> [battery] [build] [date]
        lua main.lua turn next|previous             go to another screen, exit code 1 = there is only one
        lua main.lua tap <x> <y> [open]             what a tap means, see bar.lua. open = the menu is on the screen
+       lua main.lua screens                        names of the chosen screens
        lua main.lua list                           names of all screens
        lua main.lua get <SETTING>                  print one setting]]
 
@@ -37,11 +38,11 @@ function commands.render(image, battery)
   end
 end
 
-function commands.settings(device, x, y, version, battery)
+function commands.settings(device, x, y, version, battery, build, date)
   require("settings").run({
     config = config, dir = dir, state = state,
     device = device, x = tonumber(x), y = tonumber(y),
-    version = version, battery = tonumber(battery or ""),
+    version = version, battery = tonumber(battery or ""), build = build, date = date,
   })
 end
 
@@ -55,6 +56,8 @@ function commands.tap(px, py, open)
 end
 
 function commands.list() print(table.concat(require("modules").list(), " ")) end
+
+function commands.screens() print(table.concat(config.screens(), " ")) end
 
 function commands.get(key)
   local value = config.conf[key] or ""
@@ -71,4 +74,4 @@ if not command then
   io.stderr:write(USAGE, "\n")
   os.exit(2)
 end
-command(arg[2], arg[3], arg[4], arg[5], arg[6])
+command(arg[2], arg[3], arg[4], arg[5], arg[6], arg[7], arg[8])

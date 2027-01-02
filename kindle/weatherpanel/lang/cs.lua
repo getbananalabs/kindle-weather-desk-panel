@@ -126,6 +126,7 @@ return {
     refresh = "Obnovit data",
     exit = "Ukončit panel",
     info = "Baterie %d %%, verze %s",
+    date = "%s %s", -- of the version: day and month, year
   },
 
   -- Messages in the middle of the screen: { heading, text }

@@ -58,11 +58,16 @@ export PANEL_HOME="$SRC" PANEL_STATE="$RUN"/state PANEL_CONFIG="$RUN"/config.txt
 panel() { lua "$RUN"/main.lua "$@"; }
 setting() { panel get "$1"; }
 now() { date +%s; }
+clock() { # in hundredths of a second
+  if read -r up _ 2>/dev/null < /proc/uptime; then echo "${up%.*}${up#*.}"; else echo $(($(now) * 100)); fi
+}
+# shellcheck source=/dev/null
+. "$RUN"/pages.sh
 powerd_get() { lipc-get-prop com.lab126.powerd "$1" 2>/dev/null; }
 powerd_set() { lipc-set-prop com.lab126.powerd "$1" "$2" 2>/dev/null; }
 wireless() { lipc-set-prop com.lab126.cmd wirelessEnable "$1" 2>/dev/null; }
 
-RELEASE=$(cat "$SRC"/release 2>/dev/null)
+read -r RELEASE RELEASED 2>/dev/null < "$SRC"/release # the version and its date
 BUILD=$(cat "$SRC"/version 2>/dev/null || echo 0) # counts packages sent over Wi-Fi
 REFRESH=$(setting REFRESH_MINUTES)
 POWER=$(setting POWER)
@@ -79,7 +84,7 @@ export PANEL_AUTO_BEFORE="${PANEL_AUTO_BEFORE:-$(powerd_get flAuto)}"
 give_back() { # runs at every end of this script, even after an error
   trap '' USR1 TERM
   # shellcheck disable=SC2086 # they may be empty
-  kill $TOUCH_PID $SENSORS_PID $WINDOW_PID 2>/dev/null
+  kill $TOUCH_PID $SENSORS_PID $WINDOW_PID $PAGES_PID 2>/dev/null
   [ -s touch_error ] && log "touch screen failed: $(head -c 300 touch_error)"
   [ -n "$PANEL_AUTO_BEFORE" ] && powerd_set flAuto "$PANEL_AUTO_BEFORE"
   [ -n "$PANEL_LIGHT_BEFORE" ] && powerd_set flIntensity "$PANEL_LIGHT_BEFORE"
@@ -180,7 +185,47 @@ connect() { # waits up to 30 seconds for Wi-Fi
 
 show_icon() { ./fbink -q -g "file=$RUN/state/$1.pgm,$(cat "state/$1.pos" 2>/dev/null)" >/dev/null 2>&1; }
 show_panel() { MENU=; ./fbink -q -g file="$RUN"/panel.pgm -f -W GC16 >/dev/null 2>&1; }
+
+stop_preparing() {
+  [ -n "$PAGES_PID" ] || return
+  kill "$PAGES_PID" 2>/dev/null
+  wait "$PAGES_PID" 2>/dev/null
+  PAGES_PID=
+}
+prepare_pages() { # draws the other screens in the background
+  stop_preparing
+  [ -f ready/time ] || return
+  sh "$RUN"/pages.sh "$(cat state/drawn 2>/dev/null)" "$BATTERY" "$ROTATE" >/dev/null 2>&1 & PAGES_PID=$!
+}
+forget_pages() { # the data or the settings have changed
+  stop_preparing
+  rm -rf ready
+  mkdir ready && now > ready/time
+}
+take_page() { # $1 = name. Puts a page drawn ahead into panel.pgm
+  [ -n "$1" ] && is_ready "$1" || return 1
+  gunzip -c "ready/$1.gz" > panel.new 2>/dev/null || { rm -f panel.new; return 1; }
+  mv panel.new panel.pgm
+  if [ -f "ready/$1.menu" ]; then
+    cp "ready/$1.menu" state/menu.pgm
+    cp "ready/$1.pos" state/menu.pos
+  fi
+  if ! cmp -s "ready/$1.from" "ready/$1.after"; then # the place in a book
+    { cat "ready/$1.after"; grep '^BRIGHTNESS=' settings.txt 2>/dev/null; } | sort > settings.new
+    mv settings.new settings.txt
+    cp "ready/$1.after" "ready/$1.from"
+  fi
+  rm -f state/*_turn
+  if [ "$1" = ahead ]; then
+    page=$(cat state/drawn)
+    for f in gz from after; do mv "ready/ahead.$f" "ready/$page.$f"; done
+  else
+    echo "$1" > state/drawn
+  fi
+}
+
 draw_panel() {
+  rm -f state/menu.pgm
   panel render "$RUN"/panel.pgm "$BATTERY" 2>error
   drawn=$?
   if [ $drawn != 0 ]; then
@@ -188,6 +233,7 @@ draw_panel() {
     RESULT=nodraw
   fi
   [ $drawn = 0 ] || [ $drawn = 3 ] && show_panel # 3 = there is at least a message
+  [ $drawn = 0 ] && [ -d ready ] && pack "$(cat state/drawn)" panel.pgm state settings.txt settings.txt
 }
 
 save_settings() { # keeps the choices made on the screen and with the page sensors for the next start
@@ -201,12 +247,13 @@ save_settings() { # keeps the choices made on the screen and with the page senso
 }
 
 open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minute without a touch
+  stop_preparing
   show_icon gearbusy
   : > modal
   rm -f result
   now > active
   panel_version=${RELEASE:-$BUILD}
-  lua "$RUN"/main.lua settings "$WINDOW_TOUCHES" "$1" "$2" "$panel_version" "$(powerd_get battLevel)" 2>error & WINDOW_PID=$!
+  lua "$RUN"/main.lua settings "$WINDOW_TOUCHES" "$1" "$2" "$panel_version" "$(powerd_get battLevel)" "$BUILD" "$RELEASED" 2>error & WINDOW_PID=$!
   while kill -0 $WINDOW_PID 2>/dev/null; do
     nap 1
     [ "$ACTION" = exit ] && kill $WINDOW_PID 2>/dev/null
@@ -222,15 +269,35 @@ open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minu
   case "$(cat result 2>/dev/null)" in
     exit) ACTION="exit" ;;
     refresh) ACTION=refresh ;;
-    redraw) draw_panel ;;
-    *) show_panel ;;
+    redraw)
+      forget_pages
+      draw_panel
+      prepare_pages
+      ;;
+    *)
+      show_panel
+      prepare_pages
+      ;;
   esac
 }
 
-draw_again() { # $1 = the image that answers the tap at once
-  show_icon "$1"
-  BATTERY=$(powerd_get battLevel)
-  draw_panel
+go_to() { # $1 = name of a page that may have been drawn ahead, $2 = the image that answers the tap at once if it was not
+  began=$(clock)
+  stop_preparing
+  drawn_at=$(cat ready/time 2>/dev/null)
+  [ $(($(now) - ${drawn_at:-0})) -lt 3600 ] || forget_pages # the hours and the sky would be old
+  if take_page "$1"; then
+    show_panel
+    how=ready
+  else
+    show_icon "$2"
+    BATTERY=$(powerd_get battLevel)
+    draw_panel
+    how=drawn
+  fi
+  took=$(($(clock) - began))
+  log "page $(cat state/drawn 2>/dev/null) $how in $((took / 100)).$((took / 10 % 10))s"
+  prepare_pages
   save_settings # a book remembers its page
   [ "$end" -lt $(($(now) + 20)) ] && end=$(($(now) + 20)) # time to turn another one before the Kindle sleeps
 }
@@ -260,12 +327,14 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
           end=$NEXT
         fi
       elif [ "$target" = next ] || [ "$target" = previous ]; then
-        panel turn "$target" && draw_again busy
+        panel turn "$target" && go_to "$(cat state/screen)" busy
       else
         meaning=$(panel tap "$tap_x" "$tap_y" "${MENU:+open}" 2>error)
         [ -s error ] && log "tap failed: $(head -c 300 error)"
         case "$meaning" in
-          draw*) draw_again "${meaning#draw }" ;;
+          draw*) go_to "$(cat state/screen)" "${meaning#draw }" ;;
+          next*) go_to ahead "${meaning#next }" ;;
+          redraw*) go_to "" "${meaning#redraw }" ;;
           menu)
             show_icon menu
             MENU=$(($(now) + MENU_SECONDS))
@@ -291,6 +360,7 @@ wait_until() { # serves taps until the time in $1. Ends early when ACTION is ref
 
 sleep_until_next() { # saves the battery. The power button wakes the Kindle early
   wait_until $(($(now) + 20)) # time to react before it sleeps
+  [ -z "$ACTION" ] && [ -n "$PAGES_PID" ] && wait "$PAGES_PID" # it would only go on after waking up
   [ -n "$ACTION" ] && return
   wireless 0
   slept_from=$(now)
@@ -307,12 +377,14 @@ sleep_until_next() { # saves the battery. The power button wakes the Kindle earl
 
 NEXT=0
 EARLY= # yes when the last tap came while the data was loading
+PAGES_PID= # draws pages ahead
 MENU= # when the menu of screens closes, empty when it is not there
 DARK= # yes when the light is off for the night
 SEEN=$(cat brightness)
 light_for_a_minute
 while [ "$ACTION" != exit ]; do
   [ "$ACTION" = refresh ] && show_icon busy
+  stop_preparing
   ACTION=
   if [ -s keys ]; then
     log "page sensors: $(tr '\n' ' ' < keys | head -c 300)"
@@ -339,10 +411,12 @@ while [ "$ACTION" != exit ]; do
 
   BATTERY=$(powerd_get battLevel)
   CHARGING=$(powerd_get isCharging)
+  forget_pages
   draw_panel
   DRAWN=$(now)
   log "update=$RESULT light=$(cat brightness)/$(powerd_get flIntensity) lux=$(powerd_get alsLux) battery=$BATTERY charging=$CHARGING" \
     "fetch=$((FETCHED - STARTED))s draw=$((DRAWN - FETCHED))s"
+  prepare_pages
 
   WAIT=300 # try again soon after a failure
   [ $RESULT = ok ] && WAIT=$((REFRESH * 60 - DRAWN + STARTED))

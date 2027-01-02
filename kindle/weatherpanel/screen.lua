@@ -11,7 +11,6 @@ local ICON_X, ICON_Y = RIGHT - 50, 49 -- the gear, or its dark versions right af
 local DAY = 86400
 local LOW_BATTERY = 20
 local WET = .1 -- mm an hour that count as rain
-local BOX_END = 918 -- the black box of a warning is left of the footer
 -- Where the lowest parts are: without the bar with buttons, and above it
 local LOW = { line = 1042, box = 972, box_height = 70, days = 656, name = 76, icon = 110, icon_y = 90, degrees = 250, label = 292 }
 local ABOVE_BAR = { line = 948, box = 908, box_height = 62, days = 642, name = 52, icon = 88, icon_y = 64, degrees = 204, label = 242 }
@@ -63,11 +62,6 @@ local function night_low(p, day)
 end
 
 -- Parts of the screen
-
-local function draw_footer(p)
-  if p.conf.FOOTER == "off" then return end
-  p.canvas.image("footer", RIGHT - p.canvas.size("footer"), p.low.line - 28)
-end
 
 local function draw_settings_icon(p)
   p.canvas.image("gear", ICON_X, ICON_Y)
@@ -273,7 +267,7 @@ local function draw_warning(p, low_battery)
     return table.concat(parts, ", ")
   end
   local name = texts.kinds[warning.kind] or texts.kinds.other
-  local space = (p.conf.FOOTER == "off" and RIGHT or BOX_END) - LEFT - 84 - 26
+  local space = RIGHT - LEFT - 84 - 26
   local rest, style
   for _, candidate in ipairs({ -- the level and the start are never left out
     { "body", tail(time, level, more, low_battery) }, { "label", tail(time, level, more, low_battery) },
@@ -373,13 +367,13 @@ function M.render(canvas, options)
     assets = options.assets, screens = config.screens(),
   }
   p.screen, p.position = config.current_screen(options.state)
+  files.write(p.state .. "/drawn", p.screen)
   p.bar = bar.kind(config, p.screen)
   p.low = p.bar == "bar" and ABOVE_BAR or LOW
   local module = p.screen ~= "weather" and modules.load(p.screen, config.conf.LANGUAGE) or nil
   if module then p.own, p.folder, p.in_language = module.texts, module.folder, module.in_language end
   p.dots = function() draw_dots(p) end
   local function frame()
-    draw_footer(p)
     draw_settings_icon(p)
     draw_dots(p)
     if p.bar == "bar" then bar.draw(p) end

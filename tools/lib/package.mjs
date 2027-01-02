@@ -28,17 +28,18 @@ function chosenItems() {
   });
 }
 
-// A new number whenever something changed. The Kindle only accepts a higher one than it has.
+// A new number and date whenever something changed. The Kindle only accepts a higher one than it has.
 export function nextBuild(files, config) {
   const hash = crypto.createHash('sha256');
   for (const [name, file] of files) hash.update(name + '\0').update(fs.readFileSync(file));
   if (config) hash.update(config);
   const sum = hash.digest('hex');
   const last = fs.existsSync(LAST_BUILD) ? JSON.parse(fs.readFileSync(LAST_BUILD, 'utf8')) : { build: 0 };
-  if (last.sum === sum) return last.build;
-  const build = last.build + 1;
-  fs.writeFileSync(LAST_BUILD, JSON.stringify({ sum, build }) + '\n');
-  return build;
+  if (last.sum === sum && last.date) return last;
+  const now = new Date(), two = number => String(number).padStart(2, '0');
+  const next = { sum, build: last.build + 1, date: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}` };
+  fs.writeFileSync(LAST_BUILD, JSON.stringify(next) + '\n');
+  return next;
 }
 
 // The Kindle has a higher number than this computer remembers, so the next one has to be above it
@@ -49,7 +50,7 @@ export function continueFrom(build) {
 export function buildPackage() {
   const chosen = chosenItems(), files = [...panelFiles(), ...chosen.flatMap(item => item.files)];
   const config = fs.existsSync(KINDLE_CONFIG) ? fs.readFileSync(KINDLE_CONFIG) : null;
-  const build = nextBuild(files, config);
+  const { build, date } = nextBuild(files, config);
   // The same as released: the Kindle may update it from GitHub later
   const released = readCatalog();
   const sums = chosen.map(item => released.find(one => one.path === item.path && one.lang === item.lang && one.source === sourceSum(item)))
@@ -62,6 +63,8 @@ export function buildPackage() {
       fs.copyFileSync(file, path.join(copy, name));
     }
     fs.writeFileSync(path.join(copy, 'version'), build + '\n');
+    const release = path.join(copy, 'release'); // the version and its date, here the day of the build
+    fs.writeFileSync(release, `${fs.readFileSync(release, 'utf8').split(/\s/)[0]} ${date}\n`);
     if (sums) fs.writeFileSync(path.join(copy, 'sums'), sums);
     if (config) fs.writeFileSync(path.join(copy, 'config.txt'), config);
     const archive = path.join(folder, 'panel.tgz');

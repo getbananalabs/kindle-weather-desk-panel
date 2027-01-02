@@ -55,7 +55,7 @@ LIGHT_OFF_HOURS=
 # Which way the panel is turned: right or left
 ROTATE=right
 
-# The line with the author at the bottom right: on or off
+# The line with the author at the bottom of the settings: on or off
 FOOTER=on
 
 # Optional: your own air quality monitor on a public ThingSpeak channel.

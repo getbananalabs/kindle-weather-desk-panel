@@ -252,7 +252,7 @@ end
 function M.tap(context, x, y)
   if y < 170 then return false end
   files.write(context.state .. "/book_turn", x >= 724 and "1" or "-1")
-  return true
+  return x >= 724 and "next" or true -- the next page is drawn ahead, see pages.sh
 end
 
 -- Rows for the settings window: what can be read and what can be downloaded

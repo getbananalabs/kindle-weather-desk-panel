@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { assertFits } from './lib/fits.mjs';
-import { main, temporary, texts } from './lib/panel.mjs';
+import { assemble, main, temporary, texts } from './lib/panel.mjs';
 import { at, DAY, details, forecast, homeAssistant, HOUR, rainIn, writeState } from './lib/sample.mjs';
 
 const SUMMER = 2 * HOUR;
@@ -191,15 +191,17 @@ test('writes a portrait image for the screen, turned over when the panel is', t 
 test('the footer can be turned off', t => {
   const folder = temporary(t);
   writeState(folder, { now: MORNING });
-  const corner = FOOTER => { // the bottom right corner of the panel is the end of the first bytes in the last rows
-    main(['render', path.join(folder, 'x.pgm')], { folder, now: MORNING, config: { FOOTER, BAR: 'off' } });
-    const image = fs.readFileSync(path.join(folder, 'x.pgm')).subarray(17);
+  const panel = path.join(folder, 'panel'); // the settings write next to themselves
+  assemble(panel);
+  const last = FOOTER => { // the last line of the settings window, which is 944 high and saved from the bottom up
+    main(['settings', '/dev/null', '1363', '75', '2.1.0', '90', '7', '2027-01-02'], { panel, folder, now: MORNING, config: { FOOTER } });
+    const image = fs.readFileSync(path.join(folder, 'modal.pgm')).subarray(15);
     let ink = 0;
-    for (let row = 1000; row < 1388; row++) for (let i = 18; i < 58; i++) if (image[row * 1072 + i] < 200) ink++;
+    for (let row = 200; row < 760; row++) for (let i = 22; i < 58; i++) if (image[row * 944 + i] < 200) ink++;
     return ink;
   };
-  assert.ok(corner('on') > 500);
-  assert.equal(corner('off'), 0);
+  assert.ok(last('on') > 500);
+  assert.equal(last('off'), 0);
 });
 
 const WIND = { kind: 'wind', level: 1, from: at('2027-05-14T19:00', SUMMER), to: at('2027-05-15T13:00', SUMMER) - 1 };

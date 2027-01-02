@@ -121,6 +121,7 @@ return {
     refresh = "Refresh now",
     exit = "Exit panel",
     info = "Battery %d%%, version %s",
+    date = "%s, %s", -- of the version: day and month, year
   },
 
   -- Messages in the middle of the screen: { heading, text }
