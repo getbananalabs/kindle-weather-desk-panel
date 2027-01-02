@@ -295,7 +295,7 @@ end
 
 local function draw_bottom_line(p, line)
   local low = p.battery and p.battery <= LOW_BATTERY and p.texts.battery:format(p.battery) or nil
-  if not p.box_y and draw_warning(p, low) then return end -- the picture stays without warnings
+  if p.screen == "weather" and draw_warning(p, low) then return end
   if low and p.box_y then -- over a picture
     local width = math.ceil(p.canvas.width("value2", low)) + 52
     p.canvas.clear(LEFT, p.box_y, width, LOW.box_height)

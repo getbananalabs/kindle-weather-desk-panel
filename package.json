@@ -1,6 +1,6 @@
 {
   "name": "kindle-weather-desk-panel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Turn an old Kindle into a calm weather panel for your desk.",
   "private": true,
   "type": "module",

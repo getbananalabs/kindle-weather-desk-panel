@@ -157,7 +157,7 @@ test('the picture fills the screen and has its name under it', t => {
   assert.notEqual(draw({ LANGUAGE: 'cs' })[0].text, all[0].text);
 });
 
-test('only low battery is written over the picture, never a warning', t => {
+test('warnings are only on the weather screen, low battery also over the picture', t => {
   const folder = temporary(t);
   writeState(folder, { now: EVENING });
   const files = { screen: 'picture', picture_day: '0114', 'picture.pgm': Buffer.concat([PICTURE.subarray(0, 17), Buffer.alloc(1072 * 1448, 20)]) };
@@ -176,9 +176,9 @@ test('only low battery is written over the picture, never a warning', t => {
   texts({ folder, now: EVENING, battery: 12, config });
   assert.ok(Math.min(...middle()) < 20 && Math.max(...middle()) > 200, 'battery during a warning');
   fs.writeFileSync(path.join(folder, 'details.json'), JSON.stringify(details(EVENING)));
-  for (const page of ['weather', 'details', 'sky', 'history']) {
+  for (const page of ['weather', 'details', 'normal', 'sky', 'history', 'book']) {
     fs.writeFileSync(path.join(folder, 'screen'), page);
-    assert.ok(texts({ folder, now: EVENING, config }).some(item => item.text === 'Strong wind'), page);
+    assert.equal(texts({ folder, now: EVENING, config }).some(item => item.text === 'Strong wind'), page === 'weather', page);
   }
 });
 

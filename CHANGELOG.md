@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- The screen **Is this normal?** is now called **Compared with average**, and its button **Compare**
+- Weather warnings appear only on the weather screen
+
 ## 2.0.0
 
 - **Modules.** The panel itself now has only the weather and is less than half its former size. Every other screen is a module that the Kindle downloads by itself when you choose it in the settings under **Screens**. You can remove it there too. [How it works](README.md#screens-and-warnings)

@@ -1,4 +1,4 @@
--- The screen "Is this normal?": the last two weeks and the next six days next to the usual range of 1991–2020.
+-- The screen "Compared with average": the last two weeks and the next six days next to the usual range of 1991–2020.
 -- The past comes from the ERA5 archive of Open-Meteo once, about 300 kB, and only averages and records are kept.
 local files, json, format, astro = require("files"), require("json"), require("format"), require("astro")
 local M = { offline = true }

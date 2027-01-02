@@ -1,6 +1,6 @@
 return {
   en = {
-    name = "Is this normal?", tab = "Normal", -- in the settings, on the button
+    name = "Compared with average", tab = "Compare", -- in the settings, on the button
     warmer = "%s warmer than usual today", -- a difference such as 3°
     colder = "%s colder than usual today",
     usual = "A usual temperature for today",
@@ -22,7 +22,7 @@ return {
   },
 
   cs = {
-    name = "Je to normální?", tab = "Normál", -- in the settings, on the button
+    name = "Srovnání s průměrem", tab = "Srovnání", -- in the settings, on the button
     warmer = "Dnes o %s tepleji než obvykle",
     colder = "Dnes o %s chladněji než obvykle",
     usual = "Dnes je teplota obvyklá",

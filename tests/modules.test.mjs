@@ -220,7 +220,7 @@ test('names in the bar fit in every language, with two to seven screens', t => {
   }
 });
 
-// --- Is this normal?
+// --- Compared with average
 
 function climate(degrees = date => 10 + 10 * Math.cos((date.getUTCMonth() - 6) / 6 * Math.PI)) {
   const daily = { time: [], temperature_2m_max: [], temperature_2m_min: [] };

@@ -21,7 +21,7 @@ The pictures on this page show sample data.
 |---|---|
 | ![Temperature, precipitation and wind for 36 hours](docs/details.png) | ![Events that happened on this day](docs/history.png) |
 
-| Is this normal? | A page a day |
+| Compared with average | A page a day |
 |---|---|
 | ![The last two weeks and the forecast against the usual range](docs/normal.png) | ![A page of a book in two columns](docs/book.png) |
 
@@ -104,7 +104,7 @@ The weather is always there. Everything else is a module. Open the settings, tap
 | Module | Size | What it shows |
 |---|---|---|
 | `details` | 4 kB | The next 36 hours: temperature, precipitation and wind gusts, then the UV index, humidity, pressure and pollen. Pollen is available only in Europe |
-| `normal` | 4 kB | Is this normal? The last two weeks and the forecast against the usual range of 1991–2020 at your place, the hottest and the coldest year on this day, and how the day gets longer or shorter |
+| `normal` | 4 kB | Comparison with the average: the last two weeks and the forecast against the usual range of 1991–2020 at your place, the hottest and the coldest year on this day, and how the day gets longer or shorter |
 | `sky` | 14 kB | The sky as you see it from your place, now or at nine in the evening, with the moon, the planets and the constellations. Under it, when each planet can be seen and when to expect the next full moon, meteor shower and eclipse. All of it is calculated on the Kindle |
 | `picture` | 33 kB | The [picture of the day](#picture-of-the-day). To open the settings on this screen, tap the top right corner |
 | `history` | 91 kB | About six events that happened on this day. They are stored on the Kindle |
@@ -120,7 +120,7 @@ Warnings come from the national weather services in Europe through [MeteoAlarm](
 
 ![A warning on the main screen](docs/warning.png)
 
-The panel is not a safety device. It downloads warnings only as often as the weather, and it cannot show one that did not arrive.
+Warnings appear only on the weather screen. The panel is not a safety device. It downloads warnings only as often as the weather, and it cannot show one that did not arrive.
 
 ## Settings
 
