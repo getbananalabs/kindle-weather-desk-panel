@@ -197,7 +197,7 @@ test('the footer can be turned off', t => {
     main(['settings', '/dev/null', '1363', '75', '2.1.0', '90', '7', '2027-01-02'], { panel, folder, now: MORNING, config: { FOOTER } });
     const image = fs.readFileSync(path.join(folder, 'modal.pgm')).subarray(15);
     let ink = 0;
-    for (let row = 200; row < 760; row++) for (let i = 22; i < 58; i++) if (image[row * 944 + i] < 200) ink++;
+    for (let row = 200; row < 760; row++) for (let i = 40; i < 80; i++) if (image[row * 944 + i] < 200) ink++;
     return ink;
   };
   assert.ok(last('on') > 500);

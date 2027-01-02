@@ -167,6 +167,7 @@ function M.run(o)
       button(X + W - PAD - HALF, Y + 740, HALF, 84, texts.more, false, function() skip = skip + ROWS < #rows and skip + ROWS or 0 end)
     end
     if page == "screens" then canvas.text("label", X + W / 2, Y + 880, texts.swipe, "center") end
+    if page == "options" and config.conf.FOOTER ~= "off" then canvas.text("label", X + W / 2, Y + 880, ADDRESS, "center") end
   end
 
   local function draw_main(texts)
@@ -202,11 +203,10 @@ function M.run(o)
       if o.build and o.build ~= "0" then version = version .. " (" .. o.build .. ")" end
       local year, month, day = (o.date or ""):match("^(%d+)%-(%d+)%-(%d+)$")
       if year then version = version .. ", " .. texts.date:format(config.texts().date(tonumber(day), tonumber(month)), year) end
-      canvas.text("label", X + W / 2, Y + 824, texts.info:format(o.battery, version), "center")
+      canvas.text("label", X + W / 2, Y + 838, texts.info:format(o.battery, version), "center")
     end
-    if config.conf.FOOTER ~= "off" then 
-      canvas.text("label", X + W / 2, Y + 864, "BananaHouseHold. by Banana Labs.", "center")
-      canvas.text("label", X + W / 2, Y + 904, ADDRESS, "center")
+    if config.conf.FOOTER ~= "off" then
+      canvas.text("label", X + W / 2, Y + 892, "BananaHouseHold. by Banana Labs.", "center")
     end
   end
 
