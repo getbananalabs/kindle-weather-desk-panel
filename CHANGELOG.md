@@ -5,6 +5,7 @@
 - The screen **Is this normal?** is now called **Compared with average**, and its button **Compare**
 - Weather warnings appear only on the weather screen
 - The settings offer all books, English and Czech, whatever the language of the panel
+- All buttons in the lists of the settings have the same width
 
 ## 2.0.0
 

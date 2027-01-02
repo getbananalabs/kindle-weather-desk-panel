@@ -26,13 +26,13 @@ function M.run(o)
   local function tell(name, text) files.write(o.dir .. "/" .. name, text .. "\n") end
   local function still_used() tell("active", string.format("%d", os.time())) end
 
-  local function button(x, y, w, h, label, selected, action)
+  local function button(x, y, w, h, label, selected, action, style)
     if not selected then canvas.frame(x, y, w, h, RADIUS, LINE) end
     if label == "close" then
       local iw, ih = canvas.size("close")
       canvas.image("close", x + (w - iw) / 2, y + (h - ih) / 2)
     else
-      canvas.text("body", x + w / 2, y + h / 2 + 13, label, "center")
+      canvas.text(style or "body", x + w / 2, y + h / 2 + 13, label, "center")
     end
     if selected then canvas.invert(x, y, w, h, RADIUS) end
     buttons[#buttons + 1] = { x = x, y = y, w = w, h = h, action = action }
@@ -134,16 +134,16 @@ function M.run(o)
       local function two(names, selected, actions)
         for k = 1, 2 do button(X + 600 + (k - 1) * 156, y, 144, 68, names[k], k == selected, actions[k]) end
       end
-      local function one(name, selected, action) button(X + 560, y, 340, 68, name, selected, action) end
+      local function one(name, selected, action, style) button(X + 600, y, 300, 68, name, selected, action, style) end -- as wide as two
       local removable = row.path and not row.on and store.is_released(row.path) -- what is not used
-      local room = removable and (row.choose and 400 or 440) or (row.item or row.button or row.choose) and 480 or 520
+      local room = removable and 440 or 520
       local style = canvas.fit(room, row.label, "body", "label")
       canvas.text(style, X + PAD, y + 47, canvas.shorten(style, row.label, room))
       if row.note then canvas.text("label", X + 600, y + 47, row.note)
       elseif row.item then
         local size = texts.size:format(math.ceil(row.item.size / 1000))
         one(busy == row.item.path and texts.downloading or failed[row.item.path] and texts.failed or texts.download:format(size),
-          busy == row.item.path, download(row.item, row.added))
+          busy == row.item.path, download(row.item, row.added), "label")
       elseif row.button then one(row.button, false, row.action)
       elseif row.choose then
         one(row.on and texts.chosen or texts.use, row.on, function()
@@ -154,7 +154,7 @@ function M.run(o)
           function() if not row.on then row.switch(true) end end, function() if row.on then row.switch(false) end end })
       end
       if removable then
-        button(X + (row.choose and 476 or 516), y, 68, 68, "close", false, function() store.remove(row.path) end)
+        button(X + 516, y, 68, 68, "close", false, function() store.remove(row.path) end)
       end
     end
     canvas.rect(X + PAD, Y + 724, W - 2 * PAD, LINE)
