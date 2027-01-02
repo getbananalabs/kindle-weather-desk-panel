@@ -294,6 +294,20 @@ describe('a pretend Kindle', { concurrency: true }, () => {
     assert.doesNotMatch(kindle.log(), /failed/);
   });
 
+  test('a tap waits for the page that is just being drawn', async t => {
+    const kindle = new Kindle(t, { SCREENS: 'book' });
+    const real = execFileSync(SHELL, ['-c', 'command -v lua'], { env: kindle.env, encoding: 'utf8' }).trim();
+    program(path.join(kindle.root, 'bin'), 'lua', `case "$*" in *ready/page.pgm*) sleep 2;; esac\nexec '${real}' "$@"`);
+    await kindle.start();
+    const working = () => read(path.join(kindle.run, 'ready/working')).trim();
+    for (let page = 1; page <= 2; page++) {
+      await until('the next page being drawn', () => working() === 'ahead');
+      kindle.touch([1000, 500]);
+      await until('the next page', () => kindle.log().split('page book ready in').length - 1 === page);
+    }
+    assert.doesNotMatch(kindle.log(), /page book drawn|failed/);
+  });
+
   test('the settings window closes by itself and a long touch ends the panel', async t => {
     const kindle = new Kindle(t);
     await kindle.start({ PANEL_WINDOW_TIMEOUT: '1' });

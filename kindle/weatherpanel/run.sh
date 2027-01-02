@@ -192,9 +192,20 @@ stop_preparing() {
   wait "$PAGES_PID" 2>/dev/null
   PAGES_PID=
 }
+finish_page() { # $1 = name, $2 = image to show meanwhile. Half a picture is worth waiting for, the rest is stopped
+  if [ -n "$1" ] && [ -n "$PAGES_PID" ]; then
+    : > ready/last
+    if [ "$(cat ready/working 2>/dev/null)" = "$1" ] && [ ! -f "ready/$1.gz" ]; then
+      show_icon "$2"
+      while kill -0 "$PAGES_PID" 2>/dev/null; do wait "$PAGES_PID"; done # a tap interrupts wait
+    fi
+  fi
+  stop_preparing
+}
 prepare_pages() { # draws the other screens in the background
   stop_preparing
   [ -f ready/time ] || return
+  rm -f ready/last ready/working
   sh "$RUN"/pages.sh "$(cat state/drawn 2>/dev/null)" "$BATTERY" "$ROTATE" >/dev/null 2>&1 & PAGES_PID=$!
 }
 forget_pages() { # the data or the settings have changed
@@ -283,7 +294,7 @@ open_settings() { # $1 and $2 = where the screen was tapped. Closes after a minu
 
 go_to() { # $1 = name of a page that may have been drawn ahead, $2 = the image that answers the tap at once if it was not
   began=$(clock)
-  stop_preparing
+  finish_page "$1" "$2"
   drawn_at=$(cat ready/time 2>/dev/null)
   [ $(($(now) - ${drawn_at:-0})) -lt 3600 ] || forget_pages # the hours and the sky would be old
   if take_page "$1"; then

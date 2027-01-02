@@ -4,6 +4,7 @@
 #
 # The folder ready has for every page: <name>.gz, the settings it was drawn with (.from) and those after it (.after),
 # because a book remembers its place. The page "ahead" is what a tap on the right half shows next.
+# The file working says what is being drawn. When the file last appears, nothing more is started.
 # Everything is drawn with a copy of the state, so nothing changes until the page is really shown.
 
 belongs() { # $1 = name of a page, $2 = a file with settings. Prints those that can change how the page looks
@@ -39,7 +40,10 @@ trap 'kill $WORK 2>/dev/null; exit 1' TERM
 export PANEL_STATE="$PWD"/ready/state PANEL_SETTINGS="$PWD"/ready/settings.txt
 
 prepare() { # $1 = name of the page, $2 = screen
+  [ -f ready/last ] && exit
   is_ready "$1" && return
+  rm -f ready/"$1".*
+  echo "$1" > ready/working
   rm -f ready/state/menu.pgm ready/state/*_turn ready/settings.txt ready/before.txt
   echo "$2" > ready/state/screen
   if [ -f settings.txt ]; then cp settings.txt ready/settings.txt && cp settings.txt ready/before.txt || exit 1; fi
